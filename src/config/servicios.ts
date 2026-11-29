@@ -72,7 +72,7 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: '¿Tengo que pagar algo cada mes?',
         respuesta:
-          'No. Si solo me encargas el diseño, lo único que pagas después es la renovación anual del dominio (tu dirección web), que va a tu nombre. Si prefieres que me encargue yo de todo, está el mantenimiento: Básico, 50 €/mes, o Prioritario, 75 €/mes.',
+          'No. Si solo me encargas el diseño, lo único que pagas después es la renovación anual del dominio (tu dirección web), que va a tu nombre. Si prefieres que me encargue yo de todo, está el mantenimiento: Básico, 104 €/mes, o Prioritario, 193 €/mes.',
       },
       {
         pregunta: '¿Y si luego quiero cambiar cosas?',
@@ -178,17 +178,17 @@ export const SERVICIOS: Servicio[] = [
     bajada:
       'Alojamiento (el servidor donde vive tu web), copias de seguridad y tus cambios hechos por mí, con un plan ajustado a lo que tu web necesita de verdad.',
     resumen:
-      'Básico, 50 €/mes, o Prioritario, 75 €/mes. Lo que pagas es la rapidez con la que hago tus cambios.',
+      'Básico, 104 €/mes, o Prioritario, 193 €/mes. Lo que pagas es la rapidez con la que hago tus cambios.',
     incluyeTitular: 'Qué incluye',
     incluye: [
       'Alojamiento, para que tu web esté siempre online, y copias de seguridad.',
       'Los cambios de texto y fotos que necesites, hechos por mí.',
       'Las páginas nuevas, a mitad de precio: 25 € en vez de 50 €.',
       'Vigilo que todo siga funcionando: el candado de seguridad, los formularios y los enlaces.',
-      'Dos planes. Básico, 50 €/mes: tus cambios hechos en 7 días como máximo. Prioritario, 75 €/mes: en 2 días como máximo y, además, un repaso cada mes de cómo va la web.',
+      'Dos planes. Básico, 104 €/mes: tus cambios hechos en 7 días como máximo. Prioritario, 193 €/mes: en 2 días como máximo y, además, un repaso cada mes de cómo va la web.',
     ],
     datos: [
-      { cifra: '50 / 75 €', texto: 'al mes, según lo rápido que necesites tus cambios' },
+      { cifra: '104 / 193 €', texto: 'al mes, según lo rápido que necesites tus cambios' },
       { cifra: '7 o 2 días', texto: 'como máximo para tener hecho cada cambio, según el plan' },
       { cifra: 'Por escrito', texto: 'sabes qué incluye el mantenimiento antes de contratarlo' },
     ],

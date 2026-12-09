@@ -108,19 +108,21 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     <section class="resena-grande" id="resenas" aria-labelledby="titulo-resenas">
       <div class="wrap">
         <h2 id="titulo-resenas" class="etiqueta">{c.resenas.titular}</h2>
-        {RESENAS.map((r) => (
-          <figure class="resena">
-            <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
-              <p class="cita resena__texto" data-enciende>{abre}{lang === 'en' && r.textoEn ? r.textoEn : r.texto}{cierra}</p>
-            </blockquote>
-            <figcaption>
+        <div class="resenas-lista">
+          {RESENAS.map((r) => (
+            <figure class="resena">
               <span class="resena__estrellas" role="img" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)}</span>
-              <strong>{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.autor}</a> : r.autor}</strong>
-              <span>{r.cargo}</span>
-              <span>{formatoFecha.format(new Date(r.fecha))}</span>
-            </figcaption>
-          </figure>
-        ))}
+              <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
+                <p class="cita resena__texto" data-enciende>{abre}{lang === 'en' && r.textoEn ? r.textoEn : r.texto}{cierra}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.autor}</a> : r.autor}</strong>
+                <span>{r.cargo}</span>
+                <span class="resena__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <p class="resena__nota">{c.resenas.texto}</p>
       </div>
     </section>
@@ -326,14 +328,16 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(50% 60% at 12% 30%, rgb(255 178 74 / 0.08), transparent 70%);
   }
-  .resena-grande .etiqueta { margin-bottom: 36px; }
-  .resena { margin: 0; }
-  .resena blockquote { margin: 0; }
-  .resena__texto { max-width: 23em; font-size: clamp(1.7rem, 1.05rem + 2.3vw, 3.4rem); line-height: 1.16; hanging-punctuation: first; }
-  .resena figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-top: 40px; color: var(--luz-2); }
-  .resena__estrellas { color: var(--farola); letter-spacing: 0.14em; }
-  .resena figcaption strong { color: var(--luz); font-weight: 600; }
+  .resena-grande .etiqueta { margin-bottom: 40px; }
+  .resenas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: clamp(20px, 2.5vw, 32px); align-items: stretch; }
+  .resena { margin: 0; display: flex; flex-direction: column; gap: 26px; padding: clamp(26px, 3vw, 44px); border: 1px solid rgb(255 255 255 / 0.1); border-top: 2px solid var(--farola); border-radius: 4px; background: rgb(255 255 255 / 0.025); }
+  .resena blockquote { margin: 0; flex: 1; }
+  .resena__texto { font-size: clamp(1.2rem, 1.02rem + 0.7vw, 1.6rem); line-height: 1.42; }
+  .resena__estrellas { color: var(--farola); letter-spacing: 0.16em; font-size: 1.05rem; }
+  .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.1); color: var(--luz-2); font-size: 0.95rem; }
+  .resena figcaption strong { color: var(--luz); font-weight: 600; font-size: 1.05rem; }
   .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--farola); text-underline-offset: 5px; }
+  .resena__fecha { color: var(--tenue); }
   .resena__nota { margin-top: 18px; color: var(--tenue); font-size: 0.95rem; }
 
   /* ---- 4 · Galería de conceptos ---- */

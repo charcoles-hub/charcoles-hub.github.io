@@ -116,8 +116,9 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
                 <p class="cita resena__texto" data-enciende>{abre}{lang === 'en' && r.textoEn ? r.textoEn : r.texto}{cierra}</p>
               </blockquote>
               <figcaption>
-                <strong>{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.autor}</a> : r.autor}</strong>
+                <strong>{r.autor}</strong>
                 <span>{r.cargo}</span>
+                {r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')} ↗</a>}
                 <span class="resena__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
               </figcaption>
             </figure>
@@ -337,6 +338,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.1); color: var(--luz-2); font-size: 0.95rem; }
   .resena figcaption strong { color: var(--luz); font-weight: 600; font-size: 1.05rem; }
   .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--farola); text-underline-offset: 5px; }
+  .resena__web { justify-self: start; color: var(--luz); font-weight: 500; }
   .resena__fecha { color: var(--tenue); }
   .resena__nota { margin-top: 18px; color: var(--tenue); font-size: 0.95rem; }
 

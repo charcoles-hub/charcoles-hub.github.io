@@ -146,6 +146,7 @@ export const RESENAS: Resena[] = [
     autor: 'Maite',
     cargo: 'Psicóloga en Granollers',
     estrellas: 5,
+    url: 'https://www.maitepsicologa.com/',
     fecha: '2026-12-09',
   },
 ];

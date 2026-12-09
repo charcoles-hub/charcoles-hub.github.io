@@ -141,6 +141,13 @@ export const RESENAS: Resena[] = [
     url: 'https://fisioymes.com/es/',
     fecha: '2026-09-24',
   },
+  {
+    texto: 'Desde que recibí su primer email para presentarse noté que detrás a parte de alguien que intenta venderte sus servicios había conocimiento y una grandísima actitud enfocada al buen trabajo, a la gestión y resolución de imprevistos y a querer conseguir los mejores resultados posibles. Después de algún tiempo trabajando en en la web exponiendo lo que necesitábamos y lo que queríamos definitivamente no me equivoque porque es un crack! Sergio ha entendido perfectamente todo y además siempre con palabras bonitas que traspasan un simple trabajo. Mil gracias por tu profesionalidad, ayuda, conocimientos, buen gusto y ganas, ojala el mundo estuviera lleno de gente como tu!',
+    autor: 'Maite',
+    cargo: 'Psicóloga en Granollers',
+    estrellas: 5,
+    fecha: '2026-12-09',
+  },
 ];
 
 // Web3Forms y NO FormSubmit: Protección Digital de Movistar bloquea

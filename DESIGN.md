@@ -139,3 +139,7 @@ Maite Vicente y Fisioymés son los clientes reales y se enseñan como tales; los
 ## Contraste (12-12-2026)
 
 En vez de seguir tocando el fondo, se oscurecen los textos secundarios y las líneas: `--texto-2` #2b303c, `--tenue` #434959, `--linea` #9aa2b3, `--linea-fuerte` #6f788c (borde de botones y tarjetas ≥ 3:1 sobre blanco). Los temas de caso (Maite, Fisioymés) siguen la misma regla con sus propios tonos.
+
+## Tipografía (12-12-2026)
+
+Titulares y subtítulos en Bricolage Grotesque (variable, eje de tamaño óptico, pesos 540-600, tracking de -0,025 a -0,045 em), elegida por Sergio frente a Fraunces, Instrument Serif y Familjen Grotesk. Cuerpo, menús y rótulos pequeños siguen en Archivo; las citas, en Newsreader cursiva. Servida desde `/fonts/`, con precarga.

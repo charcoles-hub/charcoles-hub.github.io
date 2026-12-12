@@ -47,7 +47,7 @@ if (lienzo) {
 }
 
 // ---- 2b. Objetos 3D flotantes en la portada (solo escritorio con ratón; carga diferida) ----
-if (portada && punteroFino && matchMedia('(min-width: 900px)').matches) {
+if (portada && punteroFino && matchMedia('(min-width: 1200px)').matches) {
   const cargar = () => import('./objetos3d').then((m) => m.iniciarObjetos3D(portada, reducir)).catch(() => {});
   if (document.readyState === 'complete') setTimeout(cargar, 300);
   else addEventListener('load', () => setTimeout(cargar, 300), { once: true });

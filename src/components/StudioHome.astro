@@ -14,7 +14,9 @@ import Whatsapp from './iconos/Whatsapp.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
 const c = contenido[lang];
-const texturaMovil = await getImage({ src: poster('maite-movil'), width: 390, format: 'webp', quality: 80 });
+const texturaMovil = await getImage({ src: poster('maite-movil'), width: 390, format: 'webp', quality: 82 });
+const texturaVentana = await getImage({ src: poster('fisioymes-full'), width: 1100, format: 'webp', quality: 80 });
+const ratioVentana = (1440 / 1.6) / 4939;
 const casos = [
   { tema: 'maite', nombre: 'Maite Vicente', etiquetaNombre: false, url: '/proyectos/maite-vicente/', web: 'https://www.maitepsicologa.com/', escritorio: poster('maite-full'), movil: poster('maite-movil'), textos: t.casoMaite, hreflang: lang === 'es' ? undefined : 'es' },
   { tema: 'fisioymes', nombre: 'Fisioymés', etiquetaNombre: true, url: c.destacado.url, web: 'https://fisioymes.com/', escritorio: poster('fisioymes-full'), movil: poster('fisioymes-movil'), textos: t.caso, hreflang: lang === 'es' ? undefined : 'es' },
@@ -41,7 +43,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
 
 <main id="contenido">
   {/* 1 · Portada: la ciudad en tiempo real y el titular enorme */}
-  <section class="portada" data-portada data-movil-src={texturaMovil.src} aria-labelledby="titulo-portada">
+  <section class="portada" data-portada data-movil-src={texturaMovil.src} data-ventana-src={texturaVentana.src} data-ventana-ratio={ratioVentana} aria-labelledby="titulo-portada">
     <div class="wrap portada__contenido" data-portada-contenido>
       <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada>{plano(t.h1)}</h1>
       <div class="portada__pie">

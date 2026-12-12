@@ -10,7 +10,7 @@ export async function iniciarObjetos3D(portada: HTMLElement, reducir: boolean): 
   const probe = document.createElement('canvas');
   if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return null;
 
-  const [{ WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshPhysicalMaterial, SphereGeometry, ConeGeometry, LatheGeometry, ExtrudeGeometry, ShapeGeometry, Shape, Vector2, TextureLoader, SRGBColorSpace, MeshBasicMaterial, PMREMGenerator, Fog, Color, DirectionalLight, MathUtils }, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
+  const [{ WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshPhysicalMaterial, SphereGeometry, ShapeGeometry, Shape, TextureLoader, SRGBColorSpace, MeshBasicMaterial, PMREMGenerator, Fog, Color, DirectionalLight, MathUtils }, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
     import('three'),
     import('three/examples/jsm/geometries/RoundedBoxGeometry.js'),
     import('three/examples/jsm/environments/RoomEnvironment.js'),
@@ -73,75 +73,37 @@ export async function iniciarObjetos3D(portada: HTMLElement, reducir: boolean): 
     f.closePath();
     return f;
   };
-  const extruye = (forma: import('three').Shape, prof: number, bisel: number) =>
-    new ExtrudeGeometry(forma, { depth: prof, bevelEnabled: true, bevelSize: bisel, bevelThickness: bisel, bevelSegments: 10, curveSegments: 24 });
 
-  const perla = solido('#f6f7fb', 0.2, 0.9);
   const tinta = solido('#2b4a9e', 0.22, 0.9);
-  const cielo = solido('#9fb4f2', 0.22, 0.8);
-  const rosa = solido('#ef8d99', 0.22, 0.9);
-  const gris = solido('#dfe5f3', 0.35, 0.5);
-  const dorado = solido('#f7c948', 0.2, 0.95);
+  const carga = (src: string | undefined, ratio: number) => {
+    const tex = new TextureLoader().load(src ?? '', () => { if (reducir) pinta(performance.now()); });
+    tex.colorSpace = SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.repeat.set(1, ratio);
+    tex.offset.set(0, 1 - ratio);
+    return tex;
+  };
+  const pantallaGeo = (w: number, h: number, r: number) => {
+    const g = new ShapeGeometry(redondea([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], r), 20);
+    const uv = g.attributes.uv, pos = g.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h);
+    return g;
+  };
 
+  const ancho3 = 2.0, alto3 = ancho3 / 1.6;
+  const texVentana = carga(portada.dataset.ventanaSrc, Number(portada.dataset.ventanaRatio ?? 0.18));
   const ventana = new Group();
-  ventana.add(mesh(caja(2.15, 1.42, 0.26, 0.2), cristal('#e6edff', '#8fa8ee')));
-  ventana.add(mesh(caja(1.9, 0.2, 0.07, 0.1), cielo, 0, 0.5, 0));
-  [-0.84, -0.7, -0.56].forEach((x, i) => ventana.add(mesh(new SphereGeometry(0.05, 32, 24), i === 0 ? tinta : perla, x, 0.5, 0.04)));
-  ventana.add(mesh(caja(1.15, 0.58, 0.07, 0.1), tinta, -0.36, 0.06, 0));
-  ventana.add(mesh(caja(0.5, 0.1, 0.06, 0.05), perla, 0.64, 0.24, 0));
-  ventana.add(mesh(caja(0.42, 0.1, 0.06, 0.05), perla, 0.6, 0.06, 0));
-  ventana.add(mesh(caja(0.52, 0.16, 0.07, 0.08), rosa, -0.56, -0.42, 0));
-  ventana.add(mesh(caja(0.86, 0.1, 0.06, 0.05), perla, 0.3, -0.42, 0));
+  ventana.add(mesh(caja(ancho3 + 0.34, alto3 + 0.34, 0.16, 0.24, 10), cristal('#e9efff', '#9bb2f0')));
+  ventana.add(mesh(pantallaGeo(ancho3, alto3, 0.09), new MeshBasicMaterial({ map: texVentana, toneMapped: false }), 0, 0, 0.082));
 
-  const gFlecha = extruye(redondea([[0, 0], [0, -1.05], [0.25, -0.82], [0.43, -1.2], [0.58, -1.13], [0.4, -0.76], [0.72, -0.76]], 0.07), 0.08, 0.06);
-  gFlecha.translate(-0.3, 0.55, -0.04);
-  const cursor = mesh(gFlecha, solido('#14161d', 0.22, 0.95));
-
+  const texMovil = carga(portada.dataset.movilSrc, (390 * (1.58 / 0.74)) / 3400);
   const movil = new Group();
-  movil.add(mesh(caja(0.84, 1.7, 0.12, 0.16), solido('#20232c', 0.25, 0.9)));
-  const pantallaForma = redondea([[-0.37, -0.79], [0.37, -0.79], [0.37, 0.79], [-0.37, 0.79]], 0.11);
-  const gPantalla = new ShapeGeometry(pantallaForma, 16);
-  gPantalla.computeBoundingBox();
-  const uv = gPantalla.attributes.uv, pos = gPantalla.attributes.position;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + 0.37) / 0.74, (pos.getY(i) + 0.79) / 1.58);
-  const texMovil = new TextureLoader().load(portada.dataset.movilSrc ?? '', () => { if (reducir) pinta(performance.now()); });
-  texMovil.colorSpace = SRGBColorSpace;
-  texMovil.anisotropy = 4;
-  const recorteMovil = (390 * (1.58 / 0.74)) / 3400;
-  texMovil.repeat.set(1, recorteMovil);
-  texMovil.offset.set(0, 1 - recorteMovil);
-  const matPantalla = new MeshBasicMaterial({ map: texMovil, toneMapped: false });
-  movil.add(mesh(gPantalla, matPantalla, 0, 0, 0.062));
-  movil.add(mesh(caja(0.24, 0.07, 0.03, 0.035, 5), new MeshBasicMaterial({ color: '#05060a' }), 0, 0.7, 0.07));
+  movil.add(mesh(caja(0.86, 1.74, 0.12, 0.17, 10), solido('#1d2029', 0.22, 0.95)));
+  movil.add(mesh(pantallaGeo(0.74, 1.58, 0.12), new MeshBasicMaterial({ map: texMovil, toneMapped: false }), 0, 0, 0.062));
+  movil.add(mesh(caja(0.24, 0.07, 0.03, 0.035, 6), new MeshBasicMaterial({ color: '#05060a' }), 0, 0.7, 0.07));
 
-  const gota = new LatheGeometry([[0, -0.98], [0.05, -0.85], [0.16, -0.58], [0.33, -0.28], [0.46, 0.02], [0.52, 0.28], [0.46, 0.5], [0.3, 0.64], [0.12, 0.7], [0, 0.71]].map(([r, y]) => new Vector2(r, y)), 96);
-  const pin = new Group();
-  pin.add(mesh(gota, cristal('#ffe4e8', '#f08a98')));
-  pin.add(mesh(new SphereGeometry(0.2, 48, 36), perla, 0, 0.2, 0));
-
-  const estrella: Array<[number, number]> = [];
-  for (let i = 0; i < 10; i++) {
-    const ang = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.3 : 0.62;
-    estrella.push([Math.cos(ang) * r, Math.sin(ang) * r]);
-  }
-  const gEstrella = extruye(redondea(estrella, 0.2), 0.1, 0.11);
-  gEstrella.translate(0, 0, -0.05);
-
-  const burbuja = new Group();
-  burbuja.add(mesh(caja(1.5, 1.0, 0.3, 0.42), cristal('#e8f0ff', '#9db6f4')));
-  const cola = mesh(new ConeGeometry(0.2, 0.4, 48), cristal('#e8f0ff', '#9db6f4'), -0.46, -0.6, 0);
-  cola.rotation.z = Math.PI - 0.45; cola.scale.z = 0.7;
-  burbuja.add(cola);
-  [-0.28, 0, 0.28].forEach((x) => burbuja.add(mesh(new SphereGeometry(0.085, 32, 24), tinta, x, 0, 0)));
-
-  anade(ventana, 3.3, 1.35, -0.7, 0.5, [0.1, 0.22, 0.04], [0.12, -0.4, 0.05]);
-  anade(cursor, 2.35, 0.8, 1.0, 0.7, [0.06, 0.18, 0.05], [0.1, -0.35, 0.08]);
-  anade(movil, -3.45, 1.4, -1.0, 0.42, [0.08, 0.25, 0.05], [0.08, 0.42, -0.12], 1.12);
-  anade(new Mesh(gEstrella, dorado), 1.15, 2.05, -1.5, 0.5, [0.1, 0.45, 0.08], [0, 0, 0.12]);
-  anade(burbuja, -1.85, 2.3, -2.0, 0.4, [0.08, 0.25, 0.05], [0.05, 0.3, 0.05]);
-  anade(pin, 3.6, -0.45, 0.4, 0.45, [0.06, 0.3, 0.05], [0.1, -0.3, 0.12]);
-  const e2 = new Mesh(gEstrella, dorado);
-  anade(e2, -4.5, 0.95, -1.6, 0.55, [0.1, 0.4, 0.1], [0, 0.2, -0.15], 0.5);
+  anade(ventana, 3.25, 1.5, -0.4, 0.45, [0.05, 0.14, 0.02], [0.1, -0.3, 0.03]);
+  anade(movil, 3.8, 0.35, 0.4, 0.55, [0.05, 0.16, 0.03], [0.08, -0.38, 0.06], 1.0);
 
   let ancho = 1, alto = 1;
   const medir = () => {
@@ -182,7 +144,9 @@ export async function iniciarObjetos3D(portada: HTMLElement, reducir: boolean): 
     camara.lookAt(0, 0, 0);
     grupo.position.y = sy * 0.0034;
     grupo.rotation.y = sy * 0.0007;
-    texMovil.offset.y = reducir ? 1 - recorteMovil : (1 - recorteMovil) * (1 - 0.92 * ((Math.sin(t * 0.11 - 1.57) + 1) / 2));
+    const rv = Number(portada.dataset.ventanaRatio ?? 0.18), rm = (390 * (1.58 / 0.74)) / 3400;
+    texMovil.offset.y = reducir ? 1 - rm : (1 - rm) * (1 - 0.92 * ((Math.sin(t * 0.11 - 1.57) + 1) / 2));
+    texVentana.offset.y = reducir ? 1 - rv : (1 - rv) * (1 - 0.92 * ((Math.sin(t * 0.08 - 0.6) + 1) / 2));
     for (const p of piezas) {
       const nace = reducir ? 1 : suave((t - 0.5 - p.nace) / 1.3);
       p.malla.scale.setScalar(Math.max(0.001, nace) * p.escala * (grupo.userData.esc ?? 1));

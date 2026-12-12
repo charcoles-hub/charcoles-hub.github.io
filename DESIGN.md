@@ -1,19 +1,19 @@
 ---
 version: 2
 name: sergiogarciaweb
-description: El Eixample de noche. Una web cinematográfica y viva para un estudio de diseño web de una persona. La cuadrícula de Cerdà se dibuja en tiempo real, las luces recorren sus calles y cada proyecto se enseña como una pieza de estudio.
+description: El Eixample de día. Una web clara y viva para un estudio de diseño web de una persona. La cuadrícula de Cerdà respira detrás de toda la página y cada proyecto cambia el color de la web al suyo.
 colors:
-  noche: "#08090D"
-  noche-2: "#0E1016"
-  superficie: "#12141B"
-  linea: "#23252D"
-  linea-fuerte: "#3A3D47"
-  luz: "#EDE9E1"
-  luz-2: "#C9C5BD"
-  tenue: "#97948D"
-  farola: "#FFB24A"
-  farola-viva: "#FFC46E"
-  sobre-farola: "#0B0B0F"
+  fondo: "#FFFFFF"
+  fondo-2: "#F5F6F9"
+  superficie: "#F0F2F7"
+  linea: "#E3E5EA"
+  linea-fuerte: "#C9CDD6"
+  texto: "#0F1115"
+  texto-2: "#454A57"
+  tenue: "#636978"
+  acento: "#2B4A9E"
+  acento-vivo: "#1F3A82"
+  sobre-acento: "#FFFFFF"
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -66,41 +66,41 @@ components:
 
 ## Concepto
 
-**El Eixample de noche.** Desde arriba, la cuadrícula de Cerdà con sus chaflanes. Las manzanas son oscuras, con ventanas encendidas; las calles son ríos de luz, con faros blancos y pilotos ámbar; la Diagonal cruza en oblicuo.
+**Cada negocio, su propia web.** Una página blanca con tinta casi negra y un único azul tinta, con la cuadrícula del Eixample dibujada en líneas finas que respira detrás de todo: un shader muy suave, claro, que sigue el cursor y se desplaza con el scroll. Al llegar a cada caso real, toda la página toma la paleta del cliente (rosa para Maite, azul claro para Fisioymés) y vuelve al blanco: es la prueba de que no se hacen plantillas.
 
-Todo se dibuja en tiempo real con un shader: es la prueba, no la promesa, de que el estudio construye cosas técnicamente vivas. El concepto se queda en toda la web:
-
-- el ámbar de farola como único acento
+- el azul tinta como único acento de la marca
 - el chaflán en botones y marcos
-- la luz como material: brillos, grano y reflejos
-- el movimiento como el tráfico: continuo, sereno y nunca nervioso
+- el fondo vivo: claro, sereno y nunca nervioso, con botón de pausa
+- el cambio de paleta por caso como momento firma
+
+Cambio de rumbo (12-12-2026): la versión «de noche» (negro y ámbar) se descartó porque un fondo oscuro transmite estudio de diseño pero acerca poco a dueños de negocio. La paleta clara con azul tinta es la que ya había elegido Sergio en septiembre.
 
 ## Momentos (uno por sección)
 
-1. **Portada:** ciudad WebGL a pantalla completa. Titular enorme que sube por líneas desde una máscara. Al hacer scroll, la cámara se inclina y avanza sobre la ciudad. El botón principal es magnético.
+1. **Portada:** fondo vivo claro (cuadrícula y luz azulada que sigue al cursor). Titular enorme que sube por líneas desde una máscara. Los dos casos reales enlazados en la primera pantalla. El botón principal es magnético.
 2. **Manifiesto:** «El diseño se demuestra.» Las palabras se encienden una a una con el scroll.
-3. **Caso real (anclado):** portátil y teléfono con Fisioymés. La web se recorre dentro de las pantallas al ritmo del scroll y, al lado, los tres pasos del caso se iluminan por turnos.
-4. **Reseña:** cita de Diana en cursiva de Newsreader, a gran tamaño, iluminándose palabra a palabra.
+3. **Casos reales (anclados):** Maite Vicente y Fisioymés, uno tras otro. La página toma el color de cada cliente; portátil y teléfono recorren su web al ritmo del scroll y los tres pasos del caso se iluminan por turnos.
+4. **Reseñas:** las de Maite (publicada en Google) y Diana, en cursiva de Newsreader, sobre tarjetas blancas.
 5. **Sectores (galería horizontal anclada):** seis conceptos que pasan en horizontal como escaparates. Burbuja «Ver» junto al cursor y etiqueta «Concepto» siempre visible.
 6. **Servicios:** índice tipográfico enorme; cada fila se enciende al pasar (fondo de luz y anchura de letra).
 7. **Proceso:** cuatro tarjetas que se apilan al hacer scroll (es una secuencia real, así que va numerada).
 8. **Sobre mí:** manifiesto que se enciende con el scroll y trayectoria en línea de tiempo.
-9. **Contacto:** campo ámbar a sangre, el único color intenso. Titular gigante en negro y el botón de WhatsApp magnético.
+9. **Contacto:** campo azul tinta a sangre, el único bloque de color intenso de la marca. Titular gigante en blanco y el botón de WhatsApp magnético.
 10. **Pie:** «Sergio García» a todo el ancho, como firma.
 
 ## Color
 
-Noche azulada (no negro neutro), luz cálida para el texto y un solo acento: el ámbar de farola. Se usa en los botones, en los brillos del shader, en el foco y en el bloque de contacto.
+Blanco, tinta casi negra y un solo acento: el azul tinta. Se usa en los botones, el foco, las líneas del fondo y el bloque de contacto. Los colores de cada cliente (rosa y azul claro) solo aparecen dentro de su caso.
 
 Parejas comprobadas:
 
 | Pareja | Contraste |
 |---|---|
-| luz / noche | 16:1 |
-| luz-2 / noche | 11:1 |
-| tenue / noche | 6,4:1 |
-| sobre-farola / farola | 11,4:1 |
-| farola / noche (texto) | 11,4:1 |
+| texto / fondo | 18:1 |
+| texto-2 / fondo | 9,2:1 |
+| tenue / fondo | 5,8:1 |
+| sobre-acento / acento | 8,4:1 |
+| acento / fondo (texto) | 8,4:1 |
 
 ## Tipografía
 
@@ -111,24 +111,25 @@ Parejas comprobadas:
 
 - GSAP (ScrollTrigger y SplitText) con Lenis para el scroll suave (solo escritorio con ratón).
 - Curvas `expo.out` y `power3.out`. Entradas de 0,9-1,2 s; interacción por debajo de 300 ms.
-- **Reduced motion:** sin scroll suave, sin anclajes ni scrub. Todo visible y estático; el shader pinta un solo fotograma.
+- **Reduced motion:** sin scroll suave, sin anclajes ni scrub. Todo visible y estático; el fondo vivo pinta un solo fotograma.
 - El fondo animado tiene un botón de pausa (WCAG 2.2.2).
 - **Móvil (táctil):** scroll nativo, galería con deslizamiento nativo, sin anclajes largos y shader a menor resolución.
 - **Sin JavaScript:** todo el contenido está en el HTML y visible. El script solo añade el movimiento.
 
 ## Profundidad y materia
 
-- Grano de película fijo sobre toda la página (SVG de ruido, 7 % de opacidad).
-- Viñeta y pozos de luz ámbar.
+- Grano muy fino y oscuro sobre toda la página (SVG de ruido, 4 % de opacidad).
+- Luz azulada suave en el fondo vivo.
 - Maquetas de portátil y teléfono en CSS con bisel, reflejo y sombra real.
 - Marcos con chaflán y filete de luz.
 
 ## Honestidad
 
-Fisioymés es el único cliente real y se enseña como tal. Los sectores son conceptos y lo dicen en cada tarjeta. No hay cifras, logos ni reseñas inventadas.
+Maite Vicente y Fisioymés son los clientes reales y se enseñan como tales; los resultados de Maite se cuentan como los cuenta ella, sin cifras. Los sectores son conceptos y lo dicen en cada tarjeta. No hay cifras, logos ni reseñas inventadas.
 
 ## Decisiones descartadas
 
-- **v1 (papel blanco, azul bolígrafo, sin movimiento):** correcta pero plana. Quitaba lo genérico sin poner oficio en su lugar.
+- **v1 (papel blanco, azul bolígrafo, sin movimiento):** correcta pero plana. Esta versión recupera su paleta, pero con fondo vivo y casos que cambian el color de la página.
+- **v2 «Eixample de noche» (negro y ámbar, ciudad WebGL):** descartada el 12-12-2026 por oscura.
 - **Fondo 3D de icosaedro genérico:** bonito, pero podría ser la web de cualquiera. La ciudad de Cerdà solo puede ser de aquí.
 - **Cursor personalizado que sustituye al del sistema:** se mantiene el cursor nativo. La burbuja «Ver» es un complemento.

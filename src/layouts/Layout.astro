@@ -21,6 +21,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const C = contenido[lang];
+const pausaFondo = lang === 'en' ? ['Pause the animated background', 'Resume the animated background'] : lang === 'ca' ? ['Atura el fons animat', 'Reprèn el fons animat'] : ['Pausar el fondo animado', 'Reanudar el fondo animado'];
 const {
   titulo = C.site.titulo,
   descripcion = C.site.descripcion,
@@ -122,7 +123,7 @@ const grafo = {
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#08090d" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin-italic-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -165,6 +166,10 @@ const grafo = {
   </head>
   <body>
     {/* Hilo de lectura: CSS puro con scroll(). Donde no se soporte, no existe. */}
+    <canvas class="fondo-vivo" data-fondo aria-hidden="true"></canvas>
+    <button class="fondo-pausa" type="button" data-pausa-fondo hidden aria-pressed="false" data-pausar={pausaFondo[0]} data-reanudar={pausaFondo[1]}>
+      <span class="fondo-pausa__icono" aria-hidden="true"></span><span class="sr-only" data-texto>{pausaFondo[0]}</span>
+    </button>
     <div class="progreso" aria-hidden="true"></div>
     <slot />
     <script>

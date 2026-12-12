@@ -3,13 +3,13 @@
  *
  * Mejora progresiva: todo el contenido está en el HTML y se ve sin este script.
  * El script solo añade movimiento, y nada con prefers-reduced-motion (salvo el
- * fotograma fijo de la ciudad). En táctil, el scroll es el nativo.
+ * fotograma fijo del fondo). En táctil, el scroll es el nativo.
  */
+import { iniciarFondo } from './fondo';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { iniciarNoche } from './noche';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -25,20 +25,18 @@ if (!reducir && punteroFino) {
   gsap.ticker.lagSmoothing(0);
 }
 
-// ---- 2. La ciudad de fondo ----
-const lienzo = document.querySelector<HTMLCanvasElement>('[data-noche]');
+// ---- 2. Fondo vivo: luz y cuadrícula que respiran detrás de toda la página ----
+const lienzo = document.querySelector<HTMLCanvasElement>('[data-fondo]');
 const portada = document.querySelector<HTMLElement>('[data-portada]');
 if (lienzo) {
-  const progreso = () => (portada ? Math.min(1, Math.max(0, window.scrollY / portada.offsetHeight)) : 0);
-  const noche = iniciarNoche(lienzo, progreso);
-  if (noche) {
-    raiz.classList.add('noche-viva');
+  const fondo = iniciarFondo(lienzo, reducir);
+  if (fondo) {
     const boton = document.querySelector<HTMLButtonElement>('[data-pausa-fondo]');
     if (boton && !reducir) {
       boton.hidden = false;
       boton.addEventListener('click', () => {
-        const pausar = !noche.pausada;
-        if (pausar) noche.pausar(); else noche.reanudar();
+        const pausar = !fondo.pausada;
+        if (pausar) fondo.pausar(); else fondo.reanudar();
         boton.setAttribute('aria-pressed', String(pausar));
         const texto = boton.querySelector('[data-texto]');
         if (texto) texto.textContent = pausar ? boton.dataset.reanudar ?? '' : boton.dataset.pausar ?? '';
@@ -105,8 +103,8 @@ if (!reducir) {
   const mm = gsap.matchMedia();
 
   // ---- 7. Casos reales: pantallas que se recorren, pasos que se iluminan y la página que toma el color de cada cliente ----
-  const NOCHE = { '--c-fondo': 'rgb(8 9 13)', '--c-texto': 'rgb(237 233 225)', '--c-texto-2': 'rgb(201 197 189)', '--c-acento': 'rgb(255 178 74)', '--c-linea': 'rgb(58 61 71)' };
-  const claves = Object.keys(NOCHE);
+  const BASE = { '--c-fondo': 'rgb(255 255 255)', '--c-texto': 'rgb(15 17 21)', '--c-texto-2': 'rgb(69 74 87)', '--c-acento': 'rgb(43 74 158)', '--c-linea': 'rgb(201 205 214)' };
+  const claves = Object.keys(BASE);
   document.querySelectorAll<HTMLElement>('[data-caso]').forEach((caso) => {
     const pantallas = [...caso.querySelectorAll<HTMLElement>('[data-pantalla]')];
     const recorrido = (p: HTMLElement) => {
@@ -117,7 +115,7 @@ if (!reducir) {
       const estilo = getComputedStyle(caso);
       const tema = Object.fromEntries(claves.map((k) => [k, estilo.getPropertyValue(k).trim()]));
       const pasos = [...caso.querySelectorAll<HTMLElement>('[data-paso]')];
-      gsap.fromTo(caso, NOCHE, { ...tema, ease: 'none', immediateRender: true, scrollTrigger: { trigger: caso, start: 'top 90%', end: 'top 10%', scrub: true } });
+      gsap.fromTo(caso, BASE, { ...tema, ease: 'none', immediateRender: true, scrollTrigger: { trigger: caso, start: 'top 90%', end: 'top 10%', scrub: true } });
       const tl = gsap.timeline({
         scrollTrigger: { trigger: caso, start: 'top top', end: '+=230%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
       });
@@ -128,7 +126,7 @@ if (!reducir) {
         tl.fromTo(paso, { opacity: 0.26 }, { opacity: 1, duration: 0.08, ease: 'none' }, i * tramo);
         if (i < pasos.length - 1) tl.to(paso, { opacity: 0.26, duration: 0.08, ease: 'none' }, (i + 1) * tramo - 0.02);
       });
-      tl.fromTo(caso, tema, { ...NOCHE, ease: 'none', duration: 0.12, immediateRender: false }, 1.0);
+      tl.fromTo(caso, tema, { ...BASE, ease: 'none', duration: 0.12, immediateRender: false }, 1.0);
     });
     mm.add('(max-width: 999px)', () => {
       pantallas.forEach((p) => gsap.to(p.querySelector('img'), {

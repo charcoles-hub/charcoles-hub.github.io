@@ -7,6 +7,7 @@ uniform float uT;
 uniform float uS;
 uniform vec2 uM;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float h1(float x){ return fract(sin(x * 127.1 + 31.7) * 43758.5453); }
 float n(vec2 p){
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
@@ -17,22 +18,58 @@ float fbm(vec2 p){
   for (int i = 0; i < 4; i++){ v += a * n(p); p = p * 2.02 + 7.3; a *= 0.5; }
   return v;
 }
+float trafico(float pos, float linea, float velocidad){
+  float dir = h1(linea + 9.0) > 0.5 ? 1.0 : -1.0;
+  float largo = 11.0;
+  float cabeza = uT * velocidad * dir + h1(linea) * 40.0;
+  float u = mod((pos - cabeza) * dir, largo);
+  return exp(-u * 1.1) * smoothstep(0.0, 0.35, largo - u);
+}
 void main(){
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  float t = uT * 0.045;
-  vec2 q = p * 1.25 + vec2(0.0, uS * 0.00035);
-  float w = fbm(q + vec2(t, -t * 0.7) + fbm(q * 1.7 - t));
+  float m = min(uRes.x, uRes.y);
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / m;
+  float t = uT;
+  vec2 q = p * 1.1 + vec2(0.0, uS * 0.0003);
+  float w1 = fbm(q * 1.3 + vec2(t * 0.035, -t * 0.025) + fbm(q * 1.9 - t * 0.03));
+  float w2 = fbm(q * 0.9 + vec2(-t * 0.025, t * 0.032) + 5.0);
   vec3 azul = vec3(0.169, 0.29, 0.62);
+  vec3 vivo = vec3(0.22, 0.38, 0.9);
   vec3 col = vec3(1.0);
-  col = mix(col, vec3(0.86, 0.9, 1.0), smoothstep(0.32, 0.82, w) * 0.6);
-  vec2 g = p * 8.0 + vec2(t * 3.0, uS * 0.0008);
-  vec2 d = abs(fract(g) - 0.5);
-  float linea = smoothstep(0.478, 0.5, max(d.x, d.y));
-  float zona = smoothstep(0.42, 0.78, fbm(p * 2.2 + vec2(-t * 2.0, t * 1.4)));
+  col = mix(col, vec3(0.82, 0.88, 1.0), smoothstep(0.28, 0.78, w1) * 0.8);
+  col = mix(col, vec3(0.9, 0.87, 1.0), smoothstep(0.42, 0.85, w2) * 0.6);
+
+  float esc = 5.2;
+  vec2 g = p * esc + vec2(0.0, uS * 0.0007);
+  vec2 id = floor(g);
+  vec2 f = fract(g);
+  vec2 d = abs(f - 0.5);
+  float lx = smoothstep(0.482, 0.5, d.x);
+  float ly = smoothstep(0.482, 0.5, d.y);
+  float linea = max(lx, ly);
+
+  float celda = h(id);
+  float ventana = step(0.5, celda) * (0.5 + 0.5 * sin(t * 0.55 + celda * 40.0)) * (1.0 - linea);
+  col = mix(col, azul, ventana * 0.09);
+
+  float zona = smoothstep(0.15, 0.65, fbm(p * 1.5 + vec2(-t * 0.03, t * 0.022)));
   vec2 pm = p - uM;
-  float luz = exp(-dot(pm, pm) * 7.0);
-  col = mix(col, azul, linea * (0.035 + 0.15 * zona + 0.28 * luz));
-  col = mix(col, vec3(0.78, 0.85, 1.0), luz * 0.16);
+  float luz = exp(-dot(pm, pm) * 6.0);
+  col = mix(col, azul, linea * (0.11 + 0.13 * zona + 0.3 * luz));
+
+  float fy = floor(g.y + 0.5);
+  float fx = floor(g.x + 0.5);
+  float cy = 1.0 - smoothstep(0.0, 0.045, abs(g.y - fy));
+  float cx = 1.0 - smoothstep(0.0, 0.045, abs(g.x - fx));
+  float actY = step(0.4, h1(fy + 1.7));
+  float actX = step(0.4, h1(fx + 5.3));
+  float pulso = cy * actY * trafico(g.x, fy, 0.7 + h1(fy + 2.0) * 0.9)
+              + cx * actX * trafico(g.y, fx + 100.0, 0.6 + h1(fx + 4.0) * 0.9);
+  col = mix(col, vivo, clamp(pulso, 0.0, 1.0) * 0.6);
+
+  vec2 nodo = abs(f - 0.5);
+  float cruce = exp(-dot(0.5 - nodo, 0.5 - nodo) * 220.0);
+  col = mix(col, azul, cruce * (0.16 + 0.3 * luz));
+  col = mix(col, vec3(0.8, 0.86, 1.0), luz * 0.22);
   gl_FragColor = vec4(col, 1.0);
 }`;
 

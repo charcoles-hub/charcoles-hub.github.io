@@ -69,11 +69,11 @@ if (!reducir) {
   gsap.fromTo('[data-sube]', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.55 });
   raiz.classList.add('mov-listo');
 
-  // Al bajar, el contenido de la portada se aleja y la ciudad toma el plano.
+  // Al bajar, el contenido de la portada se aleja con calma cuando ya se ha leído.
   if (portada) {
     gsap.to('[data-portada-contenido]', {
-      yPercent: -14, autoAlpha: 0.15, ease: 'none',
-      scrollTrigger: { trigger: portada, start: 'top top', end: 'bottom top', scrub: true },
+      yPercent: -8, autoAlpha: 0.1, ease: 'none',
+      scrollTrigger: { trigger: portada, start: () => `top+=${Math.round(portada.offsetHeight * 0.5)} top`, end: 'bottom top', scrub: true, invalidateOnRefresh: true },
     });
   }
 

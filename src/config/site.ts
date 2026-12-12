@@ -150,6 +150,7 @@ export const RESENAS: Resena[] = [
     cargo: 'Fisioymés - Fisioterapia en Sant Cugat',
     estrellas: 5,
     url: 'https://fisioymes.com/es/',
+    fuente: 'google',
     fecha: '2026-09-24',
   },
 ];

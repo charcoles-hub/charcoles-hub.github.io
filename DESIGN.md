@@ -120,7 +120,7 @@ Parejas comprobadas:
 
 - Grano muy fino y oscuro sobre toda la página (SVG de ruido, 4 % de opacidad).
 - Lavados de color pálidos y curvas de nivel finas en el fondo vivo.
-- La reseña de Maite se muestra como tarjeta estilo Google (logo, estrellas, fecha y «Reseña publicada en Google») porque es una reseña publicada allí; la de Diana mantiene el estilo propio porque no lo está.
+- Las reseñas de Maite y Diana se muestran como tarjetas estilo Google (logo, estrellas, fecha y «Reseña publicada en Google») porque ambas están publicadas allí. Una reseña que no esté en Google usa el estilo propio (cita en Newsreader); el campo `fuente: 'google'` de `RESENAS` solo se pone si es verdad.
 - Maquetas de portátil y teléfono en CSS con bisel, reflejo y sombra real.
 - Marcos con chaflán y filete de luz.
 

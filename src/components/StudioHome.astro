@@ -256,7 +256,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .portada__titulo { max-width: 11em; }
   .portada__pie {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4.2fr) minmax(0, 2.8fr); gap: 28px 48px; align-items: end;
-    margin-top: clamp(28px, 4.5vh, 56px); padding-top: 28px; border-top: 1px solid rgb(15 17 21 / 0.12);
+    margin-top: clamp(28px, 4.5vh, 56px); padding-top: 28px; border-top: 1px solid rgb(15 17 21 / 0.3);
   }
   .portada__intro { max-width: 31em; color: var(--texto-2); font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem); }
   .portada__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -282,8 +282,8 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .manifiesto__texto { grid-column: 2; max-width: 27em; color: var(--texto-2); font-size: 1.12rem; }
   @media (max-width: 900px) { .manifiesto { grid-template-columns: 1fr; } .manifiesto__texto { grid-column: 1; } }
 
-  .caso-anclado[data-tema='maite'] { --c-fondo: rgb(247 228 226); --c-texto: rgb(46 28 32); --c-texto-2: rgb(91 66 71); --c-acento: rgb(138 52 70); --c-linea: rgb(217 185 187); }
-  .caso-anclado[data-tema='fisioymes'] { --c-fondo: rgb(230 240 248); --c-texto: rgb(15 34 56); --c-texto-2: rgb(59 80 104); --c-acento: rgb(23 88 143); --c-linea: rgb(184 207 227); }
+  .caso-anclado[data-tema='maite'] { --c-fondo: rgb(247 228 226); --c-texto: rgb(46 28 32); --c-texto-2: rgb(64 40 46); --c-acento: rgb(138 52 70); --c-linea: rgb(160 108 116); }
+  .caso-anclado[data-tema='fisioymes'] { --c-fondo: rgb(230 240 248); --c-texto: rgb(15 34 56); --c-texto-2: rgb(33 54 80); --c-acento: rgb(23 88 143); --c-linea: rgb(104 138 172); }
   .caso-anclado { background: var(--c-fondo); color: var(--c-texto); }
   .caso-anclado .etiqueta { color: var(--c-acento); }
   .caso-anclado .titulo-m, .caso-anclado .caso__pasos h4 { color: var(--c-texto); }
@@ -354,7 +354,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid var(--linea); color: var(--texto-2); font-size: 0.95rem; }
   .resena figcaption strong { color: var(--texto); font-weight: 600; font-size: 1.05rem; }
   .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
-  .resena--google { gap: 16px; border: 1px solid #dadce0; border-top: 1px solid #dadce0; border-radius: 12px; background: #fff; font-family: Roboto, Arial, system-ui, sans-serif; color: #202124; box-shadow: 0 1px 3px rgb(60 64 67 / 0.12); }
+  .resena--google { gap: 16px; border: 1px solid #b4b9c0; border-top: 1px solid #b4b9c0; border-radius: 12px; background: #fff; font-family: Roboto, Arial, system-ui, sans-serif; color: #202124; box-shadow: 0 1px 3px rgb(60 64 67 / 0.12); }
   .g__cabeza { display: flex; align-items: center; gap: 12px; }
   .g__avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #8e24aa; color: #fff; font-size: 1.2rem; font-weight: 500; }
   .g__quien { display: grid; min-width: 0; flex: 1; }
@@ -366,8 +366,8 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .g__estrellas { color: #fbbc04; font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
   .g__fecha { font-size: 0.875rem; color: #5f6368; }
   .g__texto { font-size: 1rem; line-height: 1.6; color: #202124; }
-  .g__pie { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #e8eaed; font-size: 0.875rem; color: #5f6368; }
-  .g__pie .resena__web { margin-left: auto; color: #1a73e8; font-weight: 500; text-decoration: none; padding: 12px 4px; margin-block: -12px; }
+  .g__pie { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #c8ccd1; font-size: 0.875rem; color: #5f6368; }
+  .g__pie .resena__web { margin-left: auto; color: #1558b8; font-weight: 500; text-decoration: none; padding: 12px 4px; margin-block: -12px; }
   .g__pie .resena__web:hover { text-decoration: underline; }
   .resena__web { justify-self: start; color: var(--texto); font-weight: 500; }
   .resena__fecha { color: var(--tenue); }

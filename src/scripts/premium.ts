@@ -103,7 +103,7 @@ if (!reducir) {
   const mm = gsap.matchMedia();
 
   // ---- 7. Casos reales: pantallas que se recorren, pasos que se iluminan y la página que toma el color de cada cliente ----
-  const BASE = { '--c-fondo': 'rgb(255 255 255)', '--c-texto': 'rgb(15 17 21)', '--c-texto-2': 'rgb(69 74 87)', '--c-acento': 'rgb(43 74 158)', '--c-linea': 'rgb(201 205 214)' };
+  const BASE = { '--c-fondo': 'rgb(255 255 255)', '--c-texto': 'rgb(15 17 21)', '--c-texto-2': 'rgb(43 48 60)', '--c-acento': 'rgb(43 74 158)', '--c-linea': 'rgb(111 120 140)' };
   const claves = Object.keys(BASE);
   document.querySelectorAll<HTMLElement>('[data-caso]').forEach((caso) => {
     const pantallas = [...caso.querySelectorAll<HTMLElement>('[data-pantalla]')];

@@ -135,3 +135,7 @@ Maite Vicente y Fisioymés son los clientes reales y se enseñan como tales; los
 - **Cuadrícula del Eixample en claro con tráfico de luz:** descartada el 12-12-2026: ensuciaba la lectura (texto pequeño a 3,8:1 en el 1 % más oscuro) y no era creativa.
 - **Fondo 3D de icosaedro genérico:** bonito, pero podría ser la web de cualquiera. La ciudad de Cerdà solo puede ser de aquí.
 - **Cursor personalizado que sustituye al del sistema:** se mantiene el cursor nativo. La burbuja «Ver» es un complemento.
+
+## Contraste (12-12-2026)
+
+En vez de seguir tocando el fondo, se oscurecen los textos secundarios y las líneas: `--texto-2` #2b303c, `--tenue` #434959, `--linea` #9aa2b3, `--linea-fuerte` #6f788c (borde de botones y tarjetas ≥ 3:1 sobre blanco). Los temas de caso (Maite, Fisioymés) siguen la misma regla con sus propios tonos.

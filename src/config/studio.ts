@@ -37,7 +37,7 @@ const es = {
   trabajoEtiqueta: 'Trabajo',
   trabajoTitulo: 'El diseño *se demuestra*.',
   trabajoIntro:
-    'Una web tiene que encajar con el negocio que hay detrás. Aquí tienes un proyecto real y varios conceptos por sector: puedes abrirlos y recorrerlos.',
+    'Una web tiene que encajar con el negocio que hay detrás. Aquí tienes dos proyectos reales y varios conceptos por sector: puedes abrirlos y recorrerlos.',
   caso: {
     etiqueta: 'Proyecto real · Fisioterapia',
     titulo: 'Menos búsqueda. Más claridad para pedir cita.',
@@ -52,6 +52,18 @@ const es = {
     verWeb: 'Ver la web publicada',
     pista: 'Pasa el ratón por la captura para recorrer la página entera.',
     alt: 'Captura de la web de Fisioymés, clínica de fisioterapia',
+  },
+  casoMaite: {
+    etiqueta: 'Proyecto real: Maite Vicente',
+    titulo: 'Una web que explica la terapia con calma.',
+    pasos: [
+      ['El punto de partida', 'Una consulta de psicología en Granollers con web nueva desde cero. Quien llega suele estar pasando un mal momento: tiene que entender enseguida si está en el sitio adecuado.'],
+      ['La decisión', 'Un titular que habla de lo que se siente, las frases con las que llega la gente ordenadas en una lista, y tres pasos claros para pedir la primera sesión. En castellano y catalán.'],
+      ['Lo que cuenta ella', 'Maite dice que ha mejorado su posición en Google y que sus pacientes le comentan que la web es bonita y clara. Sin cifras: no hay una medición comparable.'],
+    ],
+    verCaso: 'Leer el caso completo',
+    verWeb: 'Ver la web publicada',
+    alt: 'Captura de la web de Maite Vicente, psicóloga en Granollers',
   },
   conceptos: {
     etiqueta: 'Conceptos por sector',
@@ -168,7 +180,7 @@ const en: typeof es = {
   trabajoEtiqueta: 'Work',
   trabajoTitulo: 'Let the design *do the talking*.',
   trabajoIntro:
-    'A website should fit the business behind it. Here is a real client project and a few concepts: open them and look around.',
+    'A website should fit the business behind it. Here are two real client projects and a few concepts: open them and look around.',
   caso: {
     etiqueta: 'Client project · Physical therapy',
     titulo: 'Less searching. A clearer path to booking.',
@@ -183,6 +195,18 @@ const en: typeof es = {
     verWeb: 'Visit the live website',
     pista: 'Hover over the screenshot to scroll through the whole page.',
     alt: 'Screenshot of the Fisioymés physical therapy clinic website',
+  },
+  casoMaite: {
+    etiqueta: 'Client project: Maite Vicente',
+    titulo: 'A website that explains therapy calmly.',
+    pasos: [
+      ['The starting point', 'A psychology practice in Granollers with a brand-new website. People arrive in a hard moment: they need to see right away that they are in the right place.'],
+      ['The decision', 'A headline about what people feel, the phrases they arrive with laid out as a list, and three clear steps to book a first session. In Spanish and Catalan.'],
+      ['In her words', 'Maite says her Google ranking has improved and that patients tell her the site is beautiful and clear. No figures: there is no comparable measurement.'],
+    ],
+    verCaso: 'Read the case study (Spanish)',
+    verWeb: 'Visit the live website',
+    alt: 'Screenshot of the website of Maite Vicente, psychologist in Granollers',
   },
   conceptos: {
     etiqueta: 'Design concepts',
@@ -293,7 +317,7 @@ const ca: typeof es = {
   trabajoEtiqueta: 'Treballs',
   trabajoTitulo: 'El disseny *es demostra*.',
   trabajoIntro:
-    'Un web ha d’encaixar amb el negoci que hi ha al darrere. Aquí tens un projecte real i diversos conceptes per sector: els pots obrir i recórrer.',
+    'Un web ha d’encaixar amb el negoci que hi ha al darrere. Aquí tens dos projectes reals i diversos conceptes per sector: els pots obrir i recórrer.',
   caso: {
     etiqueta: 'Projecte real · Fisioteràpia',
     titulo: 'Menys cerca. Més claredat per demanar cita.',
@@ -308,6 +332,18 @@ const ca: typeof es = {
     verWeb: 'Veure el web publicat',
     pista: 'Passa el ratolí per la captura per recórrer la pàgina sencera.',
     alt: 'Captura del web de Fisioymés, clínica de fisioteràpia',
+  },
+  casoMaite: {
+    etiqueta: 'Projecte real: Maite Vicente',
+    titulo: 'Un web que explica la teràpia amb calma.',
+    pasos: [
+      ['El punt de partida', 'Una consulta de psicologia a Granollers amb web nou des de zero. Qui arriba sol estar passant un mal moment: ha d’entendre de seguida si és al lloc adequat.'],
+      ['La decisió', 'Un titular que parla del que se sent, les frases amb què arriba la gent ordenades en una llista, i tres passos clars per demanar la primera sessió. En català i castellà.'],
+      ['El que explica ella', 'La Maite diu que ha millorat la seva posició a Google i que els pacients li comenten que el web és maco i clar. Sense xifres: no hi ha una mesura comparable.'],
+    ],
+    verCaso: 'Llegir el cas complet (castellà)',
+    verWeb: 'Veure el web publicat',
+    alt: 'Captura del web de la Maite Vicente, psicòloga a Granollers',
   },
   conceptos: {
     etiqueta: 'Conceptes per sector',

@@ -126,6 +126,8 @@ export interface Resena {
   cargo: string;
   estrellas: 1 | 2 | 3 | 4 | 5;
   url?: string;
+  /** Solo si la reseña está de verdad publicada en esa plataforma. */
+  fuente?: 'google';
   /** ISO (YYYY-MM-DD). Se muestra como «mes año». */
   fecha: string;
 }
@@ -134,20 +136,21 @@ export interface Resena {
 // El formulario no añade reseñas automáticamente: se revisan antes de incluirlas aquí.
 export const RESENAS: Resena[] = [
   {
+    texto: 'Desde que recibí su primer email para presentarse noté que detrás a parte de alguien que intenta venderte sus servicios había conocimiento y una grandísima actitud enfocada al buen trabajo, a la gestión y resolución de imprevistos y a querer conseguir los mejores resultados posibles. Después de algún tiempo trabajando en en la web exponiendo lo que necesitábamos y lo que queríamos definitivamente no me equivoque porque es un crack! Sergio ha entendido perfectamente todo y además siempre con palabras bonitas que traspasan un simple trabajo. Mil gracias por tu profesionalidad, ayuda, conocimientos, buen gusto y ganas, ojala el mundo estuviera lleno de gente como tu!',
+    autor: 'Maite',
+    cargo: 'Psicóloga en Granollers',
+    estrellas: 5,
+    url: 'https://www.maitepsicologa.com/',
+    fuente: 'google',
+    fecha: '2026-12-09',
+  },
+  {
     texto: 'Muy buen trato y gran profesionalidad. Sergio es una persona muy atenta, cercana y pendiente de todos los detalles que necesita tu web. Siempre dispuesto a ayudarte y a buscar la mejor solución. Muy satisfecha con el trabajo realizado y, sobre todo, con los resultados que estamos obteniendo. ¡Totalmente recomendable!',
     autor: 'Diana',
     cargo: 'Fisioymés - Fisioterapia en Sant Cugat',
     estrellas: 5,
     url: 'https://fisioymes.com/es/',
     fecha: '2026-09-24',
-  },
-  {
-    texto: 'Desde que recibí su primer email para presentarse noté que detrás a parte de alguien que intenta venderte sus servicios había conocimiento y una grandísima actitud enfocada al buen trabajo, a la gestión y resolución de imprevistos y a querer conseguir los mejores resultados posibles. Después de algún tiempo trabajando en en la web exponiendo lo que necesitábamos y lo que queríamos definitivamente no me equivoque porque es un crack! Sergio ha entendido perfectamente todo y además siempre con palabras bonitas que traspasan un simple trabajo. Mil gracias por tu profesionalidad, ayuda, conocimientos, buen gusto y ganas, ojala el mundo estuviera lleno de gente como tu!',
-    autor: 'Maite',
-    cargo: 'Psicóloga en Granollers',
-    estrellas: 5,
-    url: 'https://www.maitepsicologa.com/',
-    fecha: '2026-12-09',
   },
 ];
 

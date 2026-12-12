@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Migas from '../../components/Migas.astro';
+import Contacto from '../../components/Contacto.astro';
+import Pie from '../../components/Pie.astro';
+import BarraMovil from '../../components/BarraMovil.astro';
+import { poster } from '../../config/posters';
+
+const captura = poster('maite-full');
+
+const problemas = [
+  'Quien busca un psicólogo suele estar pasando un mal momento: tiene que entender enseguida si está en el sitio adecuado.',
+  'La consulta atiende a adultos, adolescentes, niños, parejas y familias, y cada perfil busca algo distinto.',
+  'Hacía falta una web nueva desde cero, en castellano y catalán, con la cita a un solo paso.',
+];
+
+const decisiones = [
+  {
+    titulo: 'Hablar de lo que se siente',
+    texto: 'El titular, «Del ruido a la calma», y las frases con las que llega la gente («otra noche sin dormir», «no sé qué me pasa») se ordenan en una lista: «¿Qué te trae?».',
+  },
+  {
+    titulo: 'Un camino corto hasta la primera sesión',
+    texto: 'Tres pasos claros (reservar, la primera sesión, un plan) y los botones de cita, WhatsApp y llamada siempre a mano, también en el móvil.',
+  },
+  {
+    titulo: 'Un diseño con la calma de su consulta',
+    texto: 'Una paleta rosada y tipografía cálida, con movimiento suave que no distrae. Reseñas reales de Google y la presentación de las dos psicólogas.',
+  },
+];
+
+const migas = [
+  { nombre: 'Trabajo', url: '/#trabajo' },
+  { nombre: 'Maite Vicente', url: '/proyectos/maite-vicente/' },
+];
+const nav = [
+  { texto: 'Trabajo', href: '/#trabajo' },
+  { texto: 'Servicios', href: '/#servicios' },
+  { texto: 'Sectores', href: '/#sectores' },
+  { texto: 'Revisión gratis', href: '/revision-web-gratis/' },
+];
+const waTexto = 'Hola Sergio, he visto el proyecto de Maite Vicente y me gustaría hablar sobre mi web.';
+const casoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: 'Web de Maite Vicente, psicóloga en Granollers',
+  about: 'Diseño y desarrollo de la web de una consulta de psicología en Granollers',
+  creator: { '@id': new URL('/#sergio', Astro.site).href },
+  inLanguage: ['es', 'ca'],
+  url: new URL('/proyectos/maite-vicente/', Astro.site).href,
+};
+---
+
+<Layout
+  lang="es"
+  titulo="Web de Maite Vicente, psicóloga · Sergio García Ortiz"
+  descripcion="Cómo diseñé la web de una consulta de psicología en Granollers: clara para quien llega en un mal momento y con la primera sesión a un paso."
+  paginas={{ es: '/proyectos/maite-vicente/' }}
+  datos={[casoLd]}
+  migas={migas}
+>
+  <Cabecera lang="es" nav={nav} />
+
+  <main id="contenido">
+    <article>
+      <section class="intro wrap" aria-labelledby="titulo-caso">
+        <Migas migas={migas} />
+        <p class="etiqueta etiqueta--linea entra">Proyecto real · Psicología · Granollers</p>
+        <h1 id="titulo-caso" class="titulo-xl caso-titulo entra" style="--orden:1">Maite Vicente: una web que explica la terapia <em>con calma</em>.</h1>
+        <p class="entradilla entra" style="--orden:2">Diseñé desde cero la web de su consulta para que quien llega, a menudo en un mal momento, entienda enseguida cómo puede ayudarle y pueda pedir su primera sesión sin dar vueltas.</p>
+        <div class="intro__acciones entra" style="--orden:3">
+          <a class="boton boton--oscuro" href="https://www.maitepsicologa.com/" target="_blank" rel="noopener">Ver la web publicada<span class="icono" aria-hidden="true"></span></a>
+          <a class="boton boton--borde" href="#punto-de-partida">Leer el caso<span class="icono icono--abajo" aria-hidden="true"></span></a>
+        </div>
+        <ul class="ficha entra" style="--orden:4">
+          <li><span>Cliente</span>Maite Vicente</li>
+          <li><span>Sector</span>Psicología</li>
+          <li><span>Idiomas</span>Castellano y catalán</li>
+          <li><span>Trabajo</span>Web nueva: diseño y desarrollo</li>
+        </ul>
+      </section>
+
+      <section class="visual" aria-labelledby="titulo-visual">
+        <div class="wrap visual__dentro">
+          <div class="visual__texto" data-revela>
+            <p class="etiqueta etiqueta--linea">La web publicada</p>
+            <h2 id="titulo-visual" class="titulo-l">Una estructura que se puede <em>explorar</em>.</h2>
+            <p>La captura muestra la web publicada, con las partes de entrada animada ya reveladas.</p>
+            <p class="visual__pista">Pasa el ratón por la captura para recorrerla entera.</p>
+          </div>
+          <div class="marco visual__marco" tabindex="0" aria-label="Captura de la web de Maite Vicente">
+            <div class="marco__barra" aria-hidden="true"><i></i><i></i><i></i><span>maitepsicologa.com</span></div>
+            <div class="visual__pantalla">
+              <Image src={captura} width={1100} format="webp" quality={72} widths={[560, 820, 1100]} sizes="(min-width: 900px) 58vw, 92vw" alt="Captura de la web de Maite Vicente: portada con frases flotantes, reseñas, ayuda por tipo de persona, cómo empezar y presentación de las psicólogas" loading="eager" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion" id="punto-de-partida" aria-labelledby="titulo-partida">
+        <div class="wrap dos">
+          <div data-revela>
+            <p class="etiqueta etiqueta--linea">El punto de partida</p>
+            <h2 id="titulo-partida" class="titulo-l">Lo que tenía que <em>resolver</em>.</h2>
+          </div>
+          <ul class="fallos">{problemas.map((problema) => <li data-revela>{problema}</li>)}</ul>
+        </div>
+      </section>
+
+      <section class="seccion seccion--tinte" aria-labelledby="titulo-decisiones">
+        <div class="wrap dos">
+          <div data-revela>
+            <p class="etiqueta etiqueta--linea">El diseño</p>
+            <h2 id="titulo-decisiones" class="titulo-l">Decisiones para que <em>se entienda</em>.</h2>
+          </div>
+          <ol class="lista-num">
+            {decisiones.map((d, i) => <li data-revela><span>0{i + 1}</span><div><h3 class="subtitulo">{d.titulo}</h3><p>{d.texto}</p></div></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="titulo-resultado">
+        <div class="wrap resultado" data-revela>
+          <p class="etiqueta etiqueta--linea">Lo que puedes comprobar</p>
+          <h2 id="titulo-resultado" class="titulo-l">Una web que <em>se entiende</em>.</h2>
+          <p class="entradilla">Maite cuenta que su web ha mejorado su posición en Google y que sus pacientes le dicen que es bonita y clara. No presento cifras porque no hay una medición comparable de antes y después. Lo que sí puedes comprobar es la propia web: recórrela y mira cuánto tardas en saber qué hacer.</p>
+          <div class="intro__acciones">
+            <a class="boton boton--oscuro" href="https://www.maitepsicologa.com/" target="_blank" rel="noopener">Explorar la web de Maite<span class="icono" aria-hidden="true"></span></a>
+            <a class="boton boton--borde" href="/proyectos/fisioymes/">Ver otro caso: Fisioymés<span class="icono" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <Contacto
+      lang="es"
+      titulo="¿Tu web también debería *explicar mejor*?"
+      texto="Cuéntame qué hace tu negocio y a quién ayuda. Te respondo con una propuesta y un presupuesto por escrito, sin compromiso."
+      waTexto={waTexto}
+    />
+  </main>
+
+  <Pie lang="es" />
+  <BarraMovil lang="es" waTexto={waTexto} />
+</Layout>
+
+<style>
+  .caso-titulo { max-width: 13em; }
+  .ficha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--linea); list-style: none; }
+  .ficha li { display: grid; gap: 4px; font-weight: 500; }
+  .ficha span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--oliva); }
+  @media (max-width: 760px) { .ficha { grid-template-columns: 1fr 1fr; } }
+
+  .visual { overflow: hidden; background: var(--papel-3); }
+  .visual__dentro { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px clamp(40px, 6vw, 88px); align-items: start; padding-top: clamp(56px, 7vw, 96px); }
+  .visual__texto { padding-top: 12px; }
+  .visual__texto > p:not(.etiqueta) { margin-top: 20px; color: var(--tenue); max-width: 26em; }
+  .visual__pista { font-size: 0.9rem; }
+  @media (hover: none) { .visual__pista { display: none; } }
+  .visual__marco { border-bottom: 0; border-radius: var(--radio-s) var(--radio-s) 0 0; }
+  .visual__pantalla { height: min(720px, 80vh); overflow: hidden; }
+  .visual__pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .visual__pantalla img { transition: object-position 10s cubic-bezier(0.45, 0, 0.35, 1); }
+    .visual__marco:hover .visual__pantalla img, .visual__marco:focus-visible .visual__pantalla img { object-position: 50% 100%; transition-duration: 14s; }
+  }
+  @media (max-width: 900px) { .visual__dentro { grid-template-columns: 1fr; } .visual__pantalla { height: 520px; } }
+
+  .resultado { max-width: 900px; }
+  .resultado .entradilla { margin-top: 26px; max-width: 42em; }
+</style>

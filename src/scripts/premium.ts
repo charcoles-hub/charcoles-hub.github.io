@@ -104,26 +104,31 @@ if (!reducir) {
 
   const mm = gsap.matchMedia();
 
-  // ---- 7. Caso real: pantallas que se recorren y pasos que se iluminan ----
-  const caso = document.querySelector<HTMLElement>('[data-caso]');
-  if (caso) {
+  // ---- 7. Casos reales: pantallas que se recorren, pasos que se iluminan y la página que toma el color de cada cliente ----
+  const NOCHE = { '--c-fondo': 'rgb(8 9 13)', '--c-texto': 'rgb(237 233 225)', '--c-texto-2': 'rgb(201 197 189)', '--c-acento': 'rgb(255 178 74)', '--c-linea': 'rgb(58 61 71)' };
+  const claves = Object.keys(NOCHE);
+  document.querySelectorAll<HTMLElement>('[data-caso]').forEach((caso) => {
     const pantallas = [...caso.querySelectorAll<HTMLElement>('[data-pantalla]')];
     const recorrido = (p: HTMLElement) => {
       const img = p.querySelector('img');
       return img ? -(img.offsetHeight - p.clientHeight) : 0;
     };
     mm.add('(min-width: 1000px)', () => {
+      const estilo = getComputedStyle(caso);
+      const tema = Object.fromEntries(claves.map((k) => [k, estilo.getPropertyValue(k).trim()]));
       const pasos = [...caso.querySelectorAll<HTMLElement>('[data-paso]')];
+      gsap.fromTo(caso, NOCHE, { ...tema, ease: 'none', immediateRender: true, scrollTrigger: { trigger: caso, start: 'top 90%', end: 'top 10%', scrub: true } });
       const tl = gsap.timeline({
         scrollTrigger: { trigger: caso, start: 'top top', end: '+=230%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
       });
       pantallas.forEach((p) => tl.to(p.querySelector('img'), { y: () => recorrido(p), ease: 'none', duration: 1 }, 0));
-      tl.fromTo('[data-caso-progreso]', { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1 }, 0);
+      tl.fromTo(caso.querySelector('[data-caso-progreso]'), { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1 }, 0);
       const tramo = 1 / pasos.length;
       pasos.forEach((paso, i) => {
         tl.fromTo(paso, { opacity: 0.26 }, { opacity: 1, duration: 0.08, ease: 'none' }, i * tramo);
         if (i < pasos.length - 1) tl.to(paso, { opacity: 0.26, duration: 0.08, ease: 'none' }, (i + 1) * tramo - 0.02);
       });
+      tl.fromTo(caso, tema, { ...NOCHE, ease: 'none', duration: 0.12, immediateRender: false }, 1.0);
     });
     mm.add('(max-width: 999px)', () => {
       pantallas.forEach((p) => gsap.to(p.querySelector('img'), {
@@ -131,7 +136,7 @@ if (!reducir) {
         scrollTrigger: { trigger: p, start: 'top 85%', end: 'bottom 15%', scrub: true, invalidateOnRefresh: true },
       }));
     });
-  }
+  });
 
   // ---- 8. Galería horizontal de sectores (en móvil: deslizamiento nativo) ----
   mm.add('(min-width: 1000px)', () => {

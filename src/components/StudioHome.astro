@@ -14,8 +14,10 @@ import Whatsapp from './iconos/Whatsapp.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
 const c = contenido[lang];
-const fisio = poster('fisioymes-full');
-const fisioMovil = poster('fisioymes-movil');
+const casos = [
+  { tema: 'maite', nombre: 'Maite Vicente', etiquetaNombre: false, url: '/proyectos/maite-vicente/', web: 'https://www.maitepsicologa.com/', escritorio: poster('maite-full'), movil: poster('maite-movil'), textos: t.casoMaite, hreflang: lang === 'es' ? undefined : 'es' },
+  { tema: 'fisioymes', nombre: 'Fisioymés', etiquetaNombre: true, url: c.destacado.url, web: 'https://fisioymes.com/', escritorio: poster('fisioymes-full'), movil: poster('fisioymes-movil'), textos: t.caso, hreflang: lang === 'es' ? undefined : 'es' },
+];
 const wa = whatsapp(COMUN[lang].waTexto);
 const conSectores = lang !== 'en';
 const hreflangEs = lang === 'es' ? undefined : 'es';
@@ -53,6 +55,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
         </div>
         <ul class="portada__datos" data-sube aria-label={t.datosTitulo}>
           {t.datos.map((d) => <li><span class="icono icono--check" aria-hidden="true"></span>{d}</li>)}
+          <li><span class="icono icono--check" aria-hidden="true"></span><span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals' : 'Webs reales'}: <a class="portada__caso" href="#caso-maite">Maite Vicente</a> · <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a></span></li>
         </ul>
       </div>
     </div>
@@ -68,39 +71,41 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
       <p class="manifiesto__texto">{t.trabajoIntro}</p>
     </div>
 
-    <div class="caso-anclado" data-caso>
-      <article class="wrap caso" id="caso-fisioymes" aria-labelledby="titulo-caso">
-        <a class="dispositivos" href={c.destacado.url} hreflang={hreflangEs} aria-label={`${t.caso.verCaso}: Fisioymés`} data-cursor={t.cursorVer}>
-          <div class="portatil">
-            <div class="portatil__tapa">
-              <div class="portatil__pantalla" data-pantalla>
-                <Image src={fisio} width={1100} format="webp" quality={74} widths={[700, 1100]} sizes="(min-width: 1000px) 46vw, 88vw" alt={t.caso.alt} loading="lazy" />
+    {casos.map((k) => (
+      <div class="caso-anclado" data-caso data-tema={k.tema}>
+        <article class="wrap caso" id={`caso-${k.tema}`} aria-labelledby={`titulo-caso-${k.tema}`}>
+          <a class="dispositivos" href={k.url} hreflang={k.hreflang} aria-label={`${t.caso.verCaso}: ${k.nombre}`} data-cursor={t.cursorVer}>
+            <div class="portatil">
+              <div class="portatil__tapa">
+                <div class="portatil__pantalla" data-pantalla>
+                  <Image src={k.escritorio} width={1100} format="webp" quality={74} widths={[700, 1100]} sizes="(min-width: 1000px) 46vw, 88vw" alt={k.textos.alt} loading="lazy" />
+                </div>
+              </div>
+              <div class="portatil__base" aria-hidden="true"></div>
+            </div>
+            <div class="telefono">
+              <div class="telefono__pantalla" data-pantalla>
+                <Image src={k.movil} width={390} format="webp" quality={74} widths={[390]} sizes="220px" alt="" loading="lazy" />
               </div>
             </div>
-            <div class="portatil__base" aria-hidden="true"></div>
-          </div>
-          <div class="telefono">
-            <div class="telefono__pantalla" data-pantalla>
-              <Image src={fisioMovil} width={390} format="webp" quality={74} widths={[390]} sizes="220px" alt="" loading="lazy" />
+          </a>
+          <div class="caso__texto">
+            <p class="etiqueta">{k.textos.etiqueta.split(' · ')[0]}{k.etiquetaNombre ? `: ${k.nombre}` : ''}</p>
+            <h3 id={`titulo-caso-${k.tema}`} class="titulo-m">{k.textos.titulo}</h3>
+            <div class="caso__recorrido">
+              <span class="caso__progreso" data-caso-progreso aria-hidden="true"></span>
+              <ol class="caso__pasos">
+                {k.textos.pasos.map(([titulo, texto]) => <li data-paso><h4>{titulo}</h4><p>{texto}</p></li>)}
+              </ol>
+            </div>
+            <div class="caso__enlaces">
+              <a class="boton boton--oscuro" href={k.url} hreflang={k.hreflang} data-iman>{k.textos.verCaso}</a>
+              <a class="enlace" href={k.web} target="_blank" rel="noopener">{k.textos.verWeb}<span class="icono" aria-hidden="true"></span></a>
             </div>
           </div>
-        </a>
-        <div class="caso__texto">
-          <p class="etiqueta">{t.caso.etiqueta.split(' · ')[0]}: Fisioymés</p>
-          <h3 id="titulo-caso" class="titulo-m">{t.caso.titulo}</h3>
-          <div class="caso__recorrido">
-            <span class="caso__progreso" data-caso-progreso aria-hidden="true"></span>
-            <ol class="caso__pasos">
-              {t.caso.pasos.map(([titulo, texto]) => <li data-paso><h4>{titulo}</h4><p>{texto}</p></li>)}
-            </ol>
-          </div>
-          <div class="caso__enlaces">
-            <a class="boton boton--oscuro" href={c.destacado.url} hreflang={hreflangEs} data-iman>{t.caso.verCaso}</a>
-            <a class="enlace" href="https://fisioymes.com/" target="_blank" rel="noopener">{t.caso.verWeb}<span class="icono" aria-hidden="true"></span></a>
-          </div>
-        </div>
-      </article>
-    </div>
+        </article>
+      </div>
+    ))}
   </section>
 
   {/* 3 · La reseña, que se enciende palabra a palabra */}
@@ -119,6 +124,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
                 <strong>{r.autor}</strong>
                 <span>{r.cargo}</span>
                 {r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')} ↗</a>}
+                {r.fuente === 'google' && <span class="resena__fuente"><span class="icono icono--check" aria-hidden="true"></span>{lang === 'en' ? 'Review posted on Google' : lang === 'ca' ? 'Ressenya publicada a Google' : 'Reseña publicada en Google'}</span>}
                 <span class="resena__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
               </figcaption>
             </figure>
@@ -250,6 +256,8 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .portada__datos { list-style: none; display: grid; gap: 8px; font-size: 0.95rem; color: var(--luz-2); }
   .portada__datos li { display: flex; align-items: center; gap: 10px; }
   .portada__datos .icono { color: var(--farola); }
+  .portada__caso { display: inline-block; padding: 12px 2px; margin: -12px 0; color: var(--luz); text-decoration: underline; text-decoration-color: var(--farola); text-underline-offset: 4px; }
+  .portada__caso:hover { color: var(--farola); }
   .portada__pausa {
     position: absolute; z-index: 3; top: 104px; right: var(--margen);
     display: grid; place-items: center; width: 44px; height: 44px;
@@ -278,6 +286,18 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .manifiesto__texto { grid-column: 2; max-width: 27em; color: var(--luz-2); font-size: 1.12rem; }
   @media (max-width: 900px) { .manifiesto { grid-template-columns: 1fr; } .manifiesto__texto { grid-column: 1; } }
 
+  .caso-anclado[data-tema='maite'] { --c-fondo: rgb(247 228 226); --c-texto: rgb(46 28 32); --c-texto-2: rgb(91 66 71); --c-acento: rgb(138 52 70); --c-linea: rgb(217 185 187); }
+  .caso-anclado[data-tema='fisioymes'] { --c-fondo: rgb(230 240 248); --c-texto: rgb(15 34 56); --c-texto-2: rgb(59 80 104); --c-acento: rgb(23 88 143); --c-linea: rgb(184 207 227); }
+  .caso-anclado { background: var(--c-fondo); color: var(--c-texto); }
+  .caso-anclado .etiqueta { color: var(--c-acento); }
+  .caso-anclado .titulo-m, .caso-anclado .caso__pasos h4 { color: var(--c-texto); }
+  .caso-anclado .caso__pasos p { color: var(--c-texto-2); }
+  .caso-anclado .caso__recorrido { border-left-color: var(--c-linea); }
+  .caso-anclado .caso__progreso { background: var(--c-acento); }
+  .caso-anclado .boton--oscuro { background: var(--c-acento); color: #fff; }
+  .caso-anclado .boton--oscuro:hover { background: var(--c-acento); filter: brightness(1.12); box-shadow: 0 18px 50px -14px var(--c-acento); }
+  .caso-anclado .enlace { color: var(--c-texto); text-decoration-color: var(--c-acento); }
+  .caso-anclado .dispositivos { --sombra: 0 40px 90px -30px rgb(0 0 0 / 0.35); }
   .caso-anclado { display: grid; align-items: center; min-height: 100svh; padding-block: 72px; }
   .caso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 5vw, 100px); align-items: center; }
   .dispositivos { position: relative; display: block; padding: 0 9% 9% 0; }
@@ -338,6 +358,8 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.1); color: var(--luz-2); font-size: 0.95rem; }
   .resena figcaption strong { color: var(--luz); font-weight: 600; font-size: 1.05rem; }
   .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--farola); text-underline-offset: 5px; }
+  .resena__fuente { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--luz); font-weight: 500; font-size: 0.9rem; }
+  .resena__fuente .icono { color: var(--farola); }
   .resena__web { justify-self: start; color: var(--luz); font-weight: 500; }
   .resena__fecha { color: var(--tenue); }
   .resena__nota { margin-top: 18px; color: var(--tenue); font-size: 0.95rem; }

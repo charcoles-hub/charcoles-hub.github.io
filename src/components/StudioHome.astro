@@ -110,6 +110,24 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
         <h2 id="titulo-resenas" class="etiqueta">{c.resenas.titular}</h2>
         <div class="resenas-lista">
           {RESENAS.map((r) => (
+            r.fuente === 'google' ? (
+            <figure class="resena resena--google">
+              <header class="g__cabeza">
+                <span class="g__avatar" aria-hidden="true">{r.autor.charAt(0)}</span>
+                <div class="g__quien"><strong>{r.autor}</strong><span>{r.cargo}</span></div>
+                <svg class="g__logo" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              </header>
+              <div class="g__fila">
+                <span class="g__estrellas" role="img" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)}</span>
+                <span class="g__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
+              </div>
+              <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
+                <p class="g__texto">{lang === 'en' && r.textoEn ? r.textoEn : r.texto}</p>
+              </blockquote>
+              <p class="g__pie"><svg class="g__logo g__logo--s" aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>{lang === 'en' ? 'Review posted on Google' : lang === 'ca' ? 'Ressenya publicada a Google' : 'Reseña publicada en Google'}{r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')}</a>}</p>
+            </figure>
+            ) : (
+
             <figure class="resena">
               <span class="resena__estrellas" role="img" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)}</span>
               <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
@@ -119,10 +137,10 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
                 <strong>{r.autor}</strong>
                 <span>{r.cargo}</span>
                 {r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')} ↗</a>}
-                {r.fuente === 'google' && <span class="resena__fuente"><span class="icono icono--check" aria-hidden="true"></span>{lang === 'en' ? 'Review posted on Google' : lang === 'ca' ? 'Ressenya publicada a Google' : 'Reseña publicada en Google'}</span>}
                 <span class="resena__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
               </figcaption>
             </figure>
+            )
           ))}
         </div>
         <p class="resena__nota">{c.resenas.texto}</p>
@@ -336,8 +354,21 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid var(--linea); color: var(--texto-2); font-size: 0.95rem; }
   .resena figcaption strong { color: var(--texto); font-weight: 600; font-size: 1.05rem; }
   .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
-  .resena__fuente { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--texto); font-weight: 500; font-size: 0.9rem; }
-  .resena__fuente .icono { color: var(--acento); }
+  .resena--google { gap: 16px; border: 1px solid #dadce0; border-top: 1px solid #dadce0; border-radius: 12px; background: #fff; font-family: Roboto, Arial, system-ui, sans-serif; color: #202124; box-shadow: 0 1px 3px rgb(60 64 67 / 0.12); }
+  .g__cabeza { display: flex; align-items: center; gap: 12px; }
+  .g__avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #8e24aa; color: #fff; font-size: 1.2rem; font-weight: 500; }
+  .g__quien { display: grid; min-width: 0; flex: 1; }
+  .g__quien strong { font-size: 1rem; font-weight: 500; color: #202124; }
+  .g__quien span { font-size: 0.875rem; color: #5f6368; }
+  .g__logo { flex: none; width: 26px; height: 26px; }
+  .g__logo--s { width: 16px; height: 16px; }
+  .g__fila { display: flex; align-items: center; gap: 10px; }
+  .g__estrellas { color: #fbbc04; font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
+  .g__fecha { font-size: 0.875rem; color: #5f6368; }
+  .g__texto { font-size: 1rem; line-height: 1.6; color: #202124; }
+  .g__pie { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #e8eaed; font-size: 0.875rem; color: #5f6368; }
+  .g__pie .resena__web { margin-left: auto; color: #1a73e8; font-weight: 500; text-decoration: none; padding: 12px 4px; margin-block: -12px; }
+  .g__pie .resena__web:hover { text-decoration: underline; }
   .resena__web { justify-self: start; color: var(--texto); font-weight: 500; }
   .resena__fecha { color: var(--tenue); }
   .resena__nota { margin-top: 18px; color: var(--tenue); font-size: 0.95rem; }

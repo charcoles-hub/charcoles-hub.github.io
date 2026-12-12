@@ -1,7 +1,7 @@
 ---
 version: 2
 name: sergiogarciaweb
-description: El Eixample de día. Una web clara y viva para un estudio de diseño web de una persona. La cuadrícula de Cerdà respira detrás de toda la página y cada proyecto cambia el color de la web al suyo.
+description: Curvas de nivel. Una web clara y viva para un estudio de diseño web de una persona. Un relieve suave de líneas finas fluye detrás de toda la página y cada proyecto cambia el color de la web al suyo.
 colors:
   fondo: "#FFFFFF"
   fondo-2: "#F5F6F9"
@@ -66,18 +66,18 @@ components:
 
 ## Concepto
 
-**Cada negocio, su propia web.** Una página blanca con tinta casi negra y un único azul tinta, con la cuadrícula del Eixample dibujada en líneas finas que respira detrás de todo: un shader muy suave, claro, que sigue el cursor y se desplaza con el scroll. Al llegar a cada caso real, toda la página toma la paleta del cliente (rosa para Maite, azul claro para Fisioymés) y vuelve al blanco: es la prueba de que no se hacen plantillas.
+**Cada negocio, su propia web.** Una página blanca con tinta casi negra y un único azul tinta, con un relieve de curvas de nivel que fluye despacio detrás de todo: un shader muy suave, con lavados de azul, lila, rosa y menta pálidos, que se curva alrededor del cursor y se desplaza con el scroll. Está medido para no estorbar la lectura: el píxel más oscuro del fondo no baja de luminancia 0,75 y el 1 % más oscuro no baja de 0,80 (texto pequeño gris por encima de 4,5:1). Al llegar a cada caso real, toda la página toma la paleta del cliente (rosa para Maite, azul claro para Fisioymés) y vuelve al blanco: es la prueba de que no se hacen plantillas.
 
 - el azul tinta como único acento de la marca
 - el chaflán en botones y marcos
-- el fondo vivo: claro, sereno y nunca nervioso, con botón de pausa
+- el fondo vivo: curvas de nivel claras, serenas y nunca nerviosas, con botón de pausa
 - el cambio de paleta por caso como momento firma
 
 Cambio de rumbo (12-12-2026): la versión «de noche» (negro y ámbar) se descartó porque un fondo oscuro transmite estudio de diseño pero acerca poco a dueños de negocio. La paleta clara con azul tinta es la que ya había elegido Sergio en septiembre.
 
 ## Momentos (uno por sección)
 
-1. **Portada:** fondo vivo claro (cuadrícula y luz azulada que sigue al cursor). Titular enorme que sube por líneas desde una máscara. Los dos casos reales enlazados en la primera pantalla. El botón principal es magnético.
+1. **Portada:** fondo vivo claro (curvas de nivel que fluyen y se curvan alrededor del cursor). Titular enorme que sube por líneas desde una máscara. Los dos casos reales enlazados en la primera pantalla. El botón principal es magnético.
 2. **Manifiesto:** «El diseño se demuestra.» Las palabras se encienden una a una con el scroll.
 3. **Casos reales (anclados):** Maite Vicente y Fisioymés, uno tras otro. La página toma el color de cada cliente; portátil y teléfono recorren su web al ritmo del scroll y los tres pasos del caso se iluminan por turnos.
 4. **Reseñas:** las de Maite (publicada en Google) y Diana, en cursiva de Newsreader, sobre tarjetas blancas.
@@ -119,7 +119,8 @@ Parejas comprobadas:
 ## Profundidad y materia
 
 - Grano muy fino y oscuro sobre toda la página (SVG de ruido, 4 % de opacidad).
-- Luz azulada suave en el fondo vivo.
+- Lavados de color pálidos y curvas de nivel finas en el fondo vivo.
+- La reseña de Maite se muestra como tarjeta estilo Google (logo, estrellas, fecha y «Reseña publicada en Google») porque es una reseña publicada allí; la de Diana mantiene el estilo propio porque no lo está.
 - Maquetas de portátil y teléfono en CSS con bisel, reflejo y sombra real.
 - Marcos con chaflán y filete de luz.
 
@@ -131,5 +132,6 @@ Maite Vicente y Fisioymés son los clientes reales y se enseñan como tales; los
 
 - **v1 (papel blanco, azul bolígrafo, sin movimiento):** correcta pero plana. Esta versión recupera su paleta, pero con fondo vivo y casos que cambian el color de la página.
 - **v2 «Eixample de noche» (negro y ámbar, ciudad WebGL):** descartada el 12-12-2026 por oscura.
+- **Cuadrícula del Eixample en claro con tráfico de luz:** descartada el 12-12-2026: ensuciaba la lectura (texto pequeño a 3,8:1 en el 1 % más oscuro) y no era creativa.
 - **Fondo 3D de icosaedro genérico:** bonito, pero podría ser la web de cualquiera. La ciudad de Cerdà solo puede ser de aquí.
 - **Cursor personalizado que sustituye al del sistema:** se mantiene el cursor nativo. La burbuja «Ver» es un complemento.

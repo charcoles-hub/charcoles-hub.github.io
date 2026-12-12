@@ -37,12 +37,20 @@ if (lienzo) {
       boton.addEventListener('click', () => {
         const pausar = !fondo.pausada;
         if (pausar) fondo.pausar(); else fondo.reanudar();
+        document.dispatchEvent(new CustomEvent('fondo-pausa', { detail: pausar }));
         boton.setAttribute('aria-pressed', String(pausar));
         const texto = boton.querySelector('[data-texto]');
         if (texto) texto.textContent = pausar ? boton.dataset.reanudar ?? '' : boton.dataset.pausar ?? '';
       });
     }
   }
+}
+
+// ---- 2b. Objetos 3D flotantes en la portada (solo escritorio con ratón; carga diferida) ----
+if (portada && punteroFino && matchMedia('(min-width: 900px)').matches) {
+  const cargar = () => import('./objetos3d').then((m) => m.iniciarObjetos3D(portada, reducir)).catch(() => {});
+  if (document.readyState === 'complete') setTimeout(cargar, 300);
+  else addEventListener('load', () => setTimeout(cargar, 300), { once: true });
 }
 
 // ---- 3. Cabecera: transparente sobre la portada, sólida al bajar ----
@@ -135,6 +143,27 @@ if (!reducir) {
       }));
     });
   });
+
+  // ---- 7b. Dispositivos en 3D: se inclinan con el cursor y el teléfono flota delante del portátil ----
+  if (punteroFino) {
+    mm.add('(min-width: 1000px)', () => {
+      const limpiar: Array<() => void> = [];
+      document.querySelectorAll<HTMLElement>('[data-caso]').forEach((caso) => {
+        const disp = caso.querySelector<HTMLElement>('.dispositivos');
+        if (!disp) return;
+        gsap.set(disp, { '--rx': '3deg', '--ry': '-7deg' });
+        const mover = (e: PointerEvent) => {
+          const r = caso.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+          gsap.to(disp, { '--ry': `${-7 + nx * 9}deg`, '--rx': `${3 - ny * 7}deg`, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
+        };
+        caso.addEventListener('pointermove', mover);
+        limpiar.push(() => caso.removeEventListener('pointermove', mover));
+      });
+      return () => limpiar.forEach((f) => f());
+    });
+  }
 
   // ---- 8. Galería horizontal de sectores (en móvil: deslizamiento nativo) ----
   mm.add('(min-width: 1000px)', () => {

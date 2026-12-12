@@ -374,6 +374,8 @@ a.tarjeta:hover, .tarjeta:has(a:hover) { border-color: var(--linea-fuerte); }
 
 /* ---- Pie: la firma a todo el ancho ---- */
 .pie { position: relative; padding-block: 88px 28px; background: transparent; overflow: hidden; }
+.portada__objetos { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.portada__objetos.listo { opacity: 1; }
 .fondo-vivo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .fondo-pausa {
   position: fixed; z-index: 60; right: var(--margen); bottom: 20px;

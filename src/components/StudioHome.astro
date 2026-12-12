@@ -253,6 +253,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     padding-block: 150px clamp(36px, 6vh, 72px);
     background: transparent;
   }
+  .portada__contenido { position: relative; z-index: 1; }
   .portada__titulo { max-width: 11em; }
   .portada__pie {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4.2fr) minmax(0, 2.8fr); gap: 28px 48px; align-items: end;
@@ -297,6 +298,14 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .caso-anclado { display: grid; align-items: center; min-height: 100svh; padding-block: 72px; }
   .caso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 5vw, 100px); align-items: center; }
   .dispositivos { position: relative; display: block; padding: 0 9% 9% 0; }
+  @media (min-width: 1000px) {
+    .caso-anclado .dispositivos {
+      transform: perspective(1500px) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -7deg));
+      transform-style: preserve-3d;
+    }
+    .caso-anclado .telefono { transform: translateZ(90px); }
+    .caso-anclado .portatil { transform: translateZ(0); }
+  }
   .portatil__tapa {
     position: relative; padding: 2.2% 2.2% 3%;
     border-radius: 22px 22px 8px 8px;

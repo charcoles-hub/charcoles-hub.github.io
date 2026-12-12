@@ -143,3 +143,9 @@ En vez de seguir tocando el fondo, se oscurecen los textos secundarios y las lí
 ## Tipografía (12-12-2026)
 
 Titulares y subtítulos en Bricolage Grotesque (variable, eje de tamaño óptico, pesos 540-600, tracking de -0,025 a -0,045 em), elegida por Sergio frente a Fraunces, Instrument Serif y Familjen Grotesk. Cuerpo, menús y rótulos pequeños siguen en Archivo; las citas, en Newsreader cursiva. Servida desde `/fonts/`, con precarga.
+
+## Momentos 3D (12-12-2026)
+
+- **Portada:** siete piezas suaves (ventana azul, perla, anillo, píldora rosa de Maite, tile azul claro de Fisioymés, esfera azul, cubo blanco) flotan detrás del titular con Three.js, parallax con el cursor y con el scroll. Solo escritorio con ratón (≥900 px), carga diferida tras `load` (≈185 KB gz), se pausa fuera de pantalla, con la pestaña oculta y con el botón de pausa. Con «reducir movimiento» se pinta un fotograma fijo. En móvil no existe: la portada sigue siendo el relieve de curvas de nivel.
+- **Casos:** portátil y teléfono en CSS 3D (`perspective`, `rotateX/Y` animados con el cursor y teléfono a `translateZ(90px)`), sobre las pantallas reales que se recorren con el scroll. Sin WebGL: pesa cero y mantiene el contenido real.
+- Descartado: experiencia WebGL completa tipo Igloo (pesa demasiado para móvil) y titular 3D reactivo (compite con la lectura).

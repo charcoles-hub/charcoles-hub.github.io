@@ -55,3 +55,24 @@ const nombres: Record<Lang, string> = { es: 'Español', ca: 'Català', en: 'Engl
     </nav>
   )}
 </header>
+
+<script>
+  // Móvil, solo portada: el menú de la segunda fila se esconde al bajar y reaparece al subir.
+  const cab = document.querySelector<HTMLElement>('.cabecera--sobre');
+  if (cab) {
+    let ultimo = scrollY;
+    let esperando = false;
+    addEventListener('scroll', () => {
+      if (esperando) return;
+      esperando = true;
+      requestAnimationFrame(() => {
+        esperando = false;
+        const y = scrollY;
+        if (y < 80) { cab.classList.remove('cabecera--compacta'); ultimo = y; return; }
+        if (cab.matches(':focus-within')) return;
+        if (y - ultimo > 10) { cab.classList.add('cabecera--compacta'); ultimo = y; }
+        else if (ultimo - y > 10) { cab.classList.remove('cabecera--compacta'); ultimo = y; }
+      });
+    }, { passive: true });
+  }
+</script>

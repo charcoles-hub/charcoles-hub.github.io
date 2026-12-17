@@ -155,7 +155,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---- Estructura ---- */
 .wrap { width: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto; }
-.seccion { position: relative; padding-block: clamp(88px, 11vw, 176px); }
+.seccion { position: relative; padding-block: clamp(64px, 11vw, 176px); }
 .seccion--tinte { background: rgb(245 246 249 / 0.72); }
 .seccion--oscura { background: var(--superficie); color: var(--texto); }
 
@@ -267,17 +267,24 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 1080px) { .menu { gap: 20px; } .marca__rol { display: none; } }
 @media (max-width: 899px) {
   .menu, .cabecera__fin .boton { display: none; }
-  .cabecera__dentro { min-height: 64px; }
+  .cabecera__dentro { min-height: 56px; }
   .menu-movil {
-    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    display: flex; justify-content: space-between; gap: 0; overflow-x: auto; scrollbar-width: none;
+    max-height: 44px;
     border-top: 1px solid rgb(15 17 21 / 0.2);
-    font-size: 0.95rem; white-space: nowrap; padding-right: 32px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    font-size: 0.9rem; white-space: nowrap; padding-right: 20px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    transition: max-height 0.3s var(--ease-out), opacity 0.2s ease, visibility 0s;
   }
   .menu-movil::-webkit-scrollbar { display: none; }
-  .menu-movil a { display: flex; align-items: center; min-height: 48px; padding-inline: 10px; color: var(--texto-2); }
+  .menu-movil a { display: flex; align-items: center; min-height: 44px; padding-inline: 6px; color: var(--texto-2); }
   .menu-movil a:first-child { padding-left: 0; }
+  /* En la portada (cabecera fija, sin hueco en el flujo) el menú se esconde al bajar y vuelve al subir. */
+  .cabecera--sobre.cabecera--compacta .menu-movil {
+    max-height: 0; opacity: 0; visibility: hidden; border-top-color: transparent;
+    transition: max-height 0.3s var(--ease-out), opacity 0.2s ease, visibility 0s 0.3s;
+  }
 }
 
 /* ---- Migas de pan ---- */
@@ -387,7 +394,13 @@ a.tarjeta:hover, .tarjeta:has(a:hover) { border-color: var(--linea-fuerte); }
 .fondo-pausa:hover { border-color: var(--texto); color: var(--texto); }
 .fondo-pausa__icono { width: 12px; height: 12px; background: linear-gradient(to right, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
 .fondo-pausa[aria-pressed='true'] .fondo-pausa__icono { background: currentColor; clip-path: polygon(15% 0, 100% 50%, 15% 100%); }
-@media (max-width: 860px) { .fondo-pausa { bottom: 84px; } }
+/* En móvil vive dentro de la barra inferior, a la derecha, para no tapar el contenido. */
+@media (max-width: 899px) {
+  .fondo-pausa {
+    z-index: 61; right: max(12px, calc((100% - 620px) / 2)); bottom: calc(10px + env(safe-area-inset-bottom));
+    width: 48px; height: 52px; border-radius: var(--corte-s); corner-shape: bevel;
+  }
+}
 .pie__rejilla { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; padding-bottom: 56px; }
 .pie__marca .marca__nombre { font-size: 1.25rem; }
 .pie__marca p { max-width: 22em; margin-top: 14px; color: var(--texto-2); font-size: 0.97rem; }
@@ -427,6 +440,8 @@ a.tarjeta:hover, .tarjeta:has(a:hover) { border-color: var(--linea-fuerte); }
   .barra-movil a:last-child { color: var(--texto); border: 1px solid var(--linea-fuerte); }
   .barra-movil svg { width: 20px; height: 20px; }
   body:has(.barra-movil) { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  /* Hueco para el botón de pausa cuando está visible. */
+  body:has(.fondo-pausa:not([hidden])) .barra-movil { padding-right: calc(max(12px, calc((100% - 620px) / 2)) + 56px); }
 }
 
 /* ---- Formularios ---- */

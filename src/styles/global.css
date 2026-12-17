@@ -170,10 +170,13 @@ html.lenis, html.lenis body { height: auto; }
    A tamaño enorme, peso medio y tracking muy cerrado. El énfasis marcado con
    *…* en el contenido se lee como texto normal. */
 .titulo-xl, .titulo-l, .titulo-m, .subtitulo, h1 { font-family: var(--display); font-optical-sizing: auto; color: inherit; text-wrap: balance; }
-.titulo-xl { font-size: clamp(3.1rem, 1rem + 9.2vw, 10.5rem); font-weight: 540; line-height: 0.92; letter-spacing: -0.04em; }
-.titulo-l { font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.6rem); font-weight: 560; line-height: 0.96; letter-spacing: -0.037em; }
-.titulo-m { font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; }
-.titulo-xl em, .titulo-l em, .titulo-m em { font-style: normal; color: inherit; }
+.titulo-xl { font-size: clamp(3.1rem, 1rem + 9.2vw, 10.5rem); font-weight: 640; line-height: 0.92; letter-spacing: -0.04em; }
+.titulo-l { font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.6rem); font-weight: 650; line-height: 0.96; letter-spacing: -0.037em; }
+.titulo-m { font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.6rem); font-weight: 660; line-height: 1.05; letter-spacing: -0.025em; }
+.titulo-xl em, .titulo-l em, .titulo-m em {
+  font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.06em;
+  letter-spacing: -0.025em; color: var(--c-acento, var(--acento));
+}
 .subtitulo { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 .entradilla { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.55; color: var(--texto-2); max-width: 36em; }
 .texto-tenue { color: var(--tenue); }

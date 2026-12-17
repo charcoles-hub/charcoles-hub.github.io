@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { contenido, rutas, RESENAS, type Lang } from '../config/site';
 import { studio } from '../config/studio';
 import { SECTORES } from '../config/sectores';
-import { COMUN, plano, whatsapp } from '../config/comun';
+import { COMUN, enfasis, whatsapp } from '../config/comun';
 import { poster } from '../config/posters';
 import Cabecera from './Cabecera.astro';
 import Contacto from './Contacto.astro';
@@ -45,7 +45,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   {/* 1 · Portada: la ciudad en tiempo real y el titular enorme */}
   <section class="portada" data-portada data-movil-src={texturaMovil.src} data-ventana-src={texturaVentana.src} data-ventana-ratio={ratioVentana} aria-labelledby="titulo-portada">
     <div class="wrap portada__contenido" data-portada-contenido>
-      <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada>{plano(t.h1)}</h1>
+      <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada set:html={enfasis(t.h1)} />
       <div class="portada__pie">
         <p class="portada__intro" data-sube>{t.intro}</p>
         <div class="portada__acciones" data-sube>
@@ -65,7 +65,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   {/* 2 · Manifiesto y caso real anclado */}
   <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
     <div class="wrap manifiesto">
-      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" data-enciende>{plano(t.trabajoTitulo)}</h2>
+      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" data-enciende set:html={enfasis(t.trabajoTitulo)} />
       <p class="manifiesto__texto">{t.trabajoIntro}</p>
     </div>
 
@@ -155,7 +155,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   <section class="galeria" id={conSectores ? 'sectores' : 'conceptos'} data-galeria aria-labelledby="titulo-galeria">
     <div class="galeria__marco">
       <div class="wrap galeria__cabeza">
-        <h2 id="titulo-galeria" class="titulo-l">{plano(conSectores ? t.sectoresTitulo : t.conceptos.titulo)}</h2>
+        <h2 id="titulo-galeria" class="titulo-l" set:html={enfasis(conSectores ? t.sectoresTitulo : t.conceptos.titulo)} />
         <div class="galeria__textos">
           <p>{conSectores ? t.sectoresIntro : t.conceptos.intro}</p>
           {conSectores && <p class="galeria__aviso">{t.conceptos.intro}</p>}
@@ -195,7 +195,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   <section class="seccion servicios" id="servicios" aria-labelledby="titulo-servicios">
     <div class="wrap">
       <div class="cabeza">
-        <h2 id="titulo-servicios" class="titulo-l">{plano(t.serviciosTitulo)}</h2>
+        <h2 id="titulo-servicios" class="titulo-l" set:html={enfasis(t.serviciosTitulo)} />
       </div>
       <ul class="servicios__lista">
         {t.servicios.map(([titulo, texto, href]) => (
@@ -213,7 +213,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   <section class="seccion proceso" id="proceso" aria-labelledby="titulo-proceso">
     <div class="wrap">
       <div class="cabeza">
-        <h2 id="titulo-proceso" class="titulo-l">{plano(t.procesoTitulo)}</h2>
+        <h2 id="titulo-proceso" class="titulo-l" set:html={enfasis(t.procesoTitulo)} />
       </div>
       <ol class="proceso__lista">
         {t.proceso.map(([titulo, texto], i) => (
@@ -230,7 +230,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   {/* 7 · Sobre mí */}
   <section class="seccion sobre" id="sobre-mi" aria-labelledby="titulo-sobre">
     <div class="wrap sobre__rejilla">
-      <h2 id="titulo-sobre" class="titulo-l">{plano(t.sobreTitulo)}</h2>
+      <h2 id="titulo-sobre" class="titulo-l" set:html={enfasis(t.sobreTitulo)} />
       <div>
         <p class="cita sobre__manifiesto" data-enciende>{t.sobreTexto}</p>
         <ol class="trayectoria">

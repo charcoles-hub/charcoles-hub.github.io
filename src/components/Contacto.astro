@@ -1,6 +1,6 @@
 ---
 import { contenido, TELEFONO, type Lang } from '../config/site';
-import { COMUN, plano, whatsapp } from '../config/comun';
+import { COMUN, enfasis, whatsapp } from '../config/comun';
 import Whatsapp from './iconos/Whatsapp.astro';
 
 interface Props {
@@ -26,7 +26,7 @@ const email = contenido[lang].site.email;
   <div class="wrap">
     <div class="contacto__rejilla">
       <div>
-        <h2 class="titulo-l" id={`${id}-titulo`}>{plano(titulo)}</h2>
+        <h2 class="titulo-l" id={`${id}-titulo`} set:html={enfasis(titulo)} />
       </div>
       <div class="contacto__acciones">
         <p class="entradilla">{texto}</p>

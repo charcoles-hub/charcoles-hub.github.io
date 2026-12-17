@@ -65,7 +65,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   {/* 2 · Manifiesto y caso real anclado */}
   <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
     <div class="wrap manifiesto">
-      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" data-enciende set:html={enfasis(t.trabajoTitulo)} />
+      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" set:html={enfasis(t.trabajoTitulo)} />
       <p class="manifiesto__texto">{t.trabajoIntro}</p>
     </div>
 

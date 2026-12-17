@@ -59,6 +59,24 @@ if (cabecera) {
   ScrollTrigger.create({ start: 40, end: 'max', onToggle: (t) => cabecera.classList.toggle('cabecera--solida', t.isActive) });
 }
 
+/**
+ * Palabras clave de los títulos (<em>): se «escriben» a mano. Primero una pasada de contorno
+ * de izquierda a derecha, como el trazo de un bolígrafo, y justo detrás el relleno.
+ * Al terminar se quita todo y queda texto normal (seleccionable, nítido, igual para el SEO).
+ */
+function escribir(ems: Iterable<Element>, tl: gsap.core.Timeline, inicio: number) {
+  [...ems].forEach((m, i) => {
+    m.classList.add('escribiendo');
+    gsap.set(m, { '--trazo': 0, '--relleno': 0 });
+    const t = inicio + i * 0.8;
+    tl.to(m, { '--trazo': 118, duration: 1.05, ease: 'power1.inOut' }, t);
+    tl.to(m, {
+      '--relleno': 118, duration: 1.05, ease: 'power1.inOut',
+      onComplete: () => { m.classList.remove('escribiendo'); gsap.set(m, { clearProps: '--trazo,--relleno' }); },
+    }, t + 0.32);
+  });
+}
+
 if (!reducir) {
   // ---- 4. Entrada de la portada: el titular sube por líneas desde una máscara ----
   const titulo = document.querySelector<HTMLElement>('[data-titulo-portada]');
@@ -70,7 +88,10 @@ if (!reducir) {
       autoSplit: true,
       onSplit(self) {
         gsap.set(titulo, { visibility: 'visible' });
-        return gsap.from(self.lines, { yPercent: 115, duration: 1.25, ease: 'expo.out', stagger: 0.11, delay: 0.1 });
+        const tl = gsap.timeline({ delay: 0.1 });
+        tl.from(self.lines, { yPercent: 115, duration: 1.25, ease: 'expo.out', stagger: 0.11 }, 0);
+        escribir(titulo.querySelectorAll('em'), tl, 0.7);
+        return tl;
       },
     });
   }
@@ -240,7 +261,8 @@ if (!reducir) {
 
   // ---- 11. Títulos de sección: cada línea sube desde una máscara, con un leve giro, al entrar en pantalla ----
   // Va al final para que los pines de arriba ya existan cuando se calculan los disparadores.
-  document.querySelectorAll<HTMLElement>('h2.titulo-l:not([data-enciende]), h3.titulo-m').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('h2.titulo-l, h3.titulo-m').forEach((el) => {
+    if (el.hasAttribute('data-enciende')) return;
     let jugado = false;
     SplitText.create(el, {
       type: 'lines',
@@ -249,11 +271,10 @@ if (!reducir) {
       autoSplit: true,
       onSplit(self) {
         if (jugado) return;
-        return gsap.from(self.lines, {
-          yPercent: 112, rotate: 4, transformOrigin: '0% 100%',
-          duration: 1.15, ease: 'expo.out', stagger: 0.1,
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => { jugado = true; } },
-        });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => { jugado = true; } } });
+        tl.from(self.lines, { yPercent: 112, rotate: 4, transformOrigin: '0% 100%', duration: 1.15, ease: 'expo.out', stagger: 0.1 }, 0);
+        escribir(el.querySelectorAll('em'), tl, 0.55);
+        return tl;
       },
     });
   });

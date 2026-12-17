@@ -177,6 +177,15 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.06em;
   letter-spacing: -0.025em; color: var(--c-acento, var(--acento));
 }
+/* Mientras se «escribe» (lo pone el script): contorno + relleno que avanzan de izquierda a derecha. */
+em.escribiendo {
+  --acento-t: var(--c-acento, var(--acento));
+  color: transparent; -webkit-text-stroke: 0.9px var(--acento-t);
+  background-image: linear-gradient(100deg, var(--acento-t) calc(var(--relleno, 0) * 1% - 10%), transparent calc(var(--relleno, 0) * 1%));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--trazo, 0) * 1% - 10%), transparent calc(var(--trazo, 0) * 1%));
+  mask-image: linear-gradient(100deg, #000 calc(var(--trazo, 0) * 1% - 10%), transparent calc(var(--trazo, 0) * 1%));
+}
 .subtitulo { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 .entradilla { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.55; color: var(--texto-2); max-width: 36em; }
 .texto-tenue { color: var(--tenue); }

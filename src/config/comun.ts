@@ -121,7 +121,8 @@ const escapar = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').re
  * Los titulares marcan el énfasis con asteriscos: «Tu web *a tu altura*».
  * Devuelve HTML seguro (el texto se escapa) con el tramo marcado en <em>.
  */
-export const enfasis = (texto: string) => escapar(texto).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+// La puntuación que sigue pegada al énfasis entra en él: así el punto final también se «escribe».
+export const enfasis = (texto: string) => escapar(texto).replace(/\*([^*]+)\*([.,;:!?…]*)/g, '<em>$1$2</em>');
 
 /** El mismo texto sin los asteriscos, para <title>, alt o aria-label. */
 export const plano = (texto: string) => texto.replace(/\*/g, '');

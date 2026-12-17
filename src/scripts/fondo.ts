@@ -1,7 +1,13 @@
 const VERTICE = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }`;
 
+// highp es imprescindible: en móvil, mediump es de 16 bits y el hash con sin()*43758 se queda en 0.
+// Con ruido plano no hay curvas de nivel y el fondo se ve liso.
 const FRAGMENTO = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uT;
 uniform float uS;

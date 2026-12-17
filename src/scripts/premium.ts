@@ -238,5 +238,25 @@ if (!reducir) {
     }
   }
 
+  // ---- 11. Títulos de sección: cada línea sube desde una máscara, con un leve giro, al entrar en pantalla ----
+  // Va al final para que los pines de arriba ya existan cuando se calculan los disparadores.
+  document.querySelectorAll<HTMLElement>('h2.titulo-l:not([data-enciende]), h3.titulo-m').forEach((el) => {
+    let jugado = false;
+    SplitText.create(el, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'linea',
+      autoSplit: true,
+      onSplit(self) {
+        if (jugado) return;
+        return gsap.from(self.lines, {
+          yPercent: 112, rotate: 4, transformOrigin: '0% 100%',
+          duration: 1.15, ease: 'expo.out', stagger: 0.1,
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => { jugado = true; } },
+        });
+      },
+    });
+  });
+
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

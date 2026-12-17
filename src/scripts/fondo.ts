@@ -96,7 +96,9 @@ export function iniciarFondo(lienzo: HTMLCanvasElement, reducir: boolean): Fondo
   };
   medir();
   addEventListener('resize', medir);
+  // Solo con ratón: con el dedo, el halo se quedaba pintado como un círculo donde se tocó por última vez.
   addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
     objetivo.x = (e.clientX - innerWidth / 2) / innerHeight;
     objetivo.y = -(e.clientY - innerHeight / 2) / innerHeight;
   }, { passive: true });

@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { contenido, rutas, RESENAS, type Lang } from '../config/site';
 import { studio } from '../config/studio';
 import { SECTORES } from '../config/sectores';
@@ -14,9 +14,6 @@ import Whatsapp from './iconos/Whatsapp.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
 const c = contenido[lang];
-const texturaMovil = await getImage({ src: poster('maite-movil'), width: 390, format: 'webp', quality: 82 });
-const texturaVentana = await getImage({ src: poster('fisioymes-full'), width: 1100, format: 'webp', quality: 80 });
-const ratioVentana = (1440 / 1.6) / 4939;
 const casos = [
   { tema: 'maite', nombre: 'Maite Vicente', etiquetaNombre: false, url: '/proyectos/maite-vicente/', web: 'https://www.maitepsicologa.com/', escritorio: poster('maite-full'), movil: poster('maite-movil'), textos: t.casoMaite, hreflang: lang === 'es' ? undefined : 'es' },
   { tema: 'fisioymes', nombre: 'Fisioymés', etiquetaNombre: true, url: c.destacado.url, web: 'https://fisioymes.com/', escritorio: poster('fisioymes-full'), movil: poster('fisioymes-movil'), textos: t.caso, hreflang: lang === 'es' ? undefined : 'es' },
@@ -42,15 +39,11 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
 <Cabecera lang={lang} nav={nav} idiomas={rutas} sobre />
 
 <main id="contenido">
-  {/* 1 · Portada: la ciudad en tiempo real y el titular enorme */}
-  <section class="portada" data-portada data-movil-src={texturaMovil.src} data-ventana-src={texturaVentana.src} data-ventana-ratio={ratioVentana} aria-labelledby="titulo-portada">
-    <div class="portada__vista" aria-hidden="true">
-      <span class="portada__ventana"><i></i><Image src={poster('fisioymes-full')} width={560} height={350} fit="cover" position="top" format="webp" quality={74} widths={[560]} sizes="560px" alt="" loading="lazy" /></span>
-      <span class="portada__movil"><Image src={poster('maite-movil')} width={200} height={410} fit="cover" position="top" format="webp" quality={76} widths={[200]} sizes="200px" alt="" loading="lazy" /></span>
-    </div>
-    <div class="wrap portada__contenido" data-portada-contenido>
-      <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada set:html={enfasis(t.h1)} />
-      <div class="portada__pie">
+  {/* 1 · Portada: el titular y, al lado, dos webs reales publicadas */}
+  <section class="portada" data-portada aria-labelledby="titulo-portada">
+    <div class="wrap portada__rejilla" data-portada-contenido>
+      <div class="portada__texto">
+        <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada set:html={enfasis(t.h1)} />
         <p class="portada__intro" data-sube>{t.intro}</p>
         <div class="portada__acciones" data-sube>
           <a class="boton boton--oscuro" href={wa} data-iman><Whatsapp />{t.ctaPrincipal}</a>
@@ -60,9 +53,29 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
         </div>
         <ul class="portada__datos" data-sube aria-label={t.datosTitulo}>
           {t.datos.map((d) => <li><span class="icono icono--check" aria-hidden="true"></span>{d}</li>)}
-          <li><span class="icono icono--check" aria-hidden="true"></span><span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals' : 'Webs reales'}: <a class="portada__caso" href="#caso-maite">Maite Vicente</a> {lang === 'en' ? 'and' : lang === 'ca' ? 'i' : 'y'} <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a></span></li>
         </ul>
       </div>
+      <figure class="portada__trabajo" data-sube>
+        <a class="dispositivos" href="#trabajo" aria-label={lang === 'en' ? 'See the live client sites' : lang === 'ca' ? 'Veure les webs reals' : 'Ver las webs reales'}>
+          <div class="portatil">
+            <div class="portatil__tapa">
+              <div class="portatil__pantalla">
+                <Image src={poster('fisioymes-full')} width={1100} height={688} fit="cover" position="top" format="webp" quality={78} widths={[560, 820, 1100]} sizes="(min-width: 1000px) 44vw, 86vw" alt={lang === 'en' ? 'Fisioymés website on a laptop' : lang === 'ca' ? 'Web de Fisioymés en un portàtil' : 'Web de Fisioymés en un portátil'} loading="eager" />
+              </div>
+            </div>
+            <div class="portatil__base" aria-hidden="true"></div>
+          </div>
+          <div class="telefono">
+            <div class="telefono__pantalla">
+              <Image src={poster('maite-movil')} width={390} height={845} fit="cover" position="top" format="webp" quality={78} widths={[260, 390]} sizes="(min-width: 1000px) 11vw, 32vw" alt={lang === 'en' ? 'Maite Vicente website on a phone' : lang === 'ca' ? 'Web de Maite Vicente en un mòbil' : 'Web de Maite Vicente en un móvil'} loading="eager" />
+            </div>
+          </div>
+        </a>
+        <figcaption class="portada__leyenda">
+          <span class="icono icono--check" aria-hidden="true"></span>
+          <span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals, publicades' : 'Webs reales, publicadas'}: <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a> {lang === 'en' ? 'and' : lang === 'ca' ? 'i' : 'y'} <a class="portada__caso" href="#caso-maite">Maite Vicente</a></span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -255,57 +268,40 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   /* ---- 1 · Portada ---- */
   .portada {
     position: relative; isolation: isolate; overflow: hidden;
-    display: grid; align-items: end;
-    min-height: max(100svh, 700px);
-    padding-block: 150px clamp(36px, 6vh, 72px);
+    display: grid; align-items: center;
+    min-height: max(100svh, 680px);
+    padding-block: 128px clamp(48px, 7vh, 88px);
     background: transparent;
   }
-  .portada__contenido { position: relative; z-index: 1; }
+  .portada__rejilla { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .portada__texto { display: grid; justify-items: start; gap: 28px; }
   .portada__titulo { max-width: 11em; }
-  .portada__pie {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4.2fr) minmax(0, 2.8fr); gap: 28px 48px; align-items: end;
-    margin-top: clamp(28px, 4.5vh, 56px); padding-top: 28px; border-top: 1px solid rgb(15 17 21 / 0.3);
-  }
   .portada__intro { max-width: 31em; color: var(--texto-2); font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem); }
   .portada__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-  .portada__datos { list-style: none; display: grid; gap: 8px; font-size: 0.95rem; color: var(--texto-2); }
-  .portada__datos li { display: flex; align-items: center; gap: 10px; }
-  .portada__datos .icono { color: var(--acento); }
+  .portada__datos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; font-size: 0.95rem; color: var(--texto-2); }
+  .portada__datos li { display: flex; align-items: center; gap: 8px; }
+  .portada__datos .icono, .portada__leyenda .icono { color: var(--acento); flex: none; }
+  .portada__trabajo { margin: 0; display: grid; gap: 22px; }
+  .portada__leyenda { display: flex; align-items: center; gap: 8px; justify-self: start; font-size: 0.95rem; color: var(--texto-2); }
   .portada__caso { display: inline-block; padding: 12px 2px; margin: -12px 0; color: var(--texto); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; }
   .portada__caso:hover { color: var(--acento); }
-  .portada__vista { display: none; }
-  @media (min-width: 1000px) and (max-width: 1199px) and (min-height: 700px), (min-width: 1000px) and (min-height: 700px) and (not ((hover: hover) and (pointer: fine))) {
-    .portada__vista {
-      --h: clamp(170px, 24vh, 270px);
-      display: block; position: absolute; z-index: 0; top: 92px; right: var(--margen, 4vw);
-      width: calc(var(--h) * 1.62); height: var(--h); pointer-events: none;
-      perspective: 1400px;
+  .portada .dispositivos { --sombra: 0 40px 90px -30px rgb(15 17 21 / 0.35); }
+  @media (min-width: 1000px) {
+    .portada__rejilla { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: center; }
+    .portada__titulo { font-size: clamp(3.4rem, 0.6rem + 5.4vw, 7.4rem); }
+    .portada__trabajo { margin-right: calc(var(--margen) * -0.5); }
+    .portada .dispositivos {
+      transform: perspective(1500px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -11deg));
+      transform-style: preserve-3d;
     }
-    .portada__ventana {
-      position: absolute; right: calc(var(--h) * 0.18); top: 0; width: calc(var(--h) * 1.36); height: calc(var(--h) * 0.85);
-      overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid rgb(43 74 158 / 0.25);
-      box-shadow: 0 34px 70px -30px rgb(20 40 100 / 0.45), 0 0 0 6px rgb(255 255 255 / 0.55);
-      transform: rotateY(-14deg) rotateX(4deg);
-    }
-    .portada__ventana i { display: block; height: 18px; background: #eef1f7; border-bottom: 1px solid #dde2ec; }
-    .portada__ventana img { width: 100%; height: calc(100% - 18px); object-fit: cover; object-position: top; }
-    .portada__movil {
-      position: absolute; right: 0; bottom: calc(var(--h) * -0.08); width: calc(var(--h) * 0.46); height: calc(var(--h) * 0.94);
-      padding: 6px; border-radius: 22px; background: #15181f; box-shadow: 0 30px 60px -24px rgb(20 30 60 / 0.55);
-      transform: rotateY(-10deg) rotateZ(-3deg);
-    }
-    .portada__movil img { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; object-position: top; }
-  }
-  @media (max-width: 1100px) {
-    .portada__pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .portada__intro { grid-column: 1 / -1; }
+    .portada .telefono { transform: translateZ(90px); }
   }
   @media (max-width: 640px) {
-    .portada { padding-top: 140px; }
-    .portada__pie { grid-template-columns: minmax(0, 1fr); }
+    .portada { padding-top: 132px; }
+    .portada__acciones { width: 100%; }
     .portada__acciones .boton { width: 100%; }
+    .portada__datos { display: grid; }
   }
-
   /* ---- 2 · Manifiesto y caso ---- */
   .trabajo { position: relative; padding-top: clamp(64px, 12vw, 190px); }
   .manifiesto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; margin-bottom: clamp(40px, 6vw, 96px); }

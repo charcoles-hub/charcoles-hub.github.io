@@ -46,13 +46,6 @@ if (lienzo) {
   }
 }
 
-// ---- 2b. Objetos 3D flotantes en la portada (solo escritorio con ratón; carga diferida) ----
-if (portada && punteroFino && matchMedia('(min-width: 1200px)').matches) {
-  const cargar = () => import('./objetos3d').then((m) => m.iniciarObjetos3D(portada, reducir)).catch(() => {});
-  if (document.readyState === 'complete') setTimeout(cargar, 300);
-  else addEventListener('load', () => setTimeout(cargar, 300), { once: true });
-}
-
 // ---- 3. Cabecera: transparente sobre la portada, sólida al bajar ----
 const cabecera = document.querySelector('.cabecera');
 if (cabecera) {
@@ -169,15 +162,16 @@ if (!reducir) {
   if (punteroFino) {
     mm.add('(min-width: 1000px)', () => {
       const limpiar: Array<() => void> = [];
-      document.querySelectorAll<HTMLElement>('[data-caso]').forEach((caso) => {
+      document.querySelectorAll<HTMLElement>('[data-caso], [data-portada]').forEach((caso) => {
         const disp = caso.querySelector<HTMLElement>('.dispositivos');
         if (!disp) return;
-        gsap.set(disp, { '--rx': '3deg', '--ry': '-7deg' });
+        const [bx, by] = caso.hasAttribute('data-portada') ? [4, -11] : [3, -7];
+        gsap.set(disp, { '--rx': `${bx}deg`, '--ry': `${by}deg` });
         const mover = (e: PointerEvent) => {
           const r = caso.getBoundingClientRect();
           const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
           const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-          gsap.to(disp, { '--ry': `${-7 + nx * 9}deg`, '--rx': `${3 - ny * 7}deg`, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(disp, { '--ry': `${by + nx * 9}deg`, '--rx': `${bx - ny * 7}deg`, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
         };
         caso.addEventListener('pointermove', mover);
         limpiar.push(() => caso.removeEventListener('pointermove', mover));

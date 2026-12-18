@@ -18,6 +18,7 @@ const CANDIDATOS = [
   '/usr/bin/chromium',
   '/usr/bin/google-chrome',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe',
 ].filter(Boolean);
 const navegador = CANDIDATOS.find((c) => existsSync(c));
@@ -30,41 +31,63 @@ if (!navegador) {
 // cargar file:// y, sin esto, salen las fuentes del sistema y la captura vacía.
 const datos = (ruta, tipo) => `data:${tipo};base64,${readFileSync(ruta).toString('base64')}`;
 const fuentes = `
-  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('${datos(`${publico}fonts/inter-latin-wght.woff2`, 'font/woff2')}') format('woff2'); }
-  @font-face { font-family: 'Instrument Serif'; src: url('${datos(`${publico}fonts/instrument-serif-latin.woff2`, 'font/woff2')}') format('woff2'); }
-  @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url('${datos(`${publico}fonts/instrument-serif-latin-italic.woff2`, 'font/woff2')}') format('woff2'); }
+  @font-face { font-family: 'Archivo'; font-weight: 100 900; src: url('${datos(`${publico}fonts/archivo-latin-var.woff2`, 'font/woff2')}') format('woff2'); }
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; src: url('${datos(`${publico}fonts/bricolage-grotesque-latin-opsz.woff2`, 'font/woff2')}') format('woff2'); }
+  @font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; src: url('${datos(`${publico}fonts/newsreader-latin-italic-var.woff2`, 'font/woff2')}') format('woff2'); }
 `;
-const captura = datos(`${raiz}src/assets/posters/fisioymes-full.png`, 'image/png');
+const ventana = datos(`${raiz}src/assets/posters/fisioymes-full.png`, 'image/png');
+const movil = datos(`${raiz}src/assets/posters/maite-movil.png`, 'image/png');
 
 const og = `<!doctype html><html><head><meta charset="utf-8"><style>
   ${fuentes}
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #f6f5ef; color: #1a2927; font-family: 'Inter', sans-serif; }
-  .fondo { position: absolute; right: -120px; top: -140px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(closest-side, #e1e5d7, transparent); }
-  .texto { position: absolute; left: 72px; top: 64px; width: 640px; }
-  .disponible { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #d9ddd1; border-radius: 999px; background: #fdfdfb; font-size: 20px; font-weight: 500; }
-  .disponible i { width: 10px; height: 10px; border-radius: 50%; background: #5f8f2e; }
-  h1 { margin-top: 30px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 104px; line-height: 0.95; letter-spacing: -0.02em; }
-  h1 em { color: #4f6b22; }
-  .pie { position: absolute; left: 72px; bottom: 58px; display: flex; align-items: baseline; gap: 18px; }
-  .pie strong { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; letter-spacing: -0.01em; }
-  .pie span { font-size: 22px; color: #56615d; }
-  .marco { position: absolute; right: -40px; top: 120px; width: 520px; border: 1px solid #b8c1b0; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -40px rgba(26,41,39,.5); transform: rotate(-2deg); }
-  .barra { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid #e6e9e1; background: #fbfbf8; }
-  .barra i { width: 10px; height: 10px; border-radius: 50%; background: #dfe3da; }
-  .marco img { display: block; width: 100%; height: 340px; object-fit: cover; object-position: top; }
-  .chip { position: absolute; right: 330px; top: 96px; z-index: 2; padding: 8px 16px; border-radius: 999px; background: #1a2927; color: #d4ef6a; font-size: 18px; font-weight: 600; }
-  .dominio { position: absolute; right: 72px; bottom: 62px; font-size: 22px; font-weight: 600; color: #1a2927; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; font-family: 'Archivo', sans-serif; color: #0f1115;
+    background:
+      radial-gradient(60% 70% at 88% 18%, rgb(219 229 255 / 0.95), transparent 70%),
+      radial-gradient(45% 55% at 70% 100%, rgb(255 235 240 / 0.9), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgb(230 247 242 / 0.8), transparent 70%),
+      #fff;
+  }
+  .curvas { position: absolute; inset: 0; opacity: 0.55; }
+  .texto { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 640px; display: flex; flex-direction: column; }
+  .marca { display: flex; align-items: baseline; gap: 14px; font-size: 26px; }
+  .marca b { font-family: 'Bricolage Grotesque'; font-weight: 700; letter-spacing: -0.02em; }
+  .marca span { color: #2b303c; font-size: 20px; }
+  h1 { margin-top: auto; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 96px; line-height: 0.95; letter-spacing: -0.045em; }
+  h1 em { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-size: 1.06em; letter-spacing: -0.025em; color: #2b4a9e; }
+  .pie { margin-top: 44px; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #2b303c; }
+  .pie strong { padding: 12px 22px; border-radius: 14px; background: #2b4a9e; color: #fff; font-weight: 600; font-size: 20px; }
+  .ventana {
+    position: absolute; right: -40px; top: 92px; width: 470px; height: 330px; border-radius: 18px; overflow: hidden;
+    background: #fff; border: 1px solid rgb(43 74 158 / 0.25);
+    box-shadow: 0 40px 80px -30px rgb(20 40 100 / 0.45), 0 0 0 8px rgb(255 255 255 / 0.55);
+    transform: perspective(1400px) rotateY(-14deg) rotateX(4deg);
+  }
+  .ventana i { display: block; height: 26px; background: #eef1f7; border-bottom: 1px solid #dde2ec; }
+  .ventana img { display: block; width: 100%; height: calc(100% - 26px); object-fit: cover; object-position: top; }
+  .movil {
+    position: absolute; right: 250px; top: 262px; width: 190px; height: 390px; border-radius: 30px; padding: 9px;
+    background: #15181f; box-shadow: 0 40px 70px -24px rgb(20 30 60 / 0.55);
+    transform: perspective(1400px) rotateY(-10deg) rotateZ(-3deg);
+  }
+  .movil img { display: block; width: 100%; height: 100%; border-radius: 22px; object-fit: cover; object-position: top; }
 </style></head><body>
-  <div class="fondo"></div>
-  <div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="${captura}"></div>
-  <span class="chip">Proyecto real</span>
+  <svg class="curvas" viewBox="0 0 1200 630" fill="none" stroke="#9fb0d8" stroke-width="1.2" aria-hidden="true">
+    <path d="M-20 120 C 180 60, 320 200, 520 140 S 860 40, 1220 150"/>
+    <path d="M-20 210 C 160 150, 340 300, 560 230 S 900 130, 1220 250"/>
+    <path d="M-20 520 C 200 470, 360 600, 600 540 S 960 450, 1220 560"/>
+    <path d="M-20 600 C 220 560, 420 660, 660 610 S 1000 540, 1220 620"/>
+    <path d="M780 -20 C 740 120, 900 200, 860 330 S 760 520, 840 650"/>
+  </svg>
   <div class="texto">
-    <span class="disponible"><i></i>Diseñador web freelance · Barcelona</span>
-    <h1>Diseño webs para que <em>te elijan a ti</em>.</h1>
+    <div class="marca"><b>Sergio García</b><span>Diseño y desarrollo web</span></div>
+    <h1>Diseño webs para que <em>te elijan a ti.</em></h1>
+    <div class="pie"><strong>sergiogarciaweb.com</strong><span>Webs a medida, con trato directo</span></div>
   </div>
-  <div class="pie"><strong>Sergio García</strong><span>Diseño y desarrollo web a medida</span></div>
-  <div class="dominio">sergiogarciaweb.com</div>
+  <div class="ventana"><i></i><img src="${ventana}" alt=""></div>
+  <div class="movil"><img src="${movil}" alt=""></div>
 </body></html>`;
 
 const svg = readFileSync(`${publico}favicon.svg`, 'utf8');

@@ -265,7 +265,7 @@ em.escribiendo {
 .marca__nombre { font-size: 1.12rem; font-weight: 620; font-stretch: 116%; letter-spacing: -0.02em; }
 .marca__rol { font-size: 0.8rem; color: var(--tenue); font-stretch: 106%; }
 .menu { display: flex; align-items: center; gap: 30px; font-size: 0.95rem; }
-.menu a { position: relative; padding-block: 12px; color: var(--texto-2); transition: color 0.2s ease; }
+.menu a { position: relative; padding-block: 12px; white-space: nowrap; color: var(--texto-2); transition: color 0.2s ease; }
 .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--acento); transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-expo); }
 .menu a:hover { color: var(--texto); }
 .menu a:hover::after { transform: scaleX(1); transform-origin: left; }
@@ -276,7 +276,8 @@ em.escribiendo {
 .idiomas a[aria-current] { color: var(--acento); }
 .cabecera .boton { min-height: 46px; padding: 11px 20px; font-size: 0.92rem; }
 .menu-movil { display: none; }
-@media (max-width: 1080px) { .menu { gap: 20px; } .marca__rol { display: none; } }
+@media (max-width: 1080px) { .menu { gap: 20px; } }
+@media (max-width: 1199px) { .marca__rol { display: none; } }
 @media (max-width: 899px) {
   .menu, .cabecera__fin .boton { display: none; }
   .cabecera__dentro { min-height: 56px; }
@@ -303,7 +304,7 @@ em.escribiendo {
 .migas { display: flex; flex-wrap: wrap; gap: 0 8px; margin: -11px 0 17px; font-size: 0.9rem; color: var(--tenue); }
 .migas li { display: flex; align-items: center; gap: 8px; list-style: none; }
 .migas li + li::before { content: '/'; color: var(--linea-fuerte); }
-.migas a { display: inline-block; padding-block: 11px; text-decoration: underline; text-decoration-color: var(--linea-fuerte); text-underline-offset: 4px; }
+.migas a { display: inline-block; min-width: 44px; padding-block: 11px; text-decoration: underline; text-decoration-color: var(--linea-fuerte); text-underline-offset: 4px; }
 .migas a:hover { color: var(--texto); text-decoration-color: currentColor; }
 
 /* ---- Marco de las capturas: chaflán con filete de luz ---- */
@@ -366,7 +367,7 @@ em.escribiendo {
 a.tarjeta:hover, .tarjeta:has(a:hover) { border-color: var(--linea-fuerte); }
 
 /* ---- Contacto: el campo azul, el único bloque de color intenso ---- */
-.contacto { position: relative; overflow: hidden; background: var(--acento); color: var(--sobre-acento); }
+.contacto { --c-acento: var(--sobre-acento); position: relative; overflow: hidden; background: var(--acento); color: var(--sobre-acento); }
 .contacto::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(90% 70% at 85% 0%, rgb(120 150 235 / 0.45), transparent 60%);
@@ -427,6 +428,7 @@ a.tarjeta:hover, .tarjeta:has(a:hover) { border-color: var(--linea-fuerte); }
   user-select: none;
 }
 .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding-top: 26px; border-top: 1px solid var(--linea); font-size: 0.9rem; color: var(--tenue); }
+@media (min-width: 900px) { .pie__base { padding-right: 64px; } }
 .pie__base nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .pie__base a { display: inline-block; padding-block: 8px; }
 .pie__base a:hover { color: var(--texto); }

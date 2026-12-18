@@ -79,7 +79,7 @@ function escribir(ems: Iterable<Element>, tl: gsap.core.Timeline, inicio: number
 
 if (!reducir) {
   // ---- 4. Entrada de la portada: el titular sube por líneas desde una máscara ----
-  const titulo = document.querySelector<HTMLElement>('[data-titulo-portada]');
+  const titulo = punteroFino ? document.querySelector<HTMLElement>('[data-titulo-portada]') : null;
   if (titulo) {
     SplitText.create(titulo, {
       type: 'lines',
@@ -95,7 +95,7 @@ if (!reducir) {
       },
     });
   }
-  gsap.fromTo('[data-sube]', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.55 });
+  if (punteroFino) gsap.fromTo('[data-sube]', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.55 });
   raiz.classList.add('mov-listo');
 
   // Al bajar, el contenido de la portada se aleja con calma cuando ya se ha leído.
@@ -195,7 +195,7 @@ if (!reducir) {
     const distancia = () => Math.max(0, pista.scrollWidth - raiz.clientWidth);
     gsap.to(pista, {
       x: () => -distancia(), ease: 'none',
-      scrollTrigger: { trigger: galeria, start: 'top top', end: () => `+=${distancia()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: galeria, start: 'top top', end: () => `+=${distancia()}`, pin: true, pinType: 'transform', scrub: 0.8, invalidateOnRefresh: true },
     });
     return () => galeria.classList.remove('galeria--anclada');
   });

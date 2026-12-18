@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Whatsapp from '../components/iconos/Whatsapp.astro';
+import { COMUN, whatsapp } from '../config/comun';
+
+const t = COMUN.es;
+const enlaces = [
+  { texto: 'Proyectos', href: '/#trabajo' },
+  { texto: 'Diseño web', href: '/diseno-web/' },
+  { texto: 'Rediseño web', href: '/rediseno-web/' },
+  { texto: 'Revisión gratuita de tu web', href: '/revision-web-gratis/' },
+];
+---
+
+<Layout lang="es" titulo="Página no encontrada · Sergio García Ortiz" descripcion="Esta dirección no existe o ha cambiado." paginas={{ es: '/' }} noindex>
+  <Cabecera lang="es" nav={[]} cta={{ texto: t.whatsapp, href: whatsapp(t.waTexto) }} />
+
+  <main id="contenido" class="perdida wrap">
+    <p class="etiqueta">Error 404</p>
+    <h1 class="titulo-xl">Esta página <em>no existe</em>.</h1>
+    <p class="entradilla">Puede que la dirección haya cambiado o tenga una errata. Desde aquí llegas a lo importante:</p>
+    <ul class="perdida__enlaces">
+      {enlaces.map((e) => <li><a class="enlace" href={e.href}>{e.texto}</a></li>)}
+    </ul>
+    <div class="perdida__acciones">
+      <a class="boton boton--oscuro" href="/">Ir a la portada<span class="icono" aria-hidden="true"></span></a>
+      <a class="boton boton--borde" href={whatsapp(t.waTexto)}><Whatsapp />{t.whatsapp}</a>
+    </div>
+  </main>
+
+  <Pie lang="es" />
+</Layout>
+
+<style>
+  .perdida { display: grid; justify-items: start; align-content: center; gap: 24px; min-height: 70svh; padding-block: 120px 96px; }
+  .perdida h1 { max-width: 11em; font-size: clamp(2.8rem, 1.4rem + 4.4vw, 5.4rem); }
+  .perdida__enlaces { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 0; list-style: none; }
+  .perdida__enlaces a { display: inline-flex; align-items: center; min-height: 44px; }
+  .perdida__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

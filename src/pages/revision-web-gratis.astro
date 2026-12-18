@@ -95,27 +95,29 @@ const faqLd = {
           <p class="cebo" aria-hidden="true"><label>No rellenar<input type="checkbox" name="botcheck" tabindex="-1" /></label></p>
 
           <h2 id="titulo-formulario" class="titulo-m">Pide tu revisión</h2>
-          <p class="campo">
-            <label for="web">La dirección de tu web</label>
-            <input id="web" name="Web" type="text" inputmode="url" autocomplete="url" placeholder="www.tunegocio.com" maxlength="200" required />
-          </p>
+          <div class="formulario__par">
+            <p class="campo">
+              <label for="web">La dirección de tu web</label>
+              <input id="web" name="Web" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.tunegocio.com" maxlength="200" required />
+            </p>
+            <p class="campo">
+              <label for="email">Tu email</label>
+              <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="120" required />
+            </p>
+          </div>
           <div class="formulario__par">
             <p class="campo">
               <label for="nombre">Tu nombre</label>
               <input id="nombre" name="Nombre" type="text" autocomplete="name" maxlength="80" required />
             </p>
             <p class="campo">
-              <label for="email">Tu email</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required />
+              <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+              <input id="telefono" name="Telefono" type="tel" autocomplete="tel" maxlength="30" />
             </p>
           </div>
           <p class="campo">
-            <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
-            <input id="telefono" name="Telefono" type="tel" autocomplete="tel" maxlength="30" />
-          </p>
-          <p class="campo">
             <label for="mensaje">¿Algo que te preocupe en especial? <span class="opcional">(opcional)</span></label>
-            <textarea id="mensaje" name="Mensaje" rows="3" maxlength="800"></textarea>
+            <textarea id="mensaje" name="Mensaje" rows="2" maxlength="800"></textarea>
           </p>
           <button class="boton boton--oscuro boton--ancho" type="submit">Enviar mi web para revisar<span class="icono" aria-hidden="true"></span></button>
           <p class="formulario__legal">
@@ -173,7 +175,7 @@ const faqLd = {
 <style>
   .revision { align-items: start; }
   .formulario {
-    display: grid; gap: 20px; padding: clamp(24px, 3.5vw, 40px); border: 1px solid var(--linea);
+    display: grid; gap: 16px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--linea);
     border-radius: 28px; background: var(--blanco); box-shadow: var(--sombra);
   }
   .formulario__par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -181,7 +183,7 @@ const faqLd = {
   .formulario__legal { font-size: 0.8rem; line-height: 1.55; color: var(--tenue); }
   .formulario__legal a { text-decoration: underline; text-underline-offset: 3px; }
   .formulario__alternativa { padding-top: 16px; border-top: 1px solid var(--linea); font-size: 0.92rem; color: var(--tenue); }
-  .formulario__alternativa a { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--tinta); font-weight: 600; }
+  .formulario__alternativa a { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; margin-left: 4px; color: var(--tinta); font-weight: 600; }
   .formulario__alternativa a:hover { color: var(--oliva); }
   .formulario__alternativa svg { width: 16px; height: 16px; }
   @media (max-width: 520px) { .formulario__par { grid-template-columns: 1fr; } }

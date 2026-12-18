@@ -17,7 +17,7 @@ const es = {
   h1: 'Diseño webs para que *te elijan a ti*.',
   intro:
     'Soy Sergio García, diseñador web freelance. Hago webs a medida, rápidas y pensadas para el móvil, que explican lo que haces, transmiten confianza y ponen fácil dar el siguiente paso. Para negocios de toda España, con trato directo de principio a fin.',
-  ctaPrincipal: 'Pide presupuesto sin compromiso',
+  ctaPrincipal: 'Pide presupuesto por WhatsApp',
   ctaSecundario: { texto: 'Revisión gratuita de tu web', href: '/revision-web-gratis/' },
   datos: ['Presupuesto por escrito en 24 h', 'Web y dominio a tu nombre', 'Sin intermediarios'],
   datosTitulo: 'Cómo trabajo',
@@ -160,7 +160,7 @@ const en: typeof es = {
   h1: 'Websites that make customers *choose you*.',
   intro:
     'I’m Sergio García, a freelance web designer. I build custom websites that are fast and made for mobile, that explain what you do, inspire confidence and make the next step easy. For businesses across Spain, working directly with me from start to finish.',
-  ctaPrincipal: 'Get a quote, no obligation',
+  ctaPrincipal: 'Get a quote on WhatsApp',
   ctaSecundario: { texto: 'See my work', href: '#trabajo' },
   datos: ['A written quote within 24 hours', 'Website and domain in your name', 'No middlemen'],
   datosTitulo: 'How I work',
@@ -297,7 +297,7 @@ const ca: typeof es = {
   h1: 'Dissenyo webs perquè *et triïn a tu*.',
   intro:
     'Soc en Sergio García, dissenyador web freelance. Faig webs a mida, ràpides i pensades per al mòbil, que expliquen què fas, transmeten confiança i faciliten el següent pas. Per a negocis de tot Espanya, amb tracte directe de principi a fi.',
-  ctaPrincipal: 'Demana pressupost sense compromís',
+  ctaPrincipal: 'Demana pressupost per WhatsApp',
   ctaSecundario: { texto: 'Revisió gratuïta del teu web', href: '/revision-web-gratis/' },
   datos: ['Pressupost per escrit en 24 h', 'Web i domini al teu nom', 'Sense intermediaris'],
   datosTitulo: 'Com treballo',

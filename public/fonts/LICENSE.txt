@@ -1,7 +1,7 @@
-Archivo (variable, subset latin) — SIL Open Font License 1.1 — la fuente de la web
-Newsreader (cursiva variable, subset latin) — SIL Open Font License 1.1 — citas y manifiesto
-Inter (variable, subset latin) — SIL Open Font License 1.1 — solo para generar og.jpg
-Instrument Serif (subset latin, normal e italic) — SIL Open Font License 1.1 — solo para generar og.jpg
+Archivo (variable, subset latin) — SIL Open Font License 1.1 — el texto de la web
+Bricolage Grotesque (variable con opsz, subset latin) — SIL Open Font License 1.1 — titulares
+Newsreader (cursiva variable, subset latin) — SIL Open Font License 1.1 — palabras clave de los titulares y citas
+(Inter e Instrument Serif ya no se usan; sus avisos se conservan abajo por historial.)
 
 === Inter ===
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)

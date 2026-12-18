@@ -132,7 +132,7 @@ const grafo = {
     {/* Mejora progresiva: solo si va a haber movimiento se ocultan los estados
         iniciales de la entrada; si el módulo no arranca en 2,5 s, se enseña todo. */}
     <script is:inline>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         var r = document.documentElement;
         r.classList.add('mov');
         setTimeout(function () { if (!r.classList.contains('mov-listo')) r.classList.remove('mov'); }, 2500);
@@ -175,6 +175,7 @@ const grafo = {
     <slot />
     <script>
       import '../scripts/premium';
+      import '../scripts/analitica';
     </script>
   </body>
 </html>

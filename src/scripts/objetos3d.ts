@@ -165,6 +165,10 @@ export async function iniciarObjetos3D(portada: HTMLElement, reducir: boolean): 
   };
   function arrancar() { if (!frame && !reducir) frame = requestAnimationFrame(bucle); }
 
+  let pendiente = 0;
+  const repintar = () => { if (!pendiente) pendiente = requestAnimationFrame((t) => { pendiente = 0; if (visible) pinta(t); }); };
+  if (reducir) { addEventListener('scroll', repintar, { passive: true }); new ResizeObserver(repintar).observe(portada); }
+
   pinta(performance.now());
   lienzo.classList.add('listo');
   if (!reducir) arrancar();
@@ -173,6 +177,7 @@ export async function iniciarObjetos3D(portada: HTMLElement, reducir: boolean): 
     destruir() {
       cancelAnimationFrame(frame); ro.disconnect(); io.disconnect();
       removeEventListener('pointermove', alMover);
+      removeEventListener('scroll', repintar);
       document.removeEventListener('fondo-pausa', alPausar);
       document.removeEventListener('visibilitychange', alOcultar);
       renderer.dispose(); lienzo.remove();

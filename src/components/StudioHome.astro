@@ -44,6 +44,10 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
 <main id="contenido">
   {/* 1 · Portada: la ciudad en tiempo real y el titular enorme */}
   <section class="portada" data-portada data-movil-src={texturaMovil.src} data-ventana-src={texturaVentana.src} data-ventana-ratio={ratioVentana} aria-labelledby="titulo-portada">
+    <div class="portada__vista" aria-hidden="true">
+      <span class="portada__ventana"><i></i><Image src={poster('fisioymes-full')} width={560} height={350} fit="cover" position="top" format="webp" quality={74} widths={[560]} sizes="560px" alt="" loading="lazy" /></span>
+      <span class="portada__movil"><Image src={poster('maite-movil')} width={200} height={410} fit="cover" position="top" format="webp" quality={76} widths={[200]} sizes="200px" alt="" loading="lazy" /></span>
+    </div>
     <div class="wrap portada__contenido" data-portada-contenido>
       <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada set:html={enfasis(t.h1)} />
       <div class="portada__pie">
@@ -56,7 +60,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
         </div>
         <ul class="portada__datos" data-sube aria-label={t.datosTitulo}>
           {t.datos.map((d) => <li><span class="icono icono--check" aria-hidden="true"></span>{d}</li>)}
-          <li><span class="icono icono--check" aria-hidden="true"></span><span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals' : 'Webs reales'}: <a class="portada__caso" href="#caso-maite">Maite Vicente</a> · <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a></span></li>
+          <li><span class="icono icono--check" aria-hidden="true"></span><span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals' : 'Webs reales'}: <a class="portada__caso" href="#caso-maite">Maite Vicente</a> {lang === 'en' ? 'and' : lang === 'ca' ? 'i' : 'y'} <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a></span></li>
         </ul>
       </div>
     </div>
@@ -269,6 +273,29 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .portada__datos .icono { color: var(--acento); }
   .portada__caso { display: inline-block; padding: 12px 2px; margin: -12px 0; color: var(--texto); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; }
   .portada__caso:hover { color: var(--acento); }
+  .portada__vista { display: none; }
+  @media (min-width: 1000px) and (max-width: 1199px) and (min-height: 700px), (min-width: 1000px) and (min-height: 700px) and (not ((hover: hover) and (pointer: fine))) {
+    .portada__vista {
+      --h: clamp(170px, 24vh, 270px);
+      display: block; position: absolute; z-index: 0; top: 92px; right: var(--margen, 4vw);
+      width: calc(var(--h) * 1.62); height: var(--h); pointer-events: none;
+      perspective: 1400px;
+    }
+    .portada__ventana {
+      position: absolute; right: calc(var(--h) * 0.18); top: 0; width: calc(var(--h) * 1.36); height: calc(var(--h) * 0.85);
+      overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid rgb(43 74 158 / 0.25);
+      box-shadow: 0 34px 70px -30px rgb(20 40 100 / 0.45), 0 0 0 6px rgb(255 255 255 / 0.55);
+      transform: rotateY(-14deg) rotateX(4deg);
+    }
+    .portada__ventana i { display: block; height: 18px; background: #eef1f7; border-bottom: 1px solid #dde2ec; }
+    .portada__ventana img { width: 100%; height: calc(100% - 18px); object-fit: cover; object-position: top; }
+    .portada__movil {
+      position: absolute; right: 0; bottom: calc(var(--h) * -0.08); width: calc(var(--h) * 0.46); height: calc(var(--h) * 0.94);
+      padding: 6px; border-radius: 22px; background: #15181f; box-shadow: 0 30px 60px -24px rgb(20 30 60 / 0.55);
+      transform: rotateY(-10deg) rotateZ(-3deg);
+    }
+    .portada__movil img { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; object-position: top; }
+  }
   @media (max-width: 1100px) {
     .portada__pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .portada__intro { grid-column: 1 / -1; }
@@ -415,7 +442,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .pieza__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 18px; }
   .pieza__titulo { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem); font-weight: 520; letter-spacing: -0.02em; transition: color 0.3s ease; }
   .pieza__enlace:hover .pieza__titulo { color: var(--acento); }
-  .pieza__demo { color: var(--tenue); font-size: 0.92rem; }
+  .pieza__demo { padding: 4px 12px; border: 1px solid var(--linea); border-radius: 999px; color: var(--texto-2); font-size: 0.88rem; font-weight: 600; }
   .conceptos__mas { padding-block: 32px clamp(24px, 4vw, 48px); color: var(--texto-2); }
   .conceptos__mas a { display: inline-block; padding: 11px 4px; margin: -11px -4px; color: var(--texto); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
   .conceptos__mas a:hover { color: var(--acento); }

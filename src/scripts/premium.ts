@@ -267,7 +267,7 @@ if (!reducir) {
         if (jugado) return;
         const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => { jugado = true; } } });
         tl.from(self.lines, { yPercent: 112, rotate: 4, transformOrigin: '0% 100%', duration: 1.15, ease: 'expo.out', stagger: 0.1 }, 0);
-        escribir(el.querySelectorAll('em'), tl, 0.55);
+        if (el.closest('.contacto')) escribir(el.querySelectorAll('em'), tl, 0.55);
         return tl;
       },
     });

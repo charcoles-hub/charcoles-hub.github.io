@@ -46,14 +46,14 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
   <div>
    <h2 class="titulo-l" id="plan-title">{price.title}</h2>
    <p>{price.lead}</p>
-   <ul>{sizes.map(s=><li>{s}</li>)}</ul><p>{price.note}</p>
+   <ul>{sizes.map((s,i)=><li><a href="#tipo-web" data-package={i+1}><span>{price.sizes[i]}</span><b>{i===3?price.from+' ':''}{fees[i]} € ↗</b></a></li>)}</ul><p>{price.note}</p>
    <a class="direct" href={TELEFONO.wa}>WhatsApp · {TELEFONO.humano} ↗</a>
   </div>
   <form data-plan data-wa={TELEFONO.wa} data-hello={copy.hello} data-from={price.from} data-total={price.total} data-month={price.month} data-note={price.note} hidden>
    {options.map((choices,i) => (
     <label><span>0{i+1} / {labels[i]}</span>
-     <select required={i===1} data-label={labels[i]}>
-      <option value="" selected disabled={i===1}>{i===1?'—':i===3?(lang==='en'?'Optional':'Opcional'):lang==='en'?'Optional':'Opcional'}</option>
+     <select id={i===1?"tipo-web":undefined} required={i===1} data-label={labels[i]}>
+      <option value="" selected disabled={i===1}>{i===1?'—':lang==='en'?'Optional':'Opcional'}</option>
       {choices.map((choice,j) => <option value={choice} data-cost={i===1?fees[j]:i===3?monthlyFees[j]:0} data-tip={i===1?copy.start[Number(j===3)]:i===2?copy.plan[j]:undefined}>{choice}</option>)}
      </select>
     </label>
@@ -98,6 +98,16 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
      result.hidden = false;
      result.focus();
    });
+   const type = form.querySelector<HTMLSelectElement>('#tipo-web')!;
+   document.querySelectorAll<HTMLAnchorElement>('[data-package]').forEach(a => {
+     a.addEventListener('click', event => {
+       event.preventDefault();
+       type.selectedIndex = Number(a.dataset.package);
+       type.dispatchEvent(new Event('change', {bubbles:true}));
+       type.focus({preventScroll:true});
+       type.scrollIntoView({block:'center'});
+     });
+   });
    form.hidden = false;
  }
 </script>
@@ -105,16 +115,16 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
  [hidden]{display:none!important}
  section{background:#eeeae2;color:#23241e;padding-block:clamp(54px,7vw,112px);scroll-margin-top:76px}
  .plan,form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(32px,6vw,110px)}
- h2{color:inherit;letter-spacing:-.05em;font-size:clamp(2.4rem,4.4vw,5.6rem);line-height:1.02}
+ h2{font-family:Archivo,sans-serif;color:inherit;letter-spacing:-.05em;font-size:clamp(2.4rem,4.4vw,5.6rem);line-height:1.02}
  p{margin-block:20px;max-width:45ch;line-height:1.55;font-size:1.1rem}
  .direct{display:inline-block;text-decoration:underline;text-underline-offset:5px;padding-block:10px}
  form{background:#fff;color:#12182a;border-radius:22px;padding:clamp(20px,3vw,48px);gap:24px 16px}
  label{min-width:0;font-size:.94rem;font-weight:600}
  select{width:100%;margin-top:8px;font:inherit;color:inherit;background:#faf9f5;border:1px solid #c7c5bd;border-radius:9px;padding:12px 8px;min-height:50px;font-size:1rem}
  ul{list-style:none;padding:0}
- li{padding:12px 0;border-bottom:1px solid #c7c5bd;font-weight:600}
+ li a{display:flex;justify-content:space-between;padding:15px 0;gap:8px;align-items:center} li a:hover{color:#a23818} li{border-bottom:1px solid #c7c5bd;font-weight:600}
  fieldset,form>small{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
- fieldset label{display:flex;align-items:center;gap:10px;padding-block:10px;cursor:pointer}
+ fieldset label{display:flex;align-items:center;gap:10px;padding-block:12px;border-bottom:1px solid #e8e7df;cursor:pointer}
  input{width:20px;height:20px;flex:none;accent-color:#963b1b}
  b{margin-left:auto;white-space:nowrap}
  output{display:block;color:#963b1b;font-size:1.55rem;font-weight:700;margin-bottom:16px}

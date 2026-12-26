@@ -14,7 +14,7 @@ import Whatsapp from './iconos/Whatsapp.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
 const v = {
- es:['Diseño web freelance · Barcelona','Diseño web para','pequeños negocios','Soy Sergio García. Te ayudo a explicar lo que haces y a convertir las visitas a tu web en citas, llamadas y presupuestos.','Calcular precio','Precios','Psicología','Fisioterapia','Ver proyecto','Leer reseña completa','Ejemplos por sector','Cómo trabajo','Hablemos por WhatsApp','Ver la web publicada'],
+ es:['Sergio García · Diseñador web en Barcelona','Diseño web para','pequeños negocios','Creo webs a medida para que tus clientes vean qué ofreces y puedan pedir cita, llamarte o solicitar presupuesto desde el móvil.','Calcular precio','Precios','Psicología','Fisioterapia','Ver proyecto','Leer reseña completa','Ejemplos por sector','Cómo trabajo','Hablemos por WhatsApp','Ver la web publicada'],
  ca:['Disseny web freelance · Barcelona','Disseny web per a','petits negocis','Soc en Sergio García. T’ajudo a explicar què fas i a convertir les visites al web en cites, trucades i peticions de pressupost.','Calcular el preu','Preus','Psicologia','Fisioteràpia','Veure projecte','Llegir la ressenya sencera','Exemples per sector','Com treballo','Parlem per WhatsApp','Veure el web publicat'],
  en:['Freelance web designer · Barcelona','Web design for','small businesses','I’m Sergio García. I help you explain what you do and turn website visits into bookings, calls and quote requests.','Estimate my cost','Pricing','Psychology','Physiotherapy','View project','Read full review','Examples by industry','How I work','Chat on WhatsApp','Visit website']
 }[lang];
@@ -44,7 +44,7 @@ const tarjetas = conSectores
  <section class="portada wrap" aria-labelledby="titular">
   <p class="firma">{v[0]}</p>
   <h1 id="titular">{v[1]}<br/><em>{v[2]}<svg aria-hidden="true" viewBox="0 0 310 23" preserveAspectRatio="none"><path d="M3 19Q112 -5 307 10Q191 7 3 22Z" fill="currentColor"/></svg></em></h1>
-  <p class="intro">{v[3]}</p>
+  <p class="presentacion">{v[3]}</p>
   <div class="acciones"><a class="accion" href="#presupuesto">{v[4]} <span aria-hidden="true">↓</span></a><a href={wa}><Whatsapp /> WhatsApp</a></div>
  </section>
  <section class="wrap proyectos" id="trabajo" aria-label={t.trabajoEtiqueta}>
@@ -57,14 +57,14 @@ const tarjetas = conSectores
       <Image src={k.escritorio} width={1100} height={780} fit="cover" position="top" format="webp" widths={[480,760,1100]} sizes="(max-width:760px) 87vw, 43vw" quality={86} loading="eager" alt={k.textos.alt}/>
      </div>
     </a>
-    <div class="ficha"><p>{k.textos.pasos[1][1]}</p>
+    <div class="ficha"><p>{lang==='es' ? ['Una consulta de psicología en Granollers. La web explica cómo es la primera sesión y facilita pedir cita en castellano o catalán.','Una clínica de fisioterapia en Sant Cugat. El paciente puede buscar su lesión, consultar el tratamiento y reservar con la agenda que ya usaba la clínica.'][i] : k.textos.pasos[1][1]}</p>
     <div><a href={k.url} hreflang={hreflangEs}>{v[8]} →</a><a href={k.web} target="_blank" rel="noopener">{v[13]} ↗</a></div></div>
    </article>
   ))}
  </section>
  <ul class="wrap ventajas">{t.datos.map(d=><li>{d}</li>)}</ul>
  {hayResenas && <section class="opiniones" id="resenas">
-   <div class="wrap"><h2>{c.resenas.titular}</h2>
+   <div class="wrap"><h2>{lang==='es'?'Lo que dicen mis clientes':c.resenas.titular}</h2>
     <div class="pareja">{RESENAS.map(r=>(
       <figure><div class="estrellas" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)} <span>Google</span></div>
        <blockquote lang="es">{abre}{r.autor==='Maite' && r.texto.includes('Sergio ha entendido') ? r.texto.slice(r.texto.indexOf('Sergio ha entendido'),r.texto.indexOf('Mil gracias')).trim() : r.texto.split('. ').slice(0,2).join('. ')+'.'}{cierra}</blockquote>
@@ -104,13 +104,13 @@ body:has(.estudio) :is(.boton,.accion):hover{background:#a23818;color:white}
 body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
 .estudio{font-family:Archivo,sans-serif}
 .estudio :is(section,article){scroll-margin-top:22px}
-.estudio .portada{display:grid;justify-items:center;text-align:center;padding:clamp(54px,5.3vw,92px) 0 clamp(42px,4.6vw,80px)}
+.estudio .portada{display:grid;justify-items:center;text-align:center;padding:clamp(46px,4vw,70px) 0 clamp(40px,3.7vw,68px)}
 .estudio .firma{display:flex;align-items:center;gap:10px;font-size:.94rem;font-weight:550}
 .estudio .firma:before{content:'';width:8px;height:8px;background:#568453;border-radius:50%;box-shadow:0 0 0 4px #578b5620}
-.estudio h1{font:600 clamp(3rem,7.7vw,7.9rem)/.99 Archivo,sans-serif;letter-spacing:-.064em;margin:26px 0 30px}
+.estudio h1{font:600 clamp(3rem,7.7vw,7.9rem)/.99 Archivo,sans-serif;letter-spacing:-.047em;margin:22px 0 36px}
 .estudio h1 em{font:italic 400 1.04em/1.05 Newsreader,Georgia,serif;color:#24251e;letter-spacing:-.045em;position:relative}
-.estudio h1 svg{position:absolute;bottom:-.05em;right:0;width:46%;height:.18em;color:var(--cal);overflow:visible}
-.estudio .intro{font-size:clamp(1.05rem,1.4vw,1.31rem);max-width:57ch;color:var(--texto-2);line-height:1.55;text-wrap:balance}
+.estudio h1 svg{position:absolute;bottom:-.14em;right:0;width:46%;height:.18em;color:var(--cal);overflow:visible}
+.estudio .presentacion{font-size:clamp(1.05rem,1.4vw,1.31rem);max-width:57ch;color:var(--texto-2);line-height:1.55;text-wrap:balance}
 .estudio .acciones,.estudio .acciones a,.estudio .accion{display:flex;align-items:center;justify-content:center;gap:10px}
 .estudio .acciones{gap:14px;margin-top:28px}
 .estudio .acciones a,.estudio .accion{min-height:54px;padding:13px 24px;font-weight:570;line-height:1.2;border-radius:40px;width:fit-content}
@@ -141,7 +141,7 @@ body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
 .estudio .ventajas li:before{content:'✓';margin-right:10px;color:var(--acento)}
 .estudio .bloque,.estudio .opiniones{padding-block:clamp(58px,7vw,112px)}
 .estudio .opiniones,.estudio .acerca{background:#efeee7}
-.estudio .bloque h2,.estudio .opiniones h2{font:600 clamp(2.35rem,4.2vw,4.3rem)/1.04 Archivo,sans-serif;letter-spacing:-.052em;max-width:16ch}
+.estudio .bloque h2,.estudio .opiniones h2{font:600 clamp(2.35rem,4.2vw,4.3rem)/1.04 Archivo,sans-serif;letter-spacing:-.04em;max-width:16ch}
 .estudio .opiniones h2{max-width:25ch;margin-bottom:38px}
 .estudio figure{margin:0;padding:clamp(24px,3vw,46px);border-radius:19px;background:var(--fondo)}
 .estudio .estrellas{color:#bd451f;letter-spacing:3px}
@@ -163,6 +163,9 @@ body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
 .estudio .acerca span{color:var(--acento);font-size:.8em;margin-right:8px}
 .estudio .dudas details{padding:0}
 .estudio .dudas summary{font-size:1.12rem}
+.estudio .contacto::before{display:none}
+.estudio .contacto .titulo-l{font-size:clamp(2.6rem,5.3vw,5.5rem);line-height:1.04}
+.estudio .contacto .titulo-l em{color:#ffb08d}
 .estudio .contacto{background:#252620;color:white;--texto:white;--texto-2:#edece6;--acento:#ffa47a;--tenue:#edece6;--linea:#65665f}
 body:has(.estudio) .contacto .boton{background:#ffb08d;color:#24251e}
 body:has(.estudio) .pie__firma{display:none}
@@ -174,9 +177,9 @@ body:has(.estudio) .pie__firma{display:none}
 }
 @media(max-width:700px){
 .estudio .proyectos{grid-template-columns:1fr}
-.estudio h1{font-size:10.15vw;letter-spacing:-.05em;margin:22px 0}
+.estudio h1{font-size:10.55vw;letter-spacing:-.05em;margin:22px 0 25px}
 .estudio .portada{padding:45px 0 36px}
-.estudio .intro{font-size:1rem}
+.estudio .presentacion{font-size:1rem}
 .estudio .acciones{gap:8px;margin-top:22px;flex-wrap:wrap}
 .estudio .acciones a{font-size:.94rem;padding:12px 15px;min-height:48px;gap:7px}
 .estudio .rotulo span{display:inline;font-size:.8rem}

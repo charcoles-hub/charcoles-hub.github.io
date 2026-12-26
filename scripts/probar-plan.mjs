@@ -24,6 +24,9 @@ try {
     const result=form.querySelector('[data-result]');
     const link=form.querySelector('[data-summary]');
     const choose=(field,i)=>{field.selectedIndex=i;field.dispatchEvent(new Event('change',{bubbles:true}))};
+    document.querySelector('[data-package="2"]').click();
+    form.requestSubmit();
+    if (!result.querySelector('output').textContent.includes('599 €')) throw Error('Package selection failed');
     fields.forEach(field=>choose(field,1));
     form.requestSubmit();
     const url=new URL(link.href);

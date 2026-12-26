@@ -77,6 +77,13 @@ for (const slug of soloEspanol.filter((s) => /^diseno-web-(clinicas|fisio|psico|
   assert.ok(html.includes('href="/revision-web-gratis/"'), `Free review link: ${slug}`);
 }
 
+// New maintenance prices and scope must agree across the quote and service pages.
+for (const path of ['index.html', 'ca/index.html', 'en/index.html', 'mantenimiento-web/index.html', 'diseno-web/index.html']) {
+  const html = readFileSync(join(dist, path), 'utf8');
+  for (const price of [19, 39, 69]) assert.ok(html.includes(`${price} €/`), `Missing maintenance price ${price}: ${path}`);
+  assert.doesNotMatch(html, /104\s*€|193\s*€|104 \/ 193|Prioritario/, `Old maintenance offer: ${path}`);
+}
+
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
 for (const slug of ['diseno-web-cornella', 'diseno-web-baix-llobregat', 'diseno-web-barcelona', 'posicionamiento-google', 'proyectos/fisioymes', 'revision-web-gratis', 'diseno-web-clinicas-dentales', 'diseno-web-fisioterapeutas']) {
   assert.ok(home.includes(`href="/${slug}/"`), `Missing home link to ${slug}`);

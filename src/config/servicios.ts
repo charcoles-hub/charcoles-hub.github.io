@@ -1,3 +1,5 @@
+import { MANTENIMIENTO as M } from './mantenimiento';
+
 export interface Faq {
   pregunta: string;
   respuesta: string;
@@ -72,7 +74,7 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: '¿Tengo que pagar algo cada mes?',
         respuesta:
-          'No. Si solo me encargas el diseño, lo único que pagas después es la renovación anual del dominio (tu dirección web), que va a tu nombre. Si prefieres que me encargue yo de todo, está el mantenimiento: Básico, 104 €/mes, o Prioritario, 193 €/mes.',
+          `No. Si solo me encargas el diseño, la renovación anual del dominio va a tu nombre. El mantenimiento es opcional: Básico, ${M.basico.precio} €/mes; Profesional, ${M.profesional.precio} €/mes; Premium, ${M.premium.precio} €/mes. Precios sin IVA.`,
       },
       {
         pregunta: '¿Y si luego quiero cambiar cosas?',
@@ -173,30 +175,29 @@ export const SERVICIOS: Servicio[] = [
     nombre: 'Mantenimiento',
     titulo: 'Mantenimiento de páginas web — Sergio García Ortiz',
     descripcion:
-      'Alojamiento, copias de seguridad y cambios de contenido con un plan adaptado a la frecuencia y las necesidades de tu web.',
+      'Alojamiento, supervisión y cambios de contenido según el plan de mantenimiento que elijas.',
     h1: 'Mantenimiento de páginas web',
     bajada:
-      'Alojamiento (el servidor donde vive tu web), copias de seguridad y tus cambios hechos por mí, con un plan ajustado a lo que tu web necesita de verdad.',
+      'Elige el alojamiento y la supervisión de tu web, y añade tiempo de cambios al mes si lo necesitas.',
     resumen:
-      'Básico, 104 €/mes, o Prioritario, 193 €/mes. Lo que pagas es la rapidez con la que hago tus cambios.',
+      `Tres planes desde ${M.basico.precio} €/mes según el tiempo de cambios que necesites. Precios sin IVA.`,
     incluyeTitular: 'Qué incluye',
     incluye: [
-      'Alojamiento, para que tu web esté siempre online, y copias de seguridad.',
-      'Los cambios de texto y fotos que necesites, hechos por mí.',
-      'Las páginas nuevas, a mitad de precio: 25 € en vez de 50 €.',
-      'Vigilo que todo siga funcionando: el candado de seguridad, los formularios y los enlaces.',
-      'Dos planes. Básico, 104 €/mes: tus cambios hechos en 7 días como máximo. Prioritario, 193 €/mes: en 2 días como máximo y, además, un repaso cada mes de cómo va la web.',
+      `Básico · ${M.basico.precio} €/mes: alojamiento y supervisión de tu web.`,
+      `Profesional · ${M.profesional.precio} €/mes: lo anterior y ${M.profesional.minutos} minutos de cambios de contenido al mes.`,
+      `Premium · ${M.premium.precio} €/mes: alojamiento, supervisión y ${M.premium.minutos} minutos de cambios de contenido al mes en total.`,
+      'Precios sin IVA. Las suscripciones externas se pagan aparte.',
     ],
     datos: [
-      { cifra: '104 / 193 €', texto: 'al mes, según lo rápido que necesites tus cambios' },
-      { cifra: '7 o 2 días', texto: 'como máximo para tener hecho cada cambio, según el plan' },
+      { cifra: `${M.basico.precio} / ${M.profesional.precio} / ${M.premium.precio} €`, texto: 'al mes, según el plan elegido (sin IVA)' },
+      { cifra: `${M.profesional.minutos} o ${M.premium.minutos} min`, texto: 'de cambios incluidos al mes en Profesional o Premium' },
       { cifra: 'Por escrito', texto: 'sabes qué incluye el mantenimiento antes de contratarlo' },
     ],
     faq: [
       {
         pregunta: '¿Qué cuenta como cambio?',
         respuesta:
-          'Textos y fotos: cambiar precios, horarios, servicios o añadir imágenes nuevas. Una página completa no entra en la cuota porque implica diseño, contenido y comprobaciones adicionales: con el mantenimiento te cuesta 25 € en vez de 50 €.',
+          'Textos y fotos: cambiar precios, horarios, servicios o añadir imágenes nuevas, dentro del tiempo mensual de tu plan. Las páginas nuevas y los trabajos que excedan ese tiempo se valoran aparte antes de hacerlos.',
       },
       {
         pregunta: '¿Tengo que atarme un año?',

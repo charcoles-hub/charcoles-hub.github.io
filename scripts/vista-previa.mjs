@@ -1,4 +1,4 @@
-// Standalone proof of the Spanish homepage. No analytics, motion or deployment.
+// Standalone proof of the Spanish homepage. No analytics or deployment.
 import { readFileSync as read, writeFileSync, mkdirSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -10,7 +10,7 @@ const data = path => {
   return mime ? 'data:'+mime+';base64,'+read('dist'+path).toString('base64') : path;
 };
 const inlineCSS = css => css.replace(/url\(["']?(\/[^)'"]+)["']?\)/g,(_,p)=>'url('+data(p)+')');
-const plan = read('src/components/Plan.astro','utf8').split('<script>')[1].split('</script>')[0];
+const plan = read('src/scripts/estudio.ts','utf8')+'\n'+read('src/components/Plan.astro','utf8').split('<script>')[1].split('</script>')[0];
 let html = read('dist/index.html','utf8')
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
   .replace(/<link\b[^>]*>/gi,tag=>{
@@ -21,7 +21,7 @@ let html = read('dist/index.html','utf8')
   .replace(/\s(?:srcset|sizes)="[^"]*"/gi,'')
   .replace(/src="(\/[^"]+)"/g,(_,p)=>'src="'+data(p)+'"')
   .replace(/href="\//g,'href="https://sergiogarciaweb.com/')
-  .replace('</head>','<meta name="robots" content="noindex"><style>[data-pausa-fondo],.menu-toggle,button[aria-controls]{display:none!important}</style></head>')
+  .replace('</head>','<meta name="robots" content="noindex"></head>')
   .replace('</body>',()=>'<script type="module">'+stripTypeScriptTypes(plan)+'</script></body>');
 mkdirSync('vista',{recursive:true});
 const file=resolve('vista/Sergio-Garcia-Web.html');

@@ -18,13 +18,25 @@ try {
      await new Promise(resolve=>setTimeout(resolve,2200));
      await page.screenshot({path:'capturas/'+lang+'-'+width+'.png'});
    }
+   if(width===390 || width===320){
+     await page.click('.abrir-nav');
+     assert.ok(await page.$('.cabecera[data-open]'));
+     await page.keyboard.press('Escape');
+     assert.equal(await page.$('.cabecera[data-open]'),null);
+   }
    const test=await page.evaluate(()=>{
+    for(const btn of document.querySelectorAll('.dispositivo')){
+      btn.click();
+      if(getComputedStyle(btn.closest('article').querySelector('.pantalla-movil')).visibility!=='visible') throw Error('Phone preview');
+      btn.click();
+    }
     const form=document.querySelector('[data-plan]');
     const fields=[...form.querySelectorAll('select')];
     const result=form.querySelector('[data-result]');
     const link=form.querySelector('[data-summary]');
     const choose=(field,i)=>{field.selectedIndex=i;field.dispatchEvent(new Event('change',{bubbles:true}))};
     document.querySelector('[data-package="2"]').click();
+    if(!form.querySelector('.subtotal').textContent.includes('599 €'))throw Error('Live total');
     form.requestSubmit();
     if (!result.querySelector('output').textContent.includes('599 €')) throw Error('Package selection failed');
     fields.forEach(field=>choose(field,1));
@@ -48,6 +60,16 @@ try {
    });
    console.log(lang,width,test);
    assert.ok(test.valid&&test.reset&&test.updated&&test.overflow<=1);
+  }
+ }
+ await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+ for(const width of [360,1280]){
+  await page.setViewport({width,height:855});
+  for(const path of ['','diseno-web','rediseno-web','posicionamiento-google','mantenimiento-web','proyectos/maite-vicente','proyectos/fisioymes','diseno-web-psicologos','revision-web-gratis']){
+    await page.goto('http://127.0.0.1:4173/'+path);
+    const overflow=await page.evaluate(async()=>{await document.fonts.ready;return document.documentElement.scrollWidth-innerWidth});
+    console.log(path,width,overflow);
+    assert.ok(overflow<=1,path+' overflows at '+width);
   }
  }
 }finally{await browser.close()}

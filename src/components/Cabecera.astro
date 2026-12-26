@@ -47,32 +47,14 @@ const nombres: Record<Lang, string> = { es: 'Español', ca: 'Català', en: 'Engl
         </nav>
       )}
       <a class="boton boton--oscuro" href={cta.href} data-iman>{cta.texto}<span class="icono" aria-hidden="true"></span></a>
+      {nav.length > 0 && <button class="abrir-nav" type="button" aria-expanded="false" aria-controls="navegacion-movil" aria-label={t.navPrincipal} hidden><span></span><span></span></button>}
     </div>
   </div>
   {nav.length > 0 && (
-    <nav class="menu-movil wrap" aria-label={t.navPrincipal}>
+    <nav id="navegacion-movil" class="menu-movil wrap" aria-label={t.navPrincipal}>
       {nav.map((n) => <a href={n.href}>{n.texto}</a>)}
+      <a class="movil-cta" href={cta.href}>{cta.texto} ↗</a>
     </nav>
   )}
 </header>
 
-<script>
-  // Móvil, solo portada: el menú de la segunda fila se esconde al bajar y reaparece al subir.
-  const cab = document.querySelector<HTMLElement>('.cabecera--sobre');
-  if (cab) {
-    let ultimo = scrollY;
-    let esperando = false;
-    addEventListener('scroll', () => {
-      if (esperando) return;
-      esperando = true;
-      requestAnimationFrame(() => {
-        esperando = false;
-        const y = scrollY;
-        if (y < 80) { cab.classList.remove('cabecera--compacta'); ultimo = y; return; }
-        if (cab.matches(':focus-within')) return;
-        if (y - ultimo > 10) { cab.classList.add('cabecera--compacta'); ultimo = y; }
-        else if (ultimo - y > 10) { cab.classList.remove('cabecera--compacta'); ultimo = y; }
-      });
-    }, { passive: true });
-  }
-</script>

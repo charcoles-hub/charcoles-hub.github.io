@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/estudio.css';
 import { contenido, rutas, ogLocale, type Lang } from '../config/site';
 
 interface Miga {
@@ -21,7 +22,6 @@ interface Props {
 }
 const { lang } = Astro.props;
 const C = contenido[lang];
-const pausaFondo = lang === 'en' ? ['Pause the animated background', 'Resume the animated background'] : lang === 'ca' ? ['Atura el fons animat', 'Reprèn el fons animat'] : ['Pausar el fondo animado', 'Reanudar el fondo animado'];
 const {
   titulo = C.site.titulo,
   descripcion = C.site.descripcion,
@@ -129,15 +129,7 @@ const grafo = {
     <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin-italic-var.woff2" as="font" type="font/woff2" crossorigin />
 
-    {/* Mejora progresiva: solo si va a haber movimiento se ocultan los estados
-        iniciales de la entrada; si el módulo no arranca en 2,5 s, se enseña todo. */}
-    <script is:inline>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        var r = document.documentElement;
-        r.classList.add('mov');
-        setTimeout(function () { if (!r.classList.contains('mov-listo')) r.classList.remove('mov'); }, 2500);
-      }
-    </script>
+
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -167,14 +159,11 @@ const grafo = {
   </head>
   <body>
     {/* Hilo de lectura: CSS puro con scroll(). Donde no se soporte, no existe. */}
-    <canvas class="fondo-vivo" data-fondo aria-hidden="true"></canvas>
-    <button class="fondo-pausa" type="button" data-pausa-fondo hidden aria-pressed="false" data-pausar={pausaFondo[0]} data-reanudar={pausaFondo[1]}>
-      <span class="fondo-pausa__icono" aria-hidden="true"></span><span class="sr-only" data-texto>{pausaFondo[0]}</span>
-    </button>
+
     <div class="progreso" aria-hidden="true"></div>
     <slot />
     <script>
-      import '../scripts/premium';
+      import '../scripts/estudio';
       import '../scripts/analitica';
     </script>
   </body>

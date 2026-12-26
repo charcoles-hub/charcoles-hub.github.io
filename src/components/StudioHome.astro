@@ -49,14 +49,19 @@ const tarjetas = conSectores
  </section>
  <section class="wrap proyectos" id="trabajo" aria-label={t.trabajoEtiqueta}>
   {casos.map((k,i)=>(
-   <article id={`caso-${k.tema}`}>
+   <article id={`caso-${k.tema}`} data-project>
     <a class="lienzo" href={k.url} hreflang={hreflangEs} aria-label={v[8]+' · '+k.nombre}>
      <div class="rotulo"><h2>{k.nombre}</h2><span>{v[6+i]}</span><b aria-hidden="true">↗</b></div>
      <div class="ventana">
       <div class="navegador" aria-hidden="true"><i></i>{new URL(k.web).hostname.replace(/^www\./,'')}</div>
       <Image src={k.escritorio} width={1100} height={780} fit="cover" position="top" format="webp" widths={[480,760,1100]} sizes="(max-width:760px) 87vw, 43vw" quality={86} loading="eager" alt={k.textos.alt}/>
+      <Image class="pantalla-movil" src={k.movil} width={390} height={780} fit="cover" position="top" format="webp" quality={82} loading="lazy" alt={k.textos.alt} />
      </div>
     </a>
+    <button class="dispositivo" type="button" aria-pressed="false" hidden aria-label={(lang==='en'?'Mobile view':lang==='ca'?'Vista mòbil':'Vista móvil')+' · '+k.nombre}>
+      <svg width="15" height="19" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="1" width="12" height="18" rx="3"/><path d="M6 16h4"/></svg>
+      {lang==='en'?'Mobile':lang==='ca'?'Mòbil':'Móvil'}
+    </button>
     <div class="ficha"><p>{lang==='es' ? ['Una consulta de psicología en Granollers. La web explica cómo es la primera sesión y facilita pedir cita en castellano o catalán.','Una clínica de fisioterapia en Sant Cugat. El paciente puede buscar su lesión, consultar el tratamiento y reservar con la agenda que ya usaba la clínica.'][i] : k.textos.pasos[1][1]}</p>
     <div><a href={k.url} hreflang={hreflangEs}>{v[8]} →</a><a href={k.web} target="_blank" rel="noopener">{v[13]} ↗</a></div></div>
    </article>
@@ -93,15 +98,6 @@ const tarjetas = conSectores
 </main>
 <Pie lang={lang}/>
 <style is:global>
-body:has(.estudio){--fondo:#faf9f5;--texto:#22231e;--texto-2:#51514b;--acento:#a23818;--acento-vivo:#84290f;--ancho:1250px;--cal:#ed5a2c;--gris:#dcdcd3;--fondo-2:#eeeee7;background:var(--fondo);color:var(--texto);padding:0}
-body:has(.estudio) :is(.fondo-vivo,.fondo-pausa,.progreso,.marca__rol){display:none!important}
-body:has(.estudio) .cabecera{background:#faf9f5f5;border-bottom:1px solid var(--gris);position:relative}
-body:has(.estudio) .marca{display:flex;align-items:center;gap:10px}
-body:has(.estudio) .marca:before{content:'';display:block;width:31px;height:31px;background:repeating-conic-gradient(from 6deg,var(--cal) 0deg 15deg,transparent 15deg 30deg);border-radius:50%}
-body:has(.estudio) .marca__nombre{font:700 1.36rem Archivo,sans-serif;letter-spacing:-.05em}
-body:has(.estudio) :is(.boton,.accion){background:#22231e;color:white;corner-shape:round;clip-path:none;border-radius:99px;border:none;box-shadow:none}
-body:has(.estudio) :is(.boton,.accion):hover{background:#a23818;color:white}
-body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
 .estudio{font-family:Archivo,sans-serif}
 .estudio :is(section,article){scroll-margin-top:22px}
 .estudio .portada{display:grid;justify-items:center;text-align:center;padding:clamp(46px,4vw,70px) 0 clamp(40px,3.7vw,68px)}
@@ -163,12 +159,6 @@ body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
 .estudio .acerca span{color:var(--acento);font-size:.8em;margin-right:8px}
 .estudio .dudas details{padding:0}
 .estudio .dudas summary{font-size:1.12rem}
-.estudio .contacto::before{display:none}
-.estudio .contacto .titulo-l{font-size:clamp(2.6rem,5.3vw,5.5rem);line-height:1.04}
-.estudio .contacto .titulo-l em{color:#ffb08d}
-.estudio .contacto{background:#252620;color:white;--texto:white;--texto-2:#edece6;--acento:#ffa47a;--tenue:#edece6;--linea:#65665f}
-body:has(.estudio) .contacto .boton{background:#ffb08d;color:#24251e}
-body:has(.estudio) .pie__firma{display:none}
 @media(max-width:850px){
 .estudio .servicios,.estudio .dudas,.estudio .pareja{grid-template-columns:1fr}
 .estudio .ejemplos>div{grid-template-columns:1fr 1fr}
@@ -188,9 +178,6 @@ body:has(.estudio) .pie__firma{display:none}
 .estudio .ficha{font-size:.95rem;padding:16px 0}
 .estudio .ventajas{display:grid;justify-content:start;padding:24px 0}
 .estudio .firma{font-size:.83rem}
-body:has(.estudio) .marca__nombre{font-size:1.1rem}
-body:has(.estudio) .marca:before{width:24px;height:24px}
-body:has(.estudio) .menu-movil{justify-content:space-between;font-size:.9rem;gap:6px}
 }
 @media(max-width:530px){.estudio .ejemplos>div{grid-template-columns:1fr}}
 </style>

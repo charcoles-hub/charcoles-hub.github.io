@@ -68,7 +68,7 @@ try {
        URL.createObjectURL=b=>{blob=b;return 'blob:test'};
        document.querySelector('[data-pdf]').click();
        const pdf=await blob.text();
-       const xref=Number(pdf.split('startxref\\n')[1].split('\\n')[0]);
+       const xref=Number(pdf.split('startxref\n')[1].split('\n')[0]);
        return pdf.startsWith('%PDF-1.4') && pdf.slice(xref,xref+4)==='xref' && pdf.includes('31313938') && pdf.includes('36392080');
       }finally{URL.createObjectURL=create; HTMLAnchorElement.prototype.click=click}
      });

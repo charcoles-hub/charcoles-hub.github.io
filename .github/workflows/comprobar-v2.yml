@@ -20,6 +20,12 @@ jobs:
           name: web-v2
           path: dist/
           retention-days: 7
+      - run: node scripts/vista-previa.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vista-previa
+          path: vista/
+          retention-days: 30
       - name: Comprobar el asistente y los anchos de pantalla
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &

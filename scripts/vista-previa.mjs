@@ -33,7 +33,7 @@ try {
  await page.waitForSelector('[data-plan]:not([hidden])',{timeout:5000});
  await page.evaluate(async()=>{
    await document.fonts.ready;
-   const img = document.querySelector('.portada img');
+   const img = document.querySelector('.ventana img');
    await img.decode();
    if(!img.naturalWidth || getComputedStyle(document.querySelector('.portada')).display!=='grid') throw Error('Missing cover assets');
  });

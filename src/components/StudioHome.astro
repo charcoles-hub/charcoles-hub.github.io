@@ -9,15 +9,14 @@ import { poster } from '../config/posters';
 import Cabecera from './Cabecera.astro';
 import Contacto from './Contacto.astro';
 import Pie from './Pie.astro';
-import BarraMovil from './BarraMovil.astro';
 import Whatsapp from './iconos/Whatsapp.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
 const v = {
- es:['Diseño web para pequeños negocios','Una web que te ayude a *conseguir clientes*.','Soy Sergio García. Diseño webs para que tus clientes vean lo que haces, sepan por qué elegirte y puedan pedir cita o presupuesto desde el móvil.','Preparar mi presupuesto','Hablar por WhatsApp','¿Cuánto cuesta una web?', 'Depende del número de páginas, los contenidos que ya tengas y las funciones que necesites. Te detallo el precio, los plazos y los posibles gastos recurrentes antes de empezar.'],
- ca:['Disseny web per a petits negocis','Un web que t’ajudi a *aconseguir clients*.','Soc en Sergio García. Dissenyo webs perquè els clients vegin què fas, sàpiguen per què triar-te i puguin demanar cita o pressupost des del mòbil.','Preparar el pressupost','Parlar per WhatsApp','Quant costa un web?', 'Depèn de les pàgines, els continguts disponibles i les funcions que necessitis. Et detallo el preu, els terminis i les possibles despeses recurrents abans de començar.'],
- en:['Web design for small businesses','A website that helps you *win customers*.','I’m Sergio García. I design websites that show people what you do, why to choose you and how to book or request a quote from their phone.','Plan my website','Chat on WhatsApp','How much does a website cost?', 'It depends on the pages, existing content and features you need. I’ll detail the price, timeline and any ongoing costs before work begins.']
+ es:['Diseño web freelance · Barcelona','Diseño web para','pequeños negocios','Soy Sergio García. Te ayudo a explicar lo que haces y a convertir las visitas a tu web en citas, llamadas y presupuestos.','Calcular precio','Precios','Psicología','Fisioterapia','Ver proyecto','Leer reseña completa','Ejemplos por sector','Cómo trabajo','Hablemos por WhatsApp','Ver la web publicada'],
+ ca:['Disseny web freelance · Barcelona','Disseny web per a','petits negocis','Soc en Sergio García. T’ajudo a explicar què fas i a convertir les visites al web en cites, trucades i peticions de pressupost.','Calcular el preu','Preus','Psicologia','Fisioteràpia','Veure projecte','Llegir la ressenya sencera','Exemples per sector','Com treballo','Parlem per WhatsApp','Veure el web publicat'],
+ en:['Freelance web designer · Barcelona','Web design for','small businesses','I’m Sergio García. I help you explain what you do and turn website visits into bookings, calls and quote requests.','Estimate my cost','Pricing','Psychology','Physiotherapy','View project','Read full review','Examples by industry','How I work','Chat on WhatsApp','Visit website']
 }[lang];
 const c = contenido[lang];
 const casos = [
@@ -29,7 +28,8 @@ const conSectores = lang !== 'en';
 const hreflangEs = lang === 'es' ? undefined : 'es';
 const hayResenas = RESENAS.length > 0;
 const formatoFecha = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang === 'ca' ? 'ca-ES' : 'es-ES', { month: 'long', year: 'numeric' });
-const nav = t.nav.map(([texto, href]) => ({ texto, href }));
+const nav = t.nav.filter(([,href])=>['#trabajo','#servicios','#sobre-mi'].includes(href)).map(([texto, href]) => ({ texto, href }));
+nav.splice(2,0,{texto:v[5],href:'#presupuesto'});
 const [abre, cierra] = lang === 'en' ? ['“', '”'] : ['«', '»'];
 
 // Conceptos con captura. En castellano y catalán, uno por sector (enlazan a la
@@ -38,540 +38,156 @@ const [abre, cierra] = lang === 'en' ? ['“', '”'] : ['«', '»'];
 const tarjetas = conSectores
   ? SECTORES.map((s) => ({ href: `/${s.slug}/`, titulo: s.nombre, demo: s.demo.nombre, imagen: poster(s.demo.slug), externo: false }))
   : c.proyectos.map((p) => ({ href: p.url, titulo: p.rubro.split(' · ')[0], demo: p.nombre, imagen: poster(p.slug), externo: true }));
-const enTarjetas = new Set(conSectores ? SECTORES.map((s) => s.demo.slug) : c.proyectos.map((p) => p.slug));
-const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
 ---
-
-<Cabecera lang={lang} nav={nav} idiomas={rutas} sobre />
-
-<main id="contenido">
-  {/* 1 · Portada: el titular y, al lado, dos webs reales publicadas */}
-  <section class="portada" data-portada aria-labelledby="titulo-portada">
-    <div class="wrap portada__rejilla" data-portada-contenido>
-      <div class="portada__texto">
-        <p class="sello">{v[0]}</p>
-        <h1 id="titulo-portada" class="titulo-xl portada__titulo" set:html={enfasis(v[1])} />
-        <p class="portada__intro" data-sube>{v[2]}</p>
-        <div class="portada__acciones" data-sube>
-          <a class="boton boton--oscuro" href="#presupuesto">{v[3]} ↓</a>
-          <a class="boton boton--borde" href={wa}><Whatsapp />{v[4]}</a>
-        </div>
-        <ul class="portada__datos" data-sube aria-label={t.datosTitulo}>
-          {t.datos.map((d) => <li><span class="icono icono--check" aria-hidden="true"></span>{d}</li>)}
-        </ul>
-      </div>
-      <figure class="portada__trabajo" data-sube>
-        <a class="dispositivos" href="#trabajo" aria-label={lang === 'en' ? 'See the live client sites' : lang === 'ca' ? 'Veure les webs reals' : 'Ver las webs reales'}>
-          <div class="portatil">
-            <div class="portatil__tapa">
-              <div class="portatil__pantalla">
-                <Image src={poster('fisioymes-full')} width={1100} height={688} fit="cover" position="top" format="webp" quality={78} widths={[560, 820, 1100]} sizes="(min-width: 1000px) 44vw, 86vw" alt={lang === 'en' ? 'Fisioymés website on a laptop' : lang === 'ca' ? 'Web de Fisioymés en un portàtil' : 'Web de Fisioymés en un portátil'} loading="eager" />
-              </div>
-            </div>
-            <div class="portatil__base" aria-hidden="true"></div>
-          </div>
-          <div class="telefono">
-            <div class="telefono__pantalla">
-              <Image src={poster('maite-movil')} width={390} height={845} fit="cover" position="top" format="webp" quality={78} widths={[260, 390]} sizes="(min-width: 1000px) 11vw, 32vw" alt={lang === 'en' ? 'Maite Vicente website on a phone' : lang === 'ca' ? 'Web de Maite Vicente en un mòbil' : 'Web de Maite Vicente en un móvil'} loading="eager" />
-            </div>
-          </div>
-        </a>
-        <figcaption class="portada__leyenda">
-          <span class="icono icono--check" aria-hidden="true"></span>
-          <span>{lang === 'en' ? 'Live client sites' : lang === 'ca' ? 'Webs reals, publicades' : 'Webs reales, publicadas'}: <a class="portada__caso" href="#caso-fisioymes">Fisioymés</a> {lang === 'en' ? 'and' : lang === 'ca' ? 'i' : 'y'} <a class="portada__caso" href="#caso-maite">Maite Vicente</a></span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  {/* Opiniones publicadas */}
-  {hayResenas && (
-    <section class="resena-grande" id="resenas" aria-labelledby="titulo-resenas">
-      <div class="wrap">
-        <h2 id="titulo-resenas" class="etiqueta">{c.resenas.titular}</h2>
-        <div class="resenas-lista">
-          {RESENAS.map((r) => (
-            r.fuente === 'google' ? (
-            <figure class="resena resena--google">
-              <header class="g__cabeza">
-                <span class="g__avatar" aria-hidden="true">{r.autor.charAt(0)}</span>
-                <div class="g__quien"><strong>{r.autor}</strong><span>{r.cargo}</span></div>
-                <svg class="g__logo" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-              </header>
-              <div class="g__fila">
-                <span class="g__estrellas" role="img" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)}</span>
-                <span class="g__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
-              </div>
-              <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
-                <p class="g__texto">{lang === 'en' && r.textoEn ? r.textoEn : r.texto}</p>
-              </blockquote>
-              <p class="g__pie"><svg class="g__logo g__logo--s" aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>{lang === 'en' ? 'Review posted on Google' : lang === 'ca' ? 'Ressenya publicada a Google' : 'Reseña publicada en Google'}{r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')}</a>}</p>
-            </figure>
-            ) : (
-
-            <figure class="resena">
-              <span class="resena__estrellas" role="img" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)}</span>
-              <blockquote lang={lang === 'en' && r.textoEn ? 'en' : 'es'}>
-                <p class="cita resena__texto" data-enciende>{abre}{lang === 'en' && r.textoEn ? r.textoEn : r.texto}{cierra}</p>
-              </blockquote>
-              <figcaption>
-                <strong>{r.autor}</strong>
-                <span>{r.cargo}</span>
-                {r.url && <a class="resena__web" href={r.url} target="_blank" rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')} ↗</a>}
-                <span class="resena__fecha">{formatoFecha.format(new Date(r.fecha))}</span>
-              </figcaption>
-            </figure>
-            )
-          ))}
-        </div>
-        <p class="resena__nota">{c.resenas.texto}</p>
-      </div>
-    </section>
-  )}
-
-  <Plan lang={lang} />
-
-  {/* 2 · Manifiesto y casos reales */}
-  <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
-    <div class="wrap manifiesto">
-      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" set:html={enfasis(t.trabajoTitulo)} />
-      <p class="manifiesto__texto">{t.trabajoIntro}</p>
-    </div>
-
-    {casos.map((k) => (
-      <div class="caso-anclado" data-tema={k.tema}>
-        <article class="wrap caso" id={`caso-${k.tema}`} aria-labelledby={`titulo-caso-${k.tema}`}>
-          <a class="dispositivos" href={k.url} hreflang={k.hreflang} aria-label={`${t.caso.verCaso}: ${k.nombre}`} data-cursor={t.cursorVer}>
-            <div class="portatil">
-              <div class="portatil__tapa">
-                <div class="portatil__pantalla" data-pantalla>
-                  <Image src={k.escritorio} width={1100} format="webp" quality={74} widths={[700, 1100]} sizes="(min-width: 1000px) 46vw, 88vw" alt={k.textos.alt} loading="lazy" />
-                </div>
-              </div>
-              <div class="portatil__base" aria-hidden="true"></div>
-            </div>
-            <div class="telefono">
-              <div class="telefono__pantalla" data-pantalla>
-                <Image src={k.movil} width={390} format="webp" quality={74} widths={[390]} sizes="220px" alt="" loading="lazy" />
-              </div>
-            </div>
-          </a>
-          <div class="caso__texto">
-            <p class="etiqueta">{k.textos.etiqueta.split(' · ')[0]}{k.etiquetaNombre ? `: ${k.nombre}` : ''}</p>
-            <h3 id={`titulo-caso-${k.tema}`} class="titulo-m">{k.textos.titulo}</h3>
-            <div class="caso__recorrido">
-              <span class="caso__progreso" data-caso-progreso aria-hidden="true"></span>
-              <ol class="caso__pasos">
-                {k.textos.pasos.map(([titulo, texto]) => <li data-paso><h4>{titulo}</h4><p>{texto}</p></li>)}
-              </ol>
-            </div>
-            <div class="caso__enlaces">
-              <a class="boton boton--oscuro" href={k.url} hreflang={k.hreflang} data-iman>{k.textos.verCaso}</a>
-              <a class="enlace" href={k.web} target="_blank" rel="noopener">{k.textos.verWeb}<span class="icono" aria-hidden="true"></span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    ))}
-  </section>
-
-  {/* 4 · Conceptos por sector: cuadrícula adaptable */}
-  <section class="galeria" id={conSectores ? 'sectores' : 'conceptos'} aria-labelledby="titulo-galeria">
-    <div class="galeria__marco">
-      <div class="wrap galeria__cabeza">
-        <h2 id="titulo-galeria" class="titulo-l" set:html={enfasis(conSectores ? t.sectoresTitulo : t.conceptos.titulo)} />
-        <div class="galeria__textos">
-          <p>{conSectores ? t.sectoresIntro : t.conceptos.intro}</p>
-          {conSectores && <p class="galeria__aviso">{t.conceptos.intro}</p>}
-        </div>
-      </div>
-      <ul class="galeria__pista" data-pista>
-        {tarjetas.map((s) => (
-          <li class="pieza">
-            <a class="pieza__enlace" href={s.href} hreflang={s.externo ? undefined : hreflangEs} target={s.externo ? '_blank' : undefined} rel={s.externo ? 'noopener' : undefined} data-cursor={t.cursorVer}>
-              <span class="marco pieza__marco">
-                <Image src={s.imagen} width={960} height={600} fit="cover" position="top" format="webp" quality={72} widths={[480, 720, 960]} sizes="(min-width: 1000px) 42vw, 82vw" alt="" loading="lazy" />
-              </span>
-              <span class="pieza__pie">
-                <span class="pieza__titulo">{s.titulo}</span>
-                <span class="pieza__demo">{t.conceptos.marca}: {s.demo}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  {otrosConceptos.length > 0 && (
-    <div class="wrap conceptos__mas">
-      <p>
-        <strong>{t.conceptos.mas}:</strong>{' '}
-        {otrosConceptos.map((p, i) => (
-          <>
-            <a href={p.url} target="_blank" rel="noopener">{p.nombre}</a> <span class="conceptos__rubro">({p.rubro.split(' · ')[0].toLowerCase()})</span>{i < otrosConceptos.length - 1 ? ', ' : '.'}
-          </>
-        ))}
-      </p>
-    </div>
-  )}
-
-  {/* 5 · Servicios: índice tipográfico */}
-  <section class="seccion servicios" id="servicios" aria-labelledby="titulo-servicios">
-    <div class="wrap">
-      <div class="cabeza">
-        <h2 id="titulo-servicios" class="titulo-l" set:html={enfasis(t.serviciosTitulo)} />
-      </div>
-      <ul class="servicios__lista">
-        {t.servicios.map(([titulo, texto, href]) => (
-          <li class="servicio">
-            <h3 class="servicio__titulo"><a href={href} hreflang={hreflangEs}>{titulo}</a></h3>
-            <p class="servicio__texto">{texto}{t.serviciosIdioma && <span class="servicio__idioma"> ({t.serviciosIdioma})</span>}</p>
-            <span class="icono icono--derecha servicio__flecha" aria-hidden="true"></span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  {/* 6 · Proceso: pasos (secuencia real, va numerada) */}
-  <section class="seccion proceso" id="proceso" aria-labelledby="titulo-proceso">
-    <div class="wrap">
-      <div class="cabeza">
-        <h2 id="titulo-proceso" class="titulo-l" set:html={enfasis(t.procesoTitulo)} />
-      </div>
-      <ol class="proceso__lista">
-        {t.proceso.map(([titulo, texto], i) => (
-          <li class="paso" data-apila style={`--i:${i}`}>
-            <span class="paso__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="titulo-m">{titulo}</h3>
-            <p>{texto}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  {/* 7 · Sobre mí */}
-  <section class="seccion sobre" id="sobre-mi" aria-labelledby="titulo-sobre">
-    <div class="wrap sobre__rejilla">
-      <h2 id="titulo-sobre" class="titulo-l" set:html={enfasis(t.sobreTitulo)} />
-      <div>
-        <p class="cita sobre__manifiesto" data-enciende>{t.sobreTexto}</p>
-        <ol class="trayectoria">
-          {t.credenciales.map(([titulo, texto]) => <li><h3>{titulo}</h3><p>{texto}</p></li>)}
-        </ol>
-        <a class="enlace sobre__email" href={`mailto:${c.site.email}`}>{c.site.email}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap dudas" aria-labelledby="faq-title">
-    <h2 class="titulo-l" id="faq-title">{t.faqEtiqueta}</h2>
-    <div>
-      {[[v[5],v[6]], ...t.faqs].map(([q,a]) => (
-        <details><summary>{q}</summary><p>{a}</p></details>
-      ))}
-      <a class="enlace" href="#presupuesto">{v[3]} ↑</a>
-    </div>
-  </section>
-  <Contacto lang={lang} />
+<Cabecera lang={lang} nav={nav} idiomas={rutas} />
+<main id="contenido" class="estudio">
+ <section class="portada wrap" aria-labelledby="titular">
+  <p class="firma">{v[0]}</p>
+  <h1 id="titular">{v[1]}<br/><em>{v[2]}<svg aria-hidden="true" viewBox="0 0 310 23" preserveAspectRatio="none"><path d="M3 19Q112 -5 307 10Q191 7 3 22Z" fill="currentColor"/></svg></em></h1>
+  <p class="intro">{v[3]}</p>
+  <div class="acciones"><a class="accion" href="#presupuesto">{v[4]} <span aria-hidden="true">↓</span></a><a href={wa}><Whatsapp /> WhatsApp</a></div>
+ </section>
+ <section class="wrap proyectos" id="trabajo" aria-label={t.trabajoEtiqueta}>
+  {casos.map((k,i)=>(
+   <article id={`caso-${k.tema}`}>
+    <a class="lienzo" href={k.url} hreflang={hreflangEs} aria-label={v[8]+' · '+k.nombre}>
+     <div class="rotulo"><h2>{k.nombre}</h2><span>{v[6+i]}</span><b aria-hidden="true">↗</b></div>
+     <div class="ventana">
+      <div class="navegador" aria-hidden="true"><i></i>{new URL(k.web).hostname.replace(/^www\./,'')}</div>
+      <Image src={k.escritorio} width={1100} height={780} fit="cover" position="top" format="webp" widths={[480,760,1100]} sizes="(max-width:760px) 87vw, 43vw" quality={86} loading="eager" alt={k.textos.alt}/>
+     </div>
+    </a>
+    <div class="ficha"><p>{k.textos.pasos[1][1]}</p>
+    <div><a href={k.url} hreflang={hreflangEs}>{v[8]} →</a><a href={k.web} target="_blank" rel="noopener">{v[13]} ↗</a></div></div>
+   </article>
+  ))}
+ </section>
+ <ul class="wrap ventajas">{t.datos.map(d=><li>{d}</li>)}</ul>
+ {hayResenas && <section class="opiniones" id="resenas">
+   <div class="wrap"><h2>{c.resenas.titular}</h2>
+    <div class="pareja">{RESENAS.map(r=>(
+      <figure><div class="estrellas" aria-label={c.resenas.deCinco(r.estrellas)}>{'★'.repeat(r.estrellas)} <span>Google</span></div>
+       <blockquote lang="es">{abre}{r.autor==='Maite' && r.texto.includes('Sergio ha entendido') ? r.texto.slice(r.texto.indexOf('Sergio ha entendido'),r.texto.indexOf('Mil gracias')).trim() : r.texto.split('. ').slice(0,2).join('. ')+'.'}{cierra}</blockquote>
+       <figcaption><strong>{r.autor}</strong> · {r.cargo}</figcaption>
+       <details><summary>{v[9]}</summary><p lang="es">{r.texto}</p><small>{formatoFecha.format(new Date(r.fecha))}</small></details>
+      </figure>))}</div>
+   </div>
+ </section>}
+ <section class="wrap servicios bloque" id="servicios">
+   <h2>{t.serviciosEtiqueta}</h2>
+   <div>{t.servicios.map(([titulo,texto,href])=><a href={href} hreflang={hreflangEs}><h3>{titulo} <span>↗</span></h3><p>{texto}</p></a>)}</div>
+ </section>
+ <Plan lang={lang}/>
+ <section class="wrap ejemplos bloque" id={conSectores?'sectores':'conceptos'}>
+  <h2>{v[10]}</h2><p>{t.conceptos.intro}</p>
+  <div>{tarjetas.map(s=><a href={s.href} hreflang={s.externo?undefined:hreflangEs}>
+    <Image src={s.imagen} width={720} height={450} fit="cover" position="top" format="webp" alt="" loading="lazy"/>
+    <h3>{s.titulo} ↗</h3></a>)}</div>
+ </section>
+ <section class="acerca" id="sobre-mi"><div class="wrap pareja bloque">
+  <div><h2 set:html={enfasis(t.sobreTitulo)}/><p>{t.sobreTexto}</p><a class="accion" href={wa}>{v[12]} ↗</a></div>
+  <ol id="proceso" aria-label={v[11]}>{t.proceso.map(([a,b],i)=><li><h3><span>0{i+1}</span> {a}</h3><p>{b}</p></li>)}</ol>
+ </div></section>
+ <section class="wrap dudas bloque"><h2>{t.faqEtiqueta}</h2><div>{t.faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+ <Contacto lang={lang}/>
 </main>
-
-<Pie lang={lang} />
-<BarraMovil lang={lang} />
-
-<style>
-  /* ---- 1 · Portada ---- */
-  .portada {
-    position: relative; isolation: isolate; overflow: hidden;
-    display: grid; align-items: center;
-    min-height: max(100svh, 680px);
-    padding-block: 128px clamp(48px, 7vh, 88px);
-    background: transparent;
-  }
-  .portada__rejilla { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .portada__texto { display: grid; justify-items: start; gap: 28px; }
-  .portada__titulo { max-width: 11em; }
-  .portada__intro { max-width: 31em; color: var(--texto-2); font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem); }
-  .portada__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-  .portada__datos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; font-size: 0.95rem; color: var(--texto-2); }
-  .portada__datos li { display: flex; align-items: center; gap: 8px; }
-  .portada__datos .icono, .portada__leyenda .icono { color: var(--acento); flex: none; }
-  .portada__trabajo { margin: 0; display: grid; gap: 22px; }
-  .portada__leyenda { display: flex; align-items: center; gap: 8px; justify-self: start; font-size: 0.95rem; color: var(--texto-2); }
-  .portada__caso { display: inline-block; padding: 12px 2px; margin: -12px 0; color: var(--texto); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; }
-  .portada__caso:hover { color: var(--acento); }
-  .portada .dispositivos { --sombra: 0 40px 90px -30px rgb(15 17 21 / 0.35); }
-  @media (min-width: 1000px) {
-    .portada__rejilla { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: center; }
-    .portada__titulo { font-size: clamp(3.4rem, 0.6rem + 5.4vw, 7.4rem); }
-    .portada__trabajo { margin-right: calc(var(--margen) * -0.5); }
-    .portada .dispositivos {
-      transform: perspective(1500px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -11deg));
-      transform-style: preserve-3d;
-    }
-    .portada .telefono { transform: translateZ(90px); }
-  }
-  @media (max-width: 640px) {
-    .portada { padding-top: 132px; }
-    .portada__acciones { width: 100%; }
-    .portada__acciones .boton { width: 100%; }
-    .portada__datos { display: grid; }
-  }
-  /* ---- 2 · Manifiesto y caso ---- */
-  .trabajo { position: relative; padding-top: clamp(64px, 12vw, 190px); }
-  .manifiesto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; margin-bottom: clamp(40px, 6vw, 96px); }
-  .manifiesto__titulo { grid-column: 1 / -1; font-size: clamp(3rem, 1rem + 8vw, 9.4rem); line-height: 0.88; letter-spacing: -0.055em; }
-  .manifiesto__texto { grid-column: 2; max-width: 27em; color: var(--texto-2); font-size: 1.12rem; }
-  @media (max-width: 900px) { .manifiesto { grid-template-columns: 1fr; } .manifiesto__texto { grid-column: 1; } }
-
-  .caso-anclado[data-tema='maite'] { --c-fondo: rgb(247 228 226); --c-texto: rgb(46 28 32); --c-texto-2: rgb(64 40 46); --c-acento: rgb(138 52 70); --c-linea: rgb(160 108 116); }
-  .caso-anclado[data-tema='fisioymes'] { --c-fondo: rgb(230 240 248); --c-texto: rgb(15 34 56); --c-texto-2: rgb(33 54 80); --c-acento: rgb(23 88 143); --c-linea: rgb(104 138 172); }
-  .caso-anclado { background: var(--c-fondo); color: var(--c-texto); }
-  .caso-anclado .etiqueta { color: var(--c-acento); }
-  .caso-anclado .titulo-m, .caso-anclado .caso__pasos h4 { color: var(--c-texto); }
-  .caso-anclado .caso__pasos p { color: var(--c-texto-2); }
-  .caso-anclado .caso__recorrido { border-left-color: var(--c-linea); }
-  .caso-anclado .caso__progreso { background: var(--c-acento); }
-  .caso-anclado .boton--oscuro { background: var(--c-acento); color: #fff; }
-  .caso-anclado .boton--oscuro:hover { background: var(--c-acento); filter: brightness(1.12); box-shadow: 0 18px 50px -14px var(--c-acento); }
-  .caso-anclado .enlace { color: var(--c-texto); text-decoration-color: var(--c-acento); }
-  .caso-anclado .dispositivos { --sombra: 0 40px 90px -30px rgb(0 0 0 / 0.35); }
-  .caso-anclado { display: grid; align-items: center; min-height: 100svh; padding-block: 72px; }
-  .caso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 5vw, 100px); align-items: center; }
-  .dispositivos { position: relative; display: block; padding: 0 9% 9% 0; }
-  @media (min-width: 1000px) {
-    .caso-anclado .dispositivos {
-      transform: perspective(1500px) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -7deg));
-      transform-style: preserve-3d;
-    }
-    .caso-anclado .telefono { transform: translateZ(90px); }
-    .caso-anclado .portatil { transform: translateZ(0); }
-  }
-  .portatil__tapa {
-    position: relative; padding: 2.2% 2.2% 3%;
-    border-radius: 22px 22px 8px 8px;
-    background: linear-gradient(180deg, #2b2e37, #15171d);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 50px 110px -40px rgb(15 17 21 / 0.4);
-  }
-  .portatil__tapa::before { content: ''; position: absolute; top: 0.9%; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #07080b; }
-  .portatil__pantalla, .telefono__pantalla { position: relative; overflow: hidden; background: #fff; }
-  .portatil__pantalla { aspect-ratio: 16 / 10; border-radius: 6px; }
-  .portatil__pantalla :global(img), .telefono__pantalla :global(img) { width: 100%; height: auto; will-change: transform; }
-  .portatil__pantalla::after, .telefono__pantalla::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(118deg, rgb(255 255 255 / 0.1) 0%, transparent 36%);
-  }
-  .portatil__base {
-    position: relative; left: -7%; width: 114%; height: 15px; margin-top: -1px;
-    border-radius: 0 0 26px 26px / 0 0 14px 14px;
-    background: linear-gradient(180deg, #454852, #1d1f25 60%, #0d0e12);
-    box-shadow: 0 34px 40px -22px rgb(15 17 21 / 0.35);
-  }
-  .portatil__base::before { content: ''; position: absolute; top: 0; left: 50%; width: 15%; height: 5px; margin-left: -7.5%; border-radius: 0 0 8px 8px; background: #17181d; }
-  .telefono {
-    position: absolute; right: 0; bottom: 0; width: 25%; padding: 6px;
-    border-radius: 30px; background: linear-gradient(160deg, #353843, #111217);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 44px 90px -30px rgb(15 17 21 / 0.4);
-  }
-  .telefono__pantalla { aspect-ratio: 9 / 19.5; border-radius: 24px; }
-  .telefono__pantalla::before { content: ''; position: absolute; z-index: 2; top: 7px; left: 50%; width: 34%; height: 15px; margin-left: -17%; border-radius: 10px; background: #000; }
-  .dispositivos:focus-visible { outline-offset: 8px; }
-
-  .caso__texto .titulo-m { margin-bottom: 30px; }
-  .caso__recorrido { position: relative; padding-left: 28px; border-left: 1px solid var(--linea-fuerte); }
-  .caso__progreso { position: absolute; top: 0; left: -1px; width: 2px; height: 100%; background: var(--acento); transform-origin: top; }
-  .caso__pasos { list-style: none; display: grid; gap: 26px; }
-  .caso__pasos h4 { font-size: 1.12rem; font-weight: 580; letter-spacing: -0.01em; }
-  .caso__pasos p { margin-top: 6px; color: var(--texto-2); }
-  .caso__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 36px; }
-  @media (max-width: 999px) {
-    .caso-anclado { min-height: 0; padding-block: 24px 0; }
-    .caso { grid-template-columns: minmax(0, 1fr); }
-  }
-  /* Móvil: el teléfono manda (es lo que ve el cliente) y el portátil queda de fondo. */
-  @media (max-width: 640px) {
-    .dispositivos { padding: 0 0 20% 0; }
-    .dispositivos .portatil { width: 86%; }
-    .telefono { width: 36%; padding: 5px; border-radius: 26px; }
-    .telefono__pantalla { border-radius: 21px; }
-  }
-
-  /* ---- 3 · Reseña ---- */
-  .resena-grande { position: relative; padding-block: clamp(72px, 13vw, 200px); }
-  .resena-grande::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(50% 60% at 12% 30%, rgb(43 74 158 / 0.05), transparent 70%);
-  }
-  .resena-grande .etiqueta { margin-bottom: 40px; }
-  .resenas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: clamp(20px, 2.5vw, 32px); align-items: stretch; }
-  .resena { margin: 0; display: flex; flex-direction: column; gap: 26px; padding: clamp(26px, 3vw, 44px); border: 1px solid var(--linea); border-top: 2px solid var(--acento); border-radius: 4px; background: var(--fondo); }
-  .resena blockquote { margin: 0; flex: 1; }
-  .resena__texto { font-size: clamp(1.2rem, 1.02rem + 0.7vw, 1.6rem); line-height: 1.42; }
-  .resena__estrellas { color: var(--acento); letter-spacing: 0.16em; font-size: 1.05rem; }
-  .resena figcaption { display: grid; gap: 2px; padding-top: 22px; border-top: 1px solid var(--linea); color: var(--texto-2); font-size: 0.95rem; }
-  .resena figcaption strong { color: var(--texto); font-weight: 600; font-size: 1.05rem; }
-  .resena figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
-  .resena--google { gap: 16px; border: 1px solid #b4b9c0; border-top: 1px solid #b4b9c0; border-radius: 12px; background: #fff; font-family: Roboto, Arial, system-ui, sans-serif; color: #202124; box-shadow: 0 1px 3px rgb(60 64 67 / 0.12); }
-  .g__cabeza { display: flex; align-items: center; gap: 12px; }
-  .g__avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #8e24aa; color: #fff; font-size: 1.2rem; font-weight: 500; }
-  .g__quien { display: grid; min-width: 0; flex: 1; }
-  .g__quien strong { font-size: 1rem; font-weight: 500; color: #202124; }
-  .g__quien span { font-size: 0.875rem; color: #5f6368; }
-  .g__logo { flex: none; width: 26px; height: 26px; }
-  .g__logo--s { width: 16px; height: 16px; }
-  .g__fila { display: flex; align-items: center; gap: 10px; }
-  .g__estrellas { color: #fbbc04; font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
-  .g__fecha { font-size: 0.875rem; color: #5f6368; }
-  .g__texto { font-size: 1rem; line-height: 1.6; color: #202124; }
-  .g__pie { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #c8ccd1; font-size: 0.875rem; color: #5f6368; }
-  .g__pie .resena__web { margin-left: auto; color: #1558b8; font-weight: 500; text-decoration: none; padding: 12px 4px; margin-block: -12px; }
-  .g__pie .resena__web:hover { text-decoration: underline; }
-  .resena__web { justify-self: start; color: var(--texto); font-weight: 500; }
-  .resena__fecha { color: var(--tenue); }
-  .resena__nota { margin-top: 18px; color: var(--tenue); font-size: 0.95rem; }
-
-  /* ---- 4 · Galería de conceptos ---- */
-  .galeria { position: relative; overflow: hidden; background: rgb(245 246 249 / 0.72); }
-  .galeria__marco { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(36px, 5vh, 64px); min-height: 100svh; padding-block: clamp(100px, 11vh, 140px) clamp(64px, 8vh, 110px); }
-  .galeria__cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: end; }
-  .galeria__textos { display: grid; gap: 12px; max-width: 32em; color: var(--texto-2); }
-  .galeria__aviso { color: var(--tenue); font-size: 0.95rem; }
-  /* Sin movimiento (o sin JS) la pista se desliza en horizontal; con movimiento,
-     el script la ancla y la mueve con el scroll (.galeria--anclada). */
-  .galeria__pista {
-    display: flex; gap: clamp(20px, 2.4vw, 36px); list-style: none;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent;
-    padding: 0 max(var(--margen), (100vw - var(--ancho)) / 2) 14px; scroll-padding-inline: max(var(--margen), (100vw - var(--ancho)) / 2);
-  }
-  :global(.galeria--anclada) .galeria__pista { width: max-content; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
-  .pieza { flex: none; width: clamp(300px, 40vw, 640px); scroll-snap-align: start; }
-  .pieza__enlace { display: block; }
-  .pieza__marco { --c: var(--corte-l); }
-  .pieza__marco :global(img) { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-expo); }
-  .pieza__enlace:hover .pieza__marco :global(img) { transform: scale(1.05); }
-  .pieza__enlace:focus-visible { outline-offset: 6px; }
-  .pieza__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 18px; }
-  .pieza__titulo { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem); font-weight: 520; letter-spacing: -0.02em; transition: color 0.3s ease; }
-  .pieza__enlace:hover .pieza__titulo { color: var(--acento); }
-  .pieza__demo { padding: 4px 12px; border: 1px solid var(--linea); border-radius: 999px; color: var(--texto-2); font-size: 0.88rem; font-weight: 600; }
-  .conceptos__mas { padding-block: 32px clamp(24px, 4vw, 48px); color: var(--texto-2); }
-  .conceptos__mas a { display: inline-block; padding: 11px 4px; margin: -11px -4px; color: var(--texto); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
-  .conceptos__mas a:hover { color: var(--acento); }
-  .conceptos__rubro { color: var(--tenue); }
-  @media (max-width: 999px) {
-    .galeria__marco { min-height: 0; }
-    .galeria__cabeza { grid-template-columns: minmax(0, 1fr); }
-    .galeria__pista { scrollbar-width: none; padding-inline: var(--margen); scroll-padding-inline: var(--margen); padding-bottom: 6px; }
-    .galeria__pista::-webkit-scrollbar { display: none; }
-    .pieza { width: 82vw; }
-  }
-
-  /* ---- 5 · Servicios ---- */
-  .servicios__lista { list-style: none; border-top: 1px solid var(--linea); }
-  .servicio {
-    position: relative; isolation: isolate;
-    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 44px; gap: 14px 48px; align-items: center;
-    padding-block: clamp(26px, 3vw, 42px); border-bottom: 1px solid var(--linea);
-  }
-  .servicio::before {
-    content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--margen));
-    background: linear-gradient(90deg, rgb(43 74 158 / 0.1), rgb(43 74 158 / 0.02) 70%);
-    transform: scaleY(0); transform-origin: bottom; transition: transform 0.7s var(--ease-expo);
-  }
-  .servicio:hover::before, .servicio:focus-within::before { transform: scaleY(1); }
-  .servicio__titulo {
-    font-size: clamp(1.9rem, 1rem + 2.5vw, 3.5rem); font-weight: 470; line-height: 1; letter-spacing: -0.045em;
-    font-stretch: 100%; transition: font-stretch 0.7s var(--ease-expo), color 0.3s ease;
-  }
-  .servicio__titulo a::after { content: ''; position: absolute; inset: 0; }
-  .servicio__titulo a:focus-visible { outline: none; }
-  .servicio:has(a:focus-visible) { outline: 2px solid var(--acento); outline-offset: 4px; }
-  .servicio__texto { max-width: 32em; color: var(--texto-2); }
-  .servicio__idioma { color: var(--tenue); }
-  .servicio__flecha { width: 34px; height: 34px; color: var(--texto-2); transition: transform 0.6s var(--ease-expo), color 0.3s ease; }
-  @media (hover: hover) and (pointer: fine) {
-    .servicio__titulo { white-space: nowrap; }
-    .servicio:hover .servicio__titulo { font-stretch: 110%; color: var(--acento); }
-    .servicio:hover .servicio__flecha { transform: translateX(8px); color: var(--acento); }
-  }
-  @media (max-width: 860px) { .servicio { grid-template-columns: minmax(0, 1fr); } .servicio__flecha { display: none; } .servicio__titulo { white-space: normal; } }
-
-  /* ---- 6 · Proceso ---- */
-  .proceso { background: radial-gradient(60% 50% at 90% 10%, rgb(43 74 158 / 0.06), transparent 70%); }
-  .proceso__lista { list-style: none; display: grid; gap: 22px; }
-  .paso {
-    position: sticky; top: calc(112px + var(--i) * 18px);
-    display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: start;
-    min-height: 230px; padding: clamp(28px, 3.5vw, 48px);
-    border: 1px solid var(--linea-fuerte); border-radius: var(--corte-l); corner-shape: bevel;
-    background: linear-gradient(160deg, var(--superficie-2), var(--fondo-2));
-    box-shadow: 0 -30px 60px -30px rgb(15 17 21 / 0.14);
-    transform-origin: top center;
-  }
-  .paso__num { font-size: 1rem; font-weight: 600; font-stretch: 118%; color: var(--acento); font-variant-numeric: tabular-nums; }
-  .paso .titulo-m { max-width: 11em; }
-  .paso p { max-width: 30em; color: var(--texto-2); }
-  @media (max-width: 760px) { .paso { position: relative; top: auto; grid-template-columns: minmax(0, 1fr); min-height: 0; } }
-
-  /* ---- 7 · Sobre mí ---- */
-  .sobre__rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 110px); align-items: start; }
-  .sobre__manifiesto { font-size: clamp(1.6rem, 1.05rem + 1.9vw, 2.8rem); line-height: 1.18; color: var(--texto); }
-  .trayectoria { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 64px; padding-top: 30px; border-top: 1px solid var(--linea-fuerte); }
-  .trayectoria li { position: relative; }
-  .trayectoria li::before {
-    content: ''; position: absolute; top: -35px; left: 0; width: 10px; height: 10px; background: var(--acento);
-    clip-path: polygon(3px 0, 7px 0, 10px 3px, 10px 7px, 7px 10px, 3px 10px, 0 7px, 0 3px);
-  }
-  .trayectoria h3 { font-size: 1.05rem; font-weight: 600; }
-  .trayectoria p { margin-top: 6px; color: var(--texto-2); font-size: 0.97rem; }
-  .sobre__email { margin-top: 40px; }
-  @media (max-width: 900px) { .sobre__rejilla { grid-template-columns: minmax(0, 1fr); } .trayectoria { grid-template-columns: minmax(0, 1fr); } }
-
-  main { --acento:#173fce; --acento-vivo:#102c99; --fondo:#fffefa; --display:'Bricolage Grotesque',Archivo,sans-serif; }
-  .portada {min-height:0;padding-block:clamp(128px,10vw,170px) clamp(56px,6vw,104px);background:linear-gradient(115deg,#fffefaec,#f7f8ffcc)}
-  .sello {display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.015em;color:var(--acento)}
-  .sello:before {content:'';width:30px;height:3px;background:currentColor}
-  .portada__texto {gap:22px}
-  .portada__titulo {font-size:clamp(2.7rem,6.1vw,6.8rem);line-height:.98;letter-spacing:-.055em;overflow-wrap:break-word}
-  .portada__titulo :global(em){letter-spacing:-.045em}
-  .portada__datos {font-size:.89rem}
-  .portada__trabajo {margin:0;gap:14px;min-width:0}
-  .portada .dispositivos {isolation:isolate;position:relative;padding:16% 9% 17% 5%;border-radius:24px;transform:none;
-    background:repeating-radial-gradient(circle at 84% 90%,transparent 0 34px,#ffffff2b 35px,transparent 36px),linear-gradient(135deg,#102786,#2453f8 58%,#7395ff)}
-  .portada .telefono {right:5%;bottom:10%;width:23%}
-  .portada__leyenda {font-size:.87rem;line-height:1.55}
-  .portada__caso {margin:0;padding:0}
-  .resena-grande {padding-block:52px 68px;background:#f1f4fc}
-  .resena-grande::before {display:none}
-  .resena-grande .etiqueta {margin-bottom:24px}
-  .resenas-lista > * {border-radius:18px;box-shadow:none}
-  .caso-anclado,.galeria__marco {min-height:0;padding-block:clamp(52px,6vw,100px)}
-  .caso__progreso {display:none}
-  .galeria__pista {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));overflow:visible;gap:36px 26px;width:min(var(--ancho),100% - 2 * var(--margen));margin:auto;padding:0}
-  .pieza {width:100%;min-width:0}
-  .pieza__marco {border-radius:14px}
-  .proceso__lista {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .paso {position:relative;top:auto;grid-template-columns:1fr;min-height:0;border:0;border-radius:20px;corner-shape:round;box-shadow:none;background:#eef2ff}
-  .paso .titulo-m {max-width:100%;font-size:clamp(1.6rem,2.4vw,2.6rem)}
-  .dudas {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:44px;padding-block:clamp(60px,8vw,130px);border-top:1px solid #bec5d7}
-  .dudas h2 {font-size:clamp(2.4rem,4.6vw,5rem)}
-  details {border-bottom:1px solid #bec5d7}
-  summary {cursor:pointer;font-size:1.15rem;font-weight:600;padding:22px 0}
-  details p {color:var(--texto-2);max-width:58ch;line-height:1.65;padding-bottom:24px}
-  .dudas .enlace {margin-top:30px}
-  @media(max-width:999px){
-    .portada__rejilla {gap:32px}
-    .portada__trabajo {width:min(100%,620px);justify-self:center}
-    .portada__titulo {font-size:clamp(2.65rem,9.6vw,5rem)}
-    .dudas {grid-template-columns:1fr;gap:24px}
-  }
-  @media(max-width:700px){
-    .proceso__lista {grid-template-columns:1fr}
-    .portada {padding-block:112px 38px}
-    .portada__texto {gap:17px}
-    .portada__leyenda .icono {display:none}
-    .portada__datos {gap:5px}
-    .sello {font-size:.9rem}
-  }
+<Pie lang={lang}/>
+<style is:global>
+body:has(.estudio){--fondo:#faf9f5;--texto:#22231e;--texto-2:#51514b;--acento:#a23818;--acento-vivo:#84290f;--ancho:1250px;--cal:#ed5a2c;--gris:#dcdcd3;--fondo-2:#eeeee7;background:var(--fondo);color:var(--texto);padding:0}
+body:has(.estudio) :is(.fondo-vivo,.fondo-pausa,.progreso,.marca__rol){display:none!important}
+body:has(.estudio) .cabecera{background:#faf9f5f5;border-bottom:1px solid var(--gris);position:relative}
+body:has(.estudio) .marca{display:flex;align-items:center;gap:10px}
+body:has(.estudio) .marca:before{content:'';display:block;width:31px;height:31px;background:repeating-conic-gradient(from 6deg,var(--cal) 0deg 15deg,transparent 15deg 30deg);border-radius:50%}
+body:has(.estudio) .marca__nombre{font:700 1.36rem Archivo,sans-serif;letter-spacing:-.05em}
+body:has(.estudio) :is(.boton,.accion){background:#22231e;color:white;corner-shape:round;clip-path:none;border-radius:99px;border:none;box-shadow:none}
+body:has(.estudio) :is(.boton,.accion):hover{background:#a23818;color:white}
+body:has(.estudio) .boton:before,body:has(.estudio) .boton:after{display:none}
+.estudio{font-family:Archivo,sans-serif}
+.estudio :is(section,article){scroll-margin-top:22px}
+.estudio .portada{display:grid;justify-items:center;text-align:center;padding:clamp(54px,5.3vw,92px) 0 clamp(42px,4.6vw,80px)}
+.estudio .firma{display:flex;align-items:center;gap:10px;font-size:.94rem;font-weight:550}
+.estudio .firma:before{content:'';width:8px;height:8px;background:#568453;border-radius:50%;box-shadow:0 0 0 4px #578b5620}
+.estudio h1{font:600 clamp(3rem,7.7vw,7.9rem)/.99 Archivo,sans-serif;letter-spacing:-.064em;margin:26px 0 30px}
+.estudio h1 em{font:italic 400 1.04em/1.05 Newsreader,Georgia,serif;color:#24251e;letter-spacing:-.045em;position:relative}
+.estudio h1 svg{position:absolute;bottom:-.05em;right:0;width:46%;height:.18em;color:var(--cal);overflow:visible}
+.estudio .intro{font-size:clamp(1.05rem,1.4vw,1.31rem);max-width:57ch;color:var(--texto-2);line-height:1.55;text-wrap:balance}
+.estudio .acciones,.estudio .acciones a,.estudio .accion{display:flex;align-items:center;justify-content:center;gap:10px}
+.estudio .acciones{gap:14px;margin-top:28px}
+.estudio .acciones a,.estudio .accion{min-height:54px;padding:13px 24px;font-weight:570;line-height:1.2;border-radius:40px;width:fit-content}
+.estudio .acciones a+a{border:1px solid #bcbcb1}
+.estudio .acciones a+a:hover{background:#ebeae3}
+.estudio .acciones svg{height:21px;width:21px}
+.estudio .accion span{font-size:1.3em;color:#ff9168}
+.estudio .proyectos,.estudio .pareja,.estudio .servicios,.estudio .dudas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.1vw,36px)}
+.estudio .lienzo{display:block;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 14% 6%,#f6dfd0,transparent 67%),linear-gradient(120deg,#d9aaa0,#bc7964);padding:5.5% 7% 0}
+.estudio article+article .lienzo{background:radial-gradient(ellipse at 14% 8%,#dde9eb,transparent 65%),linear-gradient(135deg,#a4c4d2,#6991b1)}
+.estudio .rotulo{display:flex;align-items:center;gap:14px;margin-bottom:6%}
+.estudio .rotulo h2{font-size:clamp(1.4rem,2vw,2rem);font-weight:620;letter-spacing:-.045em}
+.estudio .rotulo span{font-size:.93rem}
+.estudio .rotulo b{margin-left:auto;background:#fff9;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:1.4rem;font-weight:400}
+.estudio .ventana{background:white;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 12px 40px #24161138;transition:transform .4s}
+.estudio .navegador{background:#f3f2ef;color:#565652;position:relative;font-size:11px;text-align:center;padding:6px}
+.estudio .navegador i{position:absolute;width:6px;height:6px;border-radius:50%;background:#c4c4bf;left:12px;top:calc(50% - 3px);box-shadow:10px 0 #c4c4bf,20px 0 #c4c4bf}
+.estudio .ventana img,.estudio .ejemplos img{display:block;width:100%;height:auto}
+.estudio .ventana img{aspect-ratio:1.72;object-position:top;object-fit:cover}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.estudio .lienzo:hover .ventana{transform:translateY(-8px) scale(1.03)}}
+.estudio .ficha{padding:22px 4px;display:flex;flex-direction:column;gap:15px;flex:1}
+.estudio .proyectos article{display:flex;flex-direction:column}
+.estudio .ficha div{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:auto}
+.estudio .ficha a,.estudio summary{font-weight:560}
+.estudio .ficha a:hover,.estudio summary:hover,.estudio .servicios a:hover h3,.estudio .ejemplos a:hover{color:var(--acento)}
+.estudio .ficha p,.estudio .bloque p,.estudio details p{line-height:1.6;color:var(--texto-2);max-width:62ch}
+.estudio .ventajas{border-top:1px solid var(--gris);margin-top:24px;padding:36px 0;display:flex;justify-content:space-evenly;list-style:none;gap:15px}
+.estudio .ventajas li:before{content:'✓';margin-right:10px;color:var(--acento)}
+.estudio .bloque,.estudio .opiniones{padding-block:clamp(58px,7vw,112px)}
+.estudio .opiniones,.estudio .acerca{background:#efeee7}
+.estudio .bloque h2,.estudio .opiniones h2{font:600 clamp(2.35rem,4.2vw,4.3rem)/1.04 Archivo,sans-serif;letter-spacing:-.052em;max-width:16ch}
+.estudio .opiniones h2{max-width:25ch;margin-bottom:38px}
+.estudio figure{margin:0;padding:clamp(24px,3vw,46px);border-radius:19px;background:var(--fondo)}
+.estudio .estrellas{color:#bd451f;letter-spacing:3px}
+.estudio .estrellas span{color:#383831;letter-spacing:0;font-size:.9rem}
+.estudio blockquote{margin:24px 0;font:italic 400 clamp(1.5rem,2.1vw,2rem)/1.26 Newsreader,Georgia,serif}
+.estudio figcaption{font-size:.96rem}
+.estudio summary{cursor:pointer;padding:18px 0}
+.estudio figure summary{font-size:.9rem;color:var(--acento);padding-bottom:0}
+.estudio details p{margin-block:14px}
+.estudio .bloque h3{font-size:clamp(1.23rem,1.8vw,1.7rem);font-weight:600;letter-spacing:-.028em;line-height:1.2}
+.estudio .servicios a,.estudio .acerca li,.estudio .dudas details{display:block;padding:24px 0;border-top:1px solid #cacac1}
+.estudio .servicios span{float:right}
+.estudio .bloque p{margin-top:12px}
+.estudio .ejemplos>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px;margin-top:36px}
+.estudio .ejemplos img{border-radius:14px;margin-bottom:16px;border:1px solid var(--gris)}
+.estudio .acerca h2 em{font:italic 400 1.08em Newsreader,serif;color:var(--acento)}
+.estudio .acerca .accion{margin-top:24px}
+.estudio .acerca ol{list-style:none;padding:0}
+.estudio .acerca span{color:var(--acento);font-size:.8em;margin-right:8px}
+.estudio .dudas details{padding:0}
+.estudio .dudas summary{font-size:1.12rem}
+.estudio .contacto{background:#252620;color:white;--texto:white;--texto-2:#edece6;--acento:#ffa47a;--tenue:#edece6;--linea:#65665f}
+body:has(.estudio) .contacto .boton{background:#ffb08d;color:#24251e}
+body:has(.estudio) .pie__firma{display:none}
+@media(max-width:850px){
+.estudio .servicios,.estudio .dudas,.estudio .pareja{grid-template-columns:1fr}
+.estudio .ejemplos>div{grid-template-columns:1fr 1fr}
+.estudio .ventajas{flex-wrap:wrap}
+.estudio .rotulo span{display:none}
+}
+@media(max-width:700px){
+.estudio .proyectos{grid-template-columns:1fr}
+.estudio h1{font-size:10.15vw;letter-spacing:-.05em;margin:22px 0}
+.estudio .portada{padding:45px 0 36px}
+.estudio .intro{font-size:1rem}
+.estudio .acciones{gap:8px;margin-top:22px;flex-wrap:wrap}
+.estudio .acciones a{font-size:.94rem;padding:12px 15px;min-height:48px;gap:7px}
+.estudio .rotulo span{display:inline;font-size:.8rem}
+.estudio .rotulo{gap:9px}
+.estudio .rotulo b{width:32px;height:32px}
+.estudio .ficha{font-size:.95rem;padding:16px 0}
+.estudio .ventajas{display:grid;justify-content:start;padding:24px 0}
+.estudio .firma{font-size:.83rem}
+body:has(.estudio) .marca__nombre{font-size:1.1rem}
+body:has(.estudio) .marca:before{width:24px;height:24px}
+body:has(.estudio) .menu-movil{justify-content:space-between;font-size:.9rem;gap:6px}
+}
+@media(max-width:530px){.estudio .ejemplos>div{grid-template-columns:1fr}}
 </style>

@@ -1,0 +1,29 @@
+name: Verificar publicación
+on:
+  push:
+    branches: [verificacion/publicacion-fd9bd5c]
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar HTTPS, logo, páginas y presupuesto sin guardar contenido
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib,time
+          def check(path,expected):
+              for n in range(4):
+                  with urllib.request.urlopen('https://sergiogarciaweb.com/'+path+'?v=fd9bd5c',timeout=15) as res:
+                      data=res.read()
+                      if res.status==200 and all(marker in data for marker in expected):
+                          print(path or 'inicio',res.status,'OK')
+                          return
+                  time.sleep(8)
+              raise RuntimeError('No se encontró la versión esperada en '+path)
+          check('',[b'data-pdf', b'data-plan', b'sello-personal', b'599'])
+          check('favicon.svg',[b'#2b4a9e',b'#a9bdf2'])
+          check('proyectos/fisioymes/',[b'otro-caso'])
+          check('proyectos/maite-vicente/',[b'otro-caso'])
+          check('ca/',[b'data-pdf'])
+          check('en/',[b'data-pdf'])
+          PY

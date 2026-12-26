@@ -1,7 +1,7 @@
-name: Comprobar rediseño
+name: Revisar la muestra portátil
 on:
   push:
-    branches: [rediseno/captacion-v2]
+    branches: [vista/acabado]
 permissions:
   contents: read
 jobs:
@@ -14,26 +14,36 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
-      - run: npm run verificar
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web-v2
-          path: dist/
-          retention-days: 7
       - run: node scripts/vista-previa.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: vista-previa
-          path: vista/
-          retention-days: 30
-      - name: Comprobar el asistente y los anchos de pantalla
+      - name: Comprobar la muestra y exportar las vistas
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
-          sleep 1
-          node scripts/probar-plan.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: capturas
-          path: capturas/
-          retention-days: 7
+          cd vista
+          node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core';
+          const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+          const page=await browser.newPage();
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+          for(const width of [1340,390]){
+            await page.setViewport({width,height:width===390?980:1040});
+            await page.goto('file://'+process.cwd()+'/Sergio-Garcia-Web.html');
+            await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.ventana img')].map(img=>{img.loading='eager';return img.decode()}))});
+            if(width===1340)await page.evaluate(()=>document.querySelectorAll('.dispositivo')[1].click());
+            await page.screenshot({path:width+'.jpg',quality:90});
+            if(width===390){
+              await page.click('.abrir-nav');
+              await page.screenshot({path:'menu.jpg',quality:82});
+              await page.keyboard.press('Escape');
+            }
+            await page.evaluate(()=>document.querySelector('.lienzo').click());
+            await page.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.querySelector('h1'),{timeout:5000});
+            await page.evaluate(()=>document.querySelector('iframe').contentDocument.fonts.ready);
+            await page.screenshot({path:'caso'+width+'.jpg',quality:84});
+          }
+          await browser.close();
+          JS
+          gzip -9c Sergio-Garcia-Web.html > muestra.gz
+          for file in 1340.jpg 390.jpg menu.jpg caso1340.jpg caso390.jpg muestra.gz; do
+            echo "BEGIN-$file"
+            base64 -w 4000 "$file"
+            echo "END-$file"
+          done

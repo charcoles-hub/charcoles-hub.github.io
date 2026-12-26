@@ -91,7 +91,7 @@ for (const [lang, path] of [['es', 'index.html'], ['ca', 'ca/index.html'], ['en'
   assert.ok(html.includes('mailto:info@sergiogarciaweb.com'), `Email: ${lang}`);
   assert.ok(html.includes('tel:+34620650597'), `Phone: ${lang}`);
   assert.ok(!html.includes('/presupuesto-web/'), `No calculator link: ${lang}`);
-  assert.doesNotMatch(html, /(?:\d[\d.,]*\s*€|€\s*\d)/, `No fixed euro amount: ${lang}`);
+  for (const price of [349,599,899,449]) assert.ok(html.includes(price+' €'), 'Missing price '+price+' in '+lang);
   // Mejora progresiva: el JS solo añade movimiento. Scripts permitidos: datos
   // estructurados, módulos diferidos y el marcador en línea de «hay movimiento».
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];

@@ -31,7 +31,17 @@ try {
     choose(fields[1],2);
     const reset=result.hidden&&!link.hasAttribute('href');
     form.requestSubmit();
-    return {valid,reset,updated:new URL(link.href).searchParams.get('text').includes(fields[1].value),overflow:document.documentElement.scrollWidth-innerWidth};
+    const updated=new URL(link.href).searchParams.get('text').includes(fields[1].value);
+    for(const [i,base] of [349,599,899,449].entries()){
+      choose(fields[1],i+1);
+      choose(fields[3],i+1);
+      for(const extra of form.querySelectorAll('input')) extra.checked=true;
+      form.requestSubmit();
+      const quote=result.querySelector('output').textContent;
+      const msg=new URL(link.href).searchParams.get('text');
+      if(!quote.includes((base+749)+' €')||!msg.includes(quote)||(i&&!quote.includes([0,19,39,69][i]+' €/'))|| (i===3&&!quote.includes(form.dataset.from))) throw Error(quote);
+    }
+    return {valid,reset,updated,overflow:document.documentElement.scrollWidth-innerWidth};
    });
    console.log(lang,width,test);
    assert.ok(test.valid&&test.reset&&test.updated&&test.overflow<=1);

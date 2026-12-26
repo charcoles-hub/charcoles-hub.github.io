@@ -1,0 +1,22 @@
+name: Comprobar rediseño
+on:
+  push:
+    branches: [rediseno/captacion-v2]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run verificar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-v2
+          path: dist/
+          retention-days: 7

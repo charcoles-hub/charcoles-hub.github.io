@@ -30,6 +30,8 @@ try {
       if(getComputedStyle(btn.closest('article').querySelector('.pantalla-movil')).visibility!=='visible') throw Error('Phone preview');
       btn.click();
     }
+    if(getComputedStyle(document.documentElement).getPropertyValue('--cal').trim()!=='#ed5a2c')throw Error('Missing palette');
+    if(getComputedStyle(document.querySelector('.pantalla-movil')).visibility!=='hidden')throw Error('Desktop view');
     const form=document.querySelector('[data-plan]');
     const fields=[...form.querySelectorAll('select')];
     const result=form.querySelector('[data-result]');

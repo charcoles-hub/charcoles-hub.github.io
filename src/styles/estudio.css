@@ -3,7 +3,7 @@ body{padding:0;background:var(--fondo);color:var(--texto)}
 body :is(.marca__rol){display:none!important}
 body .cabecera{background:#faf9f5f5;border-bottom:1px solid var(--gris);position:sticky;top:0}
 body .marca{display:flex;align-items:center;gap:10px}
-body .marca:before{content:'';display:block;width:31px;height:31px;background:repeating-conic-gradient(from 6deg,var(--cal) 0deg 15deg,transparent 15deg 30deg);border-radius:50%}
+body .marca:before{content:'';display:block;width:31px;height:31px;background:url('/favicon.svg') center/contain no-repeat;border-radius:0}
 body .marca__nombre{font:700 1.36rem Archivo,sans-serif;letter-spacing:-.05em}
 body :is(.boton,.accion){background:#22231e;color:white;corner-shape:round;clip-path:none;border-radius:99px;border:none;box-shadow:none}
 body :is(.boton,.accion):hover{background:#a23818;color:white}
@@ -86,7 +86,7 @@ body .estudio .proyectos article{position:relative;container-type:inline-size}
  .cabecera[data-open] .menu-movil,details[open] p,[data-result]:not([hidden]),.entra{animation:surgir .45s ease-out}
  .estudio [data-phone] .ventana .pantalla-movil{animation:trazo .35s ease-out}
  .marca:before,.estudio .rotulo b,.estudio .ejemplos img,.abrir-nav span,.estudio .servicios h3 span,.dispositivo,body :is(.boton,.accion){transition:transform .28s ease,background-color .22s,color .22s,box-shadow .3s}
- .marca:hover:before{transform:rotate(45deg)}
+ .marca:hover:before{transform:translateY(-1px)}
  .lienzo:hover .rotulo b,.estudio .servicios a:hover h3 span{transform:translate(2px,-2px)}
  .estudio .ejemplos a:hover img{transform:translateY(-4px);box-shadow:0 15px 32px #1819161c}
  body :is(.boton,.accion):hover{transform:translateY(-2px)}
@@ -110,7 +110,7 @@ body .cabecera.breve .marca:before{scale:.86}
 .estudio .dispositivo{z-index:2}
 body .estudio .ventana img:not(.pantalla-movil){object-position:50% 0}
 .estudio .sello-personal{display:flex;align-items:center;gap:17px;margin-bottom:28px}
-.estudio .sello-personal i{display:grid;place-items:center;width:76px;height:76px;color:#ffaf84;background:#252620;font:italic 38px/1 Newsreader,serif;letter-spacing:-.08em;padding:8px 7px 0 0;border-radius:50%;box-shadow:0 0 0 4px #efeee7,0 0 0 5px #ce8968}
+.estudio .sello-personal i{display:block;width:76px;height:76px;font-size:0;background:url('/favicon.svg') center/contain no-repeat}
 .estudio .sello-personal span{color:var(--texto);font-size:1.04rem;font-weight:640}
 .estudio .sello-personal small{display:block;color:#57564c;font-weight:430;font-size:.86rem}
 .estudio .acerca .experiencia{max-width:45ch;font-size:.96rem}

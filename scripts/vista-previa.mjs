@@ -21,7 +21,7 @@ const buildPage = (route) => read('dist'+route+'index.html','utf8')
   .replace(/\s(?:srcset|sizes)="[^"]*"/gi,'')
   .replace(/src="(\/[^"]+)"/g,(_,p)=>'src="'+data(p)+'"')
   .replace(/href="\//g,'href="https://sergiogarciaweb.com/')
-  .replace('</head>','<meta name="robots" content="noindex"></head>')
+  .replace('</head>','<link rel="icon" href="'+data('/favicon.svg')+'"><meta name="robots" content="noindex"></head>')
   .replace('</body>',()=>'<script type="module">'+stripTypeScriptTypes(plan)+'</script></body>');
 // Navegación local de la muestra. Las páginas ajenas a esta selección se abren en el sitio público.
 const pages = Object.fromEntries(['proyectos/maite-vicente','proyectos/fisioymes','diseno-web','rediseno-web','mantenimiento-web','posicionamiento-google'].map(slug=>['/'+slug+'/',buildPage('/'+slug+'/')]));

@@ -75,3 +75,15 @@ body .perdida .boton{margin-top:24px}
 @keyframes linea{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes flecha{50%{translate:3px -3px;opacity:.5}}
 @keyframes bajar{50%{translate:0 4px}}
+
+.estudio .sello-personal i{flex:none}
+.estudio .sello-personal span{min-width:0;overflow-wrap:anywhere}
+.estudio .acerca .pareja>div,.estudio .acerca ol,.estudio .acerca li,.estudio .acerca .accion{min-width:0;max-width:100%}
+.estudio .acerca .experiencia{overflow-wrap:anywhere}
+.estudio .proyectos .ficha a{max-width:100%;overflow-wrap:anywhere}
+.estudio .ventajas{box-sizing:border-box}
+.estudio #presupuesto form,.estudio #presupuesto form>*{min-width:0;max-width:100%}
+.estudio #presupuesto [data-pdf]{white-space:normal;overflow-wrap:anywhere;padding:10px 12px}
+.estudio #presupuesto fieldset label{display:flex;flex-wrap:wrap}
+.estudio #presupuesto fieldset label b{flex-shrink:0}
+.estudio #presupuesto fieldset input{flex-shrink:0}

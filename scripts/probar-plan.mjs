@@ -75,6 +75,7 @@ try {
      assert.ok(validPdf,'PDF '+lang);
    }
    console.log(lang,width,test);
+   if(test.overflow>1) console.log('layout',width,await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(el=>[el.tagName,el.className.toString().slice(0,30),Math.ceil(el.getBoundingClientRect().right-innerWidth)])));
    assert.ok(test.valid&&test.reset&&test.updated&&test.overflow<=1);
   }
  }

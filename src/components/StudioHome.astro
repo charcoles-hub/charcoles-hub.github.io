@@ -1,4 +1,5 @@
 ---
+import Plan from './Plan.astro';
 import { Image } from 'astro:assets';
 import { contenido, rutas, RESENAS, type Lang } from '../config/site';
 import { studio } from '../config/studio';
@@ -13,6 +14,11 @@ import Whatsapp from './iconos/Whatsapp.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = studio[lang];
+const v = {
+ es:['Diseño web para pequeños negocios','Una web que te ayude a *conseguir clientes*.','Soy Sergio García. Diseño webs para que tus clientes vean lo que haces, sepan por qué elegirte y puedan pedir cita o presupuesto desde el móvil.','Preparar mi presupuesto','Hablar por WhatsApp','¿Cuánto cuesta una web?', 'Depende del número de páginas, los contenidos que ya tengas y las funciones que necesites. Te detallo el precio, los plazos y los posibles gastos recurrentes antes de empezar.'],
+ ca:['Disseny web per a petits negocis','Un web que t’ajudi a *aconseguir clients*.','Soc en Sergio García. Dissenyo webs perquè els clients vegin què fas, sàpiguen per què triar-te i puguin demanar cita o pressupost des del mòbil.','Preparar el pressupost','Parlar per WhatsApp','Quant costa un web?', 'Depèn de les pàgines, els continguts disponibles i les funcions que necessitis. Et detallo el preu, els terminis i les possibles despeses recurrents abans de començar.'],
+ en:['Web design for small businesses','A website that helps you *win customers*.','I’m Sergio García. I design websites that show people what you do, why to choose you and how to book or request a quote from their phone.','Plan my website','Chat on WhatsApp','How much does a website cost?', 'It depends on the pages, existing content and features you need. I’ll detail the price, timeline and any ongoing costs before work begins.']
+}[lang];
 const c = contenido[lang];
 const casos = [
   { tema: 'maite', nombre: 'Maite Vicente', etiquetaNombre: false, url: '/proyectos/maite-vicente/', web: 'https://www.maitepsicologa.com/', escritorio: poster('maite-full'), movil: poster('maite-movil'), textos: t.casoMaite, hreflang: lang === 'es' ? undefined : 'es' },
@@ -28,7 +34,7 @@ const [abre, cierra] = lang === 'en' ? ['“', '”'] : ['«', '»'];
 
 // Conceptos con captura. En castellano y catalán, uno por sector (enlazan a la
 // página del sector); en inglés, los conceptos en inglés (enlazan a la demo).
-// Todos se declaran conceptos: el único cliente real es Fisioymés.
+// Todos se declaran conceptos: los casos reales se muestran aparte.
 const tarjetas = conSectores
   ? SECTORES.map((s) => ({ href: `/${s.slug}/`, titulo: s.nombre, demo: s.demo.nombre, imagen: poster(s.demo.slug), externo: false }))
   : c.proyectos.map((p) => ({ href: p.url, titulo: p.rubro.split(' · ')[0], demo: p.nombre, imagen: poster(p.slug), externo: true }));
@@ -43,13 +49,12 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   <section class="portada" data-portada aria-labelledby="titulo-portada">
     <div class="wrap portada__rejilla" data-portada-contenido>
       <div class="portada__texto">
-        <h1 id="titulo-portada" class="titulo-xl portada__titulo" data-titulo-portada set:html={enfasis(t.h1)} />
-        <p class="portada__intro" data-sube>{t.intro}</p>
+        <p class="sello">{v[0]}</p>
+        <h1 id="titulo-portada" class="titulo-xl portada__titulo" set:html={enfasis(v[1])} />
+        <p class="portada__intro" data-sube>{v[2]}</p>
         <div class="portada__acciones" data-sube>
-          <a class="boton boton--oscuro" href={wa} data-iman><Whatsapp />{t.ctaPrincipal}</a>
-          <a class="boton boton--borde" href={t.ctaSecundario.href} hreflang={t.ctaSecundario.href.startsWith('/') ? hreflangEs : undefined}>
-            {t.ctaSecundario.texto}{t.ctaSecundario.href.startsWith('#') && <span class="icono icono--abajo" aria-hidden="true"></span>}
-          </a>
+          <a class="boton boton--oscuro" href="#presupuesto">{v[3]} ↓</a>
+          <a class="boton boton--borde" href={wa}><Whatsapp />{v[4]}</a>
         </div>
         <ul class="portada__datos" data-sube aria-label={t.datosTitulo}>
           {t.datos.map((d) => <li><span class="icono icono--check" aria-hidden="true"></span>{d}</li>)}
@@ -79,51 +84,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     </div>
   </section>
 
-  {/* 2 · Manifiesto y caso real anclado */}
-  <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
-    <div class="wrap manifiesto">
-      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" set:html={enfasis(t.trabajoTitulo)} />
-      <p class="manifiesto__texto">{t.trabajoIntro}</p>
-    </div>
-
-    {casos.map((k) => (
-      <div class="caso-anclado" data-caso data-tema={k.tema}>
-        <article class="wrap caso" id={`caso-${k.tema}`} aria-labelledby={`titulo-caso-${k.tema}`}>
-          <a class="dispositivos" href={k.url} hreflang={k.hreflang} aria-label={`${t.caso.verCaso}: ${k.nombre}`} data-cursor={t.cursorVer}>
-            <div class="portatil">
-              <div class="portatil__tapa">
-                <div class="portatil__pantalla" data-pantalla>
-                  <Image src={k.escritorio} width={1100} format="webp" quality={74} widths={[700, 1100]} sizes="(min-width: 1000px) 46vw, 88vw" alt={k.textos.alt} loading="lazy" />
-                </div>
-              </div>
-              <div class="portatil__base" aria-hidden="true"></div>
-            </div>
-            <div class="telefono">
-              <div class="telefono__pantalla" data-pantalla>
-                <Image src={k.movil} width={390} format="webp" quality={74} widths={[390]} sizes="220px" alt="" loading="lazy" />
-              </div>
-            </div>
-          </a>
-          <div class="caso__texto">
-            <p class="etiqueta">{k.textos.etiqueta.split(' · ')[0]}{k.etiquetaNombre ? `: ${k.nombre}` : ''}</p>
-            <h3 id={`titulo-caso-${k.tema}`} class="titulo-m">{k.textos.titulo}</h3>
-            <div class="caso__recorrido">
-              <span class="caso__progreso" data-caso-progreso aria-hidden="true"></span>
-              <ol class="caso__pasos">
-                {k.textos.pasos.map(([titulo, texto]) => <li data-paso><h4>{titulo}</h4><p>{texto}</p></li>)}
-              </ol>
-            </div>
-            <div class="caso__enlaces">
-              <a class="boton boton--oscuro" href={k.url} hreflang={k.hreflang} data-iman>{k.textos.verCaso}</a>
-              <a class="enlace" href={k.web} target="_blank" rel="noopener">{k.textos.verWeb}<span class="icono" aria-hidden="true"></span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    ))}
-  </section>
-
-  {/* 3 · La reseña, que se enciende palabra a palabra */}
+  {/* Opiniones publicadas */}
   {hayResenas && (
     <section class="resena-grande" id="resenas" aria-labelledby="titulo-resenas">
       <div class="wrap">
@@ -168,8 +129,54 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     </section>
   )}
 
-  {/* 4 · Conceptos por sector: galería horizontal */}
-  <section class="galeria" id={conSectores ? 'sectores' : 'conceptos'} data-galeria aria-labelledby="titulo-galeria">
+  <Plan lang={lang} />
+
+  {/* 2 · Manifiesto y casos reales */}
+  <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
+    <div class="wrap manifiesto">
+      <h2 id="titulo-trabajo" class="titulo-l manifiesto__titulo" set:html={enfasis(t.trabajoTitulo)} />
+      <p class="manifiesto__texto">{t.trabajoIntro}</p>
+    </div>
+
+    {casos.map((k) => (
+      <div class="caso-anclado" data-tema={k.tema}>
+        <article class="wrap caso" id={`caso-${k.tema}`} aria-labelledby={`titulo-caso-${k.tema}`}>
+          <a class="dispositivos" href={k.url} hreflang={k.hreflang} aria-label={`${t.caso.verCaso}: ${k.nombre}`} data-cursor={t.cursorVer}>
+            <div class="portatil">
+              <div class="portatil__tapa">
+                <div class="portatil__pantalla" data-pantalla>
+                  <Image src={k.escritorio} width={1100} format="webp" quality={74} widths={[700, 1100]} sizes="(min-width: 1000px) 46vw, 88vw" alt={k.textos.alt} loading="lazy" />
+                </div>
+              </div>
+              <div class="portatil__base" aria-hidden="true"></div>
+            </div>
+            <div class="telefono">
+              <div class="telefono__pantalla" data-pantalla>
+                <Image src={k.movil} width={390} format="webp" quality={74} widths={[390]} sizes="220px" alt="" loading="lazy" />
+              </div>
+            </div>
+          </a>
+          <div class="caso__texto">
+            <p class="etiqueta">{k.textos.etiqueta.split(' · ')[0]}{k.etiquetaNombre ? `: ${k.nombre}` : ''}</p>
+            <h3 id={`titulo-caso-${k.tema}`} class="titulo-m">{k.textos.titulo}</h3>
+            <div class="caso__recorrido">
+              <span class="caso__progreso" data-caso-progreso aria-hidden="true"></span>
+              <ol class="caso__pasos">
+                {k.textos.pasos.map(([titulo, texto]) => <li data-paso><h4>{titulo}</h4><p>{texto}</p></li>)}
+              </ol>
+            </div>
+            <div class="caso__enlaces">
+              <a class="boton boton--oscuro" href={k.url} hreflang={k.hreflang} data-iman>{k.textos.verCaso}</a>
+              <a class="enlace" href={k.web} target="_blank" rel="noopener">{k.textos.verWeb}<span class="icono" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    ))}
+  </section>
+
+  {/* 4 · Conceptos por sector: cuadrícula adaptable */}
+  <section class="galeria" id={conSectores ? 'sectores' : 'conceptos'} aria-labelledby="titulo-galeria">
     <div class="galeria__marco">
       <div class="wrap galeria__cabeza">
         <h2 id="titulo-galeria" class="titulo-l" set:html={enfasis(conSectores ? t.sectoresTitulo : t.conceptos.titulo)} />
@@ -226,7 +233,7 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     </div>
   </section>
 
-  {/* 6 · Proceso: tarjetas que se apilan (secuencia real, va numerada) */}
+  {/* 6 · Proceso: pasos (secuencia real, va numerada) */}
   <section class="seccion proceso" id="proceso" aria-labelledby="titulo-proceso">
     <div class="wrap">
       <div class="cabeza">
@@ -258,6 +265,15 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
     </div>
   </section>
 
+  <section class="wrap dudas" aria-labelledby="faq-title">
+    <h2 class="titulo-l" id="faq-title">{t.faqEtiqueta}</h2>
+    <div>
+      {[[v[5],v[6]], ...t.faqs].map(([q,a]) => (
+        <details><summary>{q}</summary><p>{a}</p></details>
+      ))}
+      <a class="enlace" href="#presupuesto">{v[3]} ↑</a>
+    </div>
+  </section>
   <Contacto lang={lang} />
 </main>
 
@@ -511,4 +527,51 @@ const otrosConceptos = c.proyectos.filter((p) => !enTarjetas.has(p.slug));
   .trayectoria p { margin-top: 6px; color: var(--texto-2); font-size: 0.97rem; }
   .sobre__email { margin-top: 40px; }
   @media (max-width: 900px) { .sobre__rejilla { grid-template-columns: minmax(0, 1fr); } .trayectoria { grid-template-columns: minmax(0, 1fr); } }
+
+  main { --acento:#173fce; --acento-vivo:#102c99; --fondo:#fffefa; --display:'Bricolage Grotesque',Archivo,sans-serif; }
+  .portada {min-height:0;padding-block:clamp(128px,10vw,170px) clamp(56px,6vw,104px);background:linear-gradient(115deg,#fffefaec,#f7f8ffcc)}
+  .sello {display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.015em;color:var(--acento)}
+  .sello:before {content:'';width:30px;height:3px;background:currentColor}
+  .portada__texto {gap:22px}
+  .portada__titulo {font-size:clamp(2.7rem,6.1vw,6.8rem);line-height:.98;letter-spacing:-.055em;overflow-wrap:break-word}
+  .portada__titulo :global(em){letter-spacing:-.045em}
+  .portada__datos {font-size:.89rem}
+  .portada__trabajo {margin:0;gap:14px;min-width:0}
+  .portada .dispositivos {isolation:isolate;position:relative;padding:16% 9% 17% 5%;border-radius:24px;transform:none;
+    background:repeating-radial-gradient(circle at 84% 90%,transparent 0 34px,#ffffff2b 35px,transparent 36px),linear-gradient(135deg,#102786,#2453f8 58%,#7395ff)}
+  .portada .telefono {right:5%;bottom:10%;width:23%}
+  .portada__leyenda {font-size:.87rem;line-height:1.55}
+  .portada__caso {margin:0;padding:0}
+  .resena-grande {padding-block:52px 68px;background:#f1f4fc}
+  .resena-grande::before {display:none}
+  .resena-grande .etiqueta {margin-bottom:24px}
+  .resenas-lista > * {border-radius:18px;box-shadow:none}
+  .caso-anclado,.galeria__marco {min-height:0;padding-block:clamp(52px,6vw,100px)}
+  .caso__progreso {display:none}
+  .galeria__pista {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));overflow:visible;gap:36px 26px;width:min(var(--ancho),100% - 2 * var(--margen));margin:auto;padding:0}
+  .pieza {width:100%;min-width:0}
+  .pieza__marco {border-radius:14px}
+  .proceso__lista {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .paso {position:relative;top:auto;grid-template-columns:1fr;min-height:0;border:0;border-radius:20px;corner-shape:round;box-shadow:none;background:#eef2ff}
+  .paso .titulo-m {max-width:100%;font-size:clamp(1.6rem,2.4vw,2.6rem)}
+  .dudas {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:44px;padding-block:clamp(60px,8vw,130px);border-top:1px solid #bec5d7}
+  .dudas h2 {font-size:clamp(2.4rem,4.6vw,5rem)}
+  details {border-bottom:1px solid #bec5d7}
+  summary {cursor:pointer;font-size:1.15rem;font-weight:600;padding:22px 0}
+  details p {color:var(--texto-2);max-width:58ch;line-height:1.65;padding-bottom:24px}
+  .dudas .enlace {margin-top:30px}
+  @media(max-width:999px){
+    .portada__rejilla {gap:32px}
+    .portada__trabajo {width:min(100%,620px);justify-self:center}
+    .portada__titulo {font-size:clamp(2.65rem,9.6vw,5rem)}
+    .dudas {grid-template-columns:1fr;gap:24px}
+  }
+  @media(max-width:700px){
+    .proceso__lista {grid-template-columns:1fr}
+    .portada {padding-block:112px 38px}
+    .portada__texto {gap:17px}
+    .portada__leyenda .icono {display:none}
+    .portada__datos {gap:5px}
+    .sello {font-size:.9rem}
+  }
 </style>

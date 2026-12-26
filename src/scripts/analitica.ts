@@ -3,6 +3,8 @@ import { GOATCOUNTER } from '../config/analitica';
 type GC = { count: (v: { path: string; title?: string; event?: boolean }) => void };
 
 const eventoDe = (a: HTMLAnchorElement): string | null => {
+  if (a.hasAttribute('data-summary')) return 'whatsapp-presupuesto';
+  if (a.getAttribute('href') === '#presupuesto') return 'inicio-presupuesto';
   const href = a.getAttribute('href') ?? '';
   if (href.startsWith('https://wa.me/')) return 'whatsapp';
   if (href.startsWith('mailto:')) return 'email';

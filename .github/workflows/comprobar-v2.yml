@@ -20,3 +20,14 @@ jobs:
           name: web-v2
           path: dist/
           retention-days: 7
+      - name: Comprobar el asistente y los anchos de pantalla
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          sleep 1
+          node scripts/probar-plan.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas/
+          retention-days: 7

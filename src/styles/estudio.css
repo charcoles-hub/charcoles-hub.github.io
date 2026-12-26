@@ -70,7 +70,7 @@ body .estudio .proyectos article{position:relative;container-type:inline-size}
  .abrir-nav[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
  .abrir-nav[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
  .cabecera[data-nav] .menu-movil{display:none}
- .cabecera[data-open] .menu-movil{display:grid;position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 64px);overflow:auto;background:var(--fondo);padding:12px var(--margen) 24px;mask-image:none;box-shadow:0 24px 32px #22231e1a;gap:0}
+ .cabecera[data-open] .menu-movil{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 64px);overflow:auto;background:var(--fondo);padding:12px var(--margen) 24px;mask-image:none;box-shadow:0 24px 32px #22231e1a;gap:0}
  .cabecera[data-open] .menu-movil a{width:100%;padding:14px 0;border-bottom:1px solid var(--gris);font-size:1.22rem;white-space:normal}
  .cabecera[data-open] .menu-movil .movil-cta{color:var(--acento);font-weight:600}
  body .cabecera .marca__nombre{font-size:1.1rem}

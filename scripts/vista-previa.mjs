@@ -10,7 +10,7 @@ const data = path => {
   return mime ? 'data:'+mime+';base64,'+read('dist'+path).toString('base64') : path;
 };
 const inlineCSS = css => css.replace(/url\(["']?(\/[^)'"]+)["']?\)/g,(_,p)=>'url('+data(p)+')');
-const plan = read('src/scripts/estudio.ts','utf8')+'\n'+read('src/components/Plan.astro','utf8').split('<script>')[1].split('</script>')[0];
+const plan = read('src/scripts/presupuesto.ts','utf8')+'\n'+read('src/scripts/estudio.ts','utf8')+'\n'+read('src/components/Plan.astro','utf8').split('<script>')[1].split('</script>')[0].replace(/import \{ crearPDF \} from .*?;/,'');
 const buildPage = (route) => read('dist'+route+'index.html','utf8')
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
   .replace(/<link\b[^>]*>/gi,tag=>{
@@ -58,7 +58,16 @@ function viewer(pages) {
    frame.srcdoc=pages[path];
    panel.append(back,frame);document.body.append(panel);back.focus();
  }
- intercept(document);window.addEventListener('hashchange',render);render();
+ intercept(document);
+ window.addEventListener('hashchange',()=>{
+   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
+   document.startViewTransition(async()=>{
+     render();
+     const frame=panel?.querySelector('iframe');
+     if(frame)await new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});setTimeout(resolve,350)});
+   });
+ });
+ render();
 }
 const inline='<'+'script>('+viewer.toString()+')('+JSON.stringify(pages).replaceAll('<','\\u003c')+')</'+'script>';
 const html=buildPage('/').replace('</body>',()=>inline+'</body>');
@@ -76,11 +85,12 @@ try {
    await img.decode();
    if(!img.naturalWidth || getComputedStyle(document.querySelector('.portada')).display!=='grid') throw Error('Missing cover assets');
  });
+ await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
  for (const path of Object.keys(pages)) {
  await page.evaluate(path=>{location.hash='vista='+path},path);
  await page.waitForSelector('iframe',{timeout:3500});
  await page.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.querySelector('h1'),{timeout:5000});
- await page.click('body > div:last-child > button');
+ await page.evaluate(()=>document.querySelector('body > div:last-child > button').click());
  await page.waitForSelector('iframe',{hidden:true,timeout:3500});
  }
 } finally { await browser.close(); }

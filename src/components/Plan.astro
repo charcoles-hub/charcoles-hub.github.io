@@ -64,6 +64,7 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
    </fieldset>
    <div class="subtotal" hidden aria-live="polite"></div>
    <button class="boton boton--oscuro" type="submit">{price.cta} ↓</button>
+   <button class="descarga" hidden type="button" data-pdf><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{lang==='en'?'Download estimate (PDF)':lang==='ca'?'Descarregar pressupost (PDF)':'Descargar presupuesto (PDF)'}</button>
    <div data-result hidden tabindex="-1" aria-live="polite">
     <output></output><strong>{copy.result}</strong><p></p>
     <a class="boton boton--oscuro" data-summary>{copy.send} ↗</a>
@@ -73,6 +74,7 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
  </div>
 </section>
 <script>
+ import { crearPDF } from '../scripts/presupuesto';
  const form = document.querySelector<HTMLFormElement>('[data-plan]');
  if (form) {
    const result = form.querySelector<HTMLElement>('[data-result]')!;
@@ -85,11 +87,26 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
      const amount = Number(fields[1].selectedOptions[0].dataset.cost || 0) + extras.reduce((sum,e)=>sum+Number(e.dataset.cost),0);
      const monthly = Number(fields[3].selectedOptions[0].dataset.cost || 0);
      const total = form.dataset.total + ': ' + (fields[1].selectedIndex===4 ? form.dataset.from+' ' : '') + amount + ' €' + (monthly?' + '+monthly+' €/'+form.dataset.month:'');
-     return {extras,total};
+     return {extras,total,amount,monthly};
    };
+   const download=form.querySelector<HTMLButtonElement>('[data-pdf]')!;
+   download.addEventListener('click',()=>{
+     if(!form.reportValidity())return;
+     const {amount,monthly}=calculate();
+     const url=URL.createObjectURL(crearPDF(form,amount,monthly));
+     const a=document.createElement('a');
+     a.href=url;
+     a.download='Sergio-Garcia-'+(document.documentElement.lang==='en'?'Estimate':document.documentElement.lang==='ca'?'Pressupost':'Presupuesto')+'.pdf';
+     document.body.append(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+   });
    const update = () => {
+     download.hidden=!fields[1].value;
      subtotal.hidden=!fields[1].value;
-     subtotal.textContent=calculate().total;
+     const next=calculate().total;
+     if(subtotal.textContent!==next && fields[1].value && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+       subtotal.animate([{transform:'translateY(4px)',opacity:.55},{transform:'none',opacity:1}],{duration:190});
+     subtotal.textContent=next;
      document.querySelectorAll<HTMLElement>('[data-package]').forEach(a=>{
        if(Number(a.dataset.package)===fields[1].selectedIndex) a.setAttribute('aria-current','true');
        else a.removeAttribute('aria-current');
@@ -158,4 +175,11 @@ const options=[copy.choices[0],sizes,copy.choices[2],plans];
  select:focus-visible{background:white}
  [data-result]{scroll-margin:88px 0}
  .boton{min-height:54px}
+ .descarga:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;grid-column:1/-1;background:transparent;color:#24251e;cursor:pointer;min-height:48px;border-radius:32px;border:1px solid #a6a296;font:600 .97rem Archivo,sans-serif}
+ .descarga:hover{background:#f8f2ea}
+ .subtotal,output,li b,fieldset b{font-variant-numeric:tabular-nums}
+ form:has([data-result]:not([hidden])) .descarga{order:1}
+ [data-result] output{line-height:1.28}
+ fieldset label{border-radius:8px;padding-inline:5px}
+ fieldset label:has(input:checked){background:#fcf1e7}
 </style>

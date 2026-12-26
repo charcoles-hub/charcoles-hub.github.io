@@ -49,12 +49,12 @@ const tarjetas = conSectores
  </section>
  <section class="wrap proyectos" id="trabajo" aria-label={t.trabajoEtiqueta}>
   {casos.map((k,i)=>(
-   <article id={`caso-${k.tema}`} data-project>
-    <a class="lienzo" href={k.url} hreflang={hreflangEs} aria-label={v[8]+' · '+k.nombre}>
+   <article id={`caso-${k.tema}`} data-project data-name={k.tema}>
+    <a class="lienzo" data-explore={lang==='en'?'Explore':lang==='ca'?'Explora':'Explorar'} href={k.url} hreflang={hreflangEs} aria-label={v[8]+' · '+k.nombre}>
      <div class="rotulo"><h2>{k.nombre}</h2><span>{v[6+i]}</span><b aria-hidden="true">↗</b></div>
-     <div class="ventana">
+     <div class="ventana" style={`view-transition-name:obra-${k.tema}`}>
       <div class="navegador" aria-hidden="true"><i></i>{new URL(k.web).hostname.replace(/^www\./,'')}</div>
-      <Image src={k.escritorio} width={1100} height={780} fit="cover" position="top" format="webp" widths={[480,760,1100]} sizes="(max-width:760px) 87vw, 43vw" quality={86} loading="eager" alt={k.textos.alt}/>
+      <Image src={k.escritorio} width={1100} format="webp" widths={[480,760,1100]} sizes="(max-width:760px) 87vw, 43vw" quality={86} loading="eager" alt={k.textos.alt}/>
       <Image class="pantalla-movil" src={k.movil} width={390} height={780} fit="cover" position="top" format="webp" quality={82} loading="lazy" alt={k.textos.alt} />
      </div>
     </a>
@@ -90,7 +90,7 @@ const tarjetas = conSectores
     <h3>{s.titulo} ↗</h3></a>)}</div>
  </section>
  <section class="acerca" id="sobre-mi"><div class="wrap pareja bloque">
-  <div><h2 set:html={enfasis(t.sobreTitulo)}/><p>{t.sobreTexto}</p><a class="accion" href={wa}>{v[12]} ↗</a></div>
+  <div><div class="sello-personal" aria-hidden="true"><i>SG</i><span>Sergio García<small>Barcelona · ES / CA / EN</small></span></div><h2 set:html={enfasis(t.sobreTitulo)}/><p>{t.sobreTexto}</p><p class="experiencia">{t.credenciales[0][1]} {t.credenciales[1][1]}</p><a class="accion" href={wa}>{v[12]} ↗</a></div>
   <ol id="proceso" aria-label={v[11]}>{t.proceso.map(([a,b],i)=><li><h3><span>0{i+1}</span> {a}</h3><p>{b}</p></li>)}</ol>
  </div></section>
  <section class="wrap dudas bloque"><h2>{t.faqEtiqueta}</h2><div>{t.faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>

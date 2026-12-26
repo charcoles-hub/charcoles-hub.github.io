@@ -18,10 +18,10 @@ const enlaces = [
   <Cabecera lang="es" nav={[]} cta={{ texto: t.whatsapp, href: whatsapp(t.waTexto) }} />
 
   <main id="contenido" class="perdida wrap">
-    <p class="etiqueta">Error 404</p>
-    <h1 class="titulo-xl">Esta página <em>no existe</em>.</h1>
-    <p class="entradilla">Puede que la dirección haya cambiado o tenga una errata. Desde aquí llegas a lo importante:</p>
-    <ul class="perdida__enlaces">
+    <p class="etiqueta">404 · Sergio García</p>
+    <h1 class="titulo-xl">Aquí no hay <em>ninguna página</em>.</h1>
+    <p class="entradilla">Puede que la dirección haya cambiado o tenga una errata. Puedes volver al inicio o seguir por aquí.</p>
+    <a class="boton boton--oscuro" href="/">Volver al inicio ↗</a><ul class="perdida__enlaces">
       {enlaces.map((e) => <li><a class="enlace" href={e.href}>{e.texto}</a></li>)}
     </ul>
     <div class="perdida__acciones">

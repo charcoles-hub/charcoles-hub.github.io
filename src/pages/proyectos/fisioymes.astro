@@ -64,9 +64,12 @@ const casoLd = {
 >
   <Cabecera lang="es" nav={nav} />
 
-  <main id="contenido">
+  <main id="contenido" class="caso-editorial fisioymes">
     <article>
       <section class="intro wrap" aria-labelledby="titulo-caso">
+        <a class="lamina" style="view-transition-name:obra-fisioymes" href="#recorrido" aria-label="Recorrer el diseño">
+         <Image src={captura} width={1100} height={780} fit="cover" position="top" format="webp" quality={82} loading="eager" alt="Vista de la portada del proyecto"/>
+        </a>
         <Migas migas={migas} />
         <p class="etiqueta etiqueta--linea entra">Proyecto real · Fisioterapia · Sant Cugat del Vallès</p>
         <h1 id="titulo-caso" class="titulo-xl caso-titulo entra" style="--orden:1">Fisioymés: encontrar lo importante <em>sin recorrer toda la web</em>.</h1>
@@ -83,7 +86,7 @@ const casoLd = {
         </ul>
       </section>
 
-      <section class="visual" aria-labelledby="titulo-visual">
+      <section class="visual" id="recorrido" aria-labelledby="titulo-visual">
         <div class="wrap visual__dentro">
           <div class="visual__texto" data-revela>
             <p class="etiqueta etiqueta--linea">La web publicada</p>
@@ -91,7 +94,7 @@ const casoLd = {
             <p>La captura muestra la versión actual. La web anterior ya no está disponible.</p>
             <p class="visual__pista">Pasa el ratón por la captura para recorrerla entera.</p>
           </div>
-          <div class="marco visual__marco" tabindex="0" aria-label="Captura completa de la web de Fisioymés">
+          <div class="marco visual__marco" data-scroll-demo tabindex="0" aria-label="Captura completa de la web de Fisioymés">
             <div class="marco__barra" aria-hidden="true"><i></i><i></i><i></i><span>fisioymes.com</span></div>
             <div class="visual__pantalla">
               <Image src={captura} width={1100} format="webp" quality={72} widths={[560, 820, 1100]} sizes="(min-width: 900px) 58vw, 92vw" alt="Captura de la web actual de Fisioymés con sus secciones de lesiones y tratamientos" loading="eager" />
@@ -135,6 +138,7 @@ const casoLd = {
       </section>
     </article>
 
+    <a class="otro-caso wrap" href="/proyectos/maite-vicente/"><span>Siguiente proyecto</span><strong>Maite Vicente <i>↗</i></strong></a>
     <Contacto
       lang="es"
       titulo="¿Tu web también hace *buscar demasiado*?"

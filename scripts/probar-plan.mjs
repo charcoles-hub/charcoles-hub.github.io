@@ -58,6 +58,22 @@ try {
     }
     return {valid,reset,updated,overflow:document.documentElement.scrollWidth-innerWidth};
    });
+   if(width===390){
+     const validPdf=await page.evaluate(async()=>{
+      let blob;
+      const create=URL.createObjectURL;
+      const click=HTMLAnchorElement.prototype.click;
+      try{
+       HTMLAnchorElement.prototype.click=()=>{};
+       URL.createObjectURL=b=>{blob=b;return 'blob:test'};
+       document.querySelector('[data-pdf]').click();
+       const pdf=await blob.text();
+       const xref=Number(pdf.split('startxref\\n')[1].split('\\n')[0]);
+       return pdf.startsWith('%PDF-1.4') && pdf.slice(xref,xref+4)==='xref' && pdf.includes('31313938') && pdf.includes('36392080');
+      }finally{URL.createObjectURL=create; HTMLAnchorElement.prototype.click=click}
+     });
+     assert.ok(validPdf,'PDF '+lang);
+   }
    console.log(lang,width,test);
    assert.ok(test.valid&&test.reset&&test.updated&&test.overflow<=1);
   }

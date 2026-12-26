@@ -63,9 +63,12 @@ const casoLd = {
 >
   <Cabecera lang="es" nav={nav} />
 
-  <main id="contenido">
+  <main id="contenido" class="caso-editorial maite">
     <article>
       <section class="intro wrap" aria-labelledby="titulo-caso">
+        <a class="lamina" style="view-transition-name:obra-maite" href="#recorrido" aria-label="Recorrer el diseño">
+         <Image src={captura} width={1100} height={780} fit="cover" position="top" format="webp" quality={82} loading="eager" alt="Vista de la portada del proyecto"/>
+        </a>
         <Migas migas={migas} />
         <p class="etiqueta etiqueta--linea entra">Proyecto real · Psicología · Granollers</p>
         <h1 id="titulo-caso" class="titulo-xl caso-titulo entra" style="--orden:1">Maite Vicente: una web que explica la terapia <em>con calma</em>.</h1>
@@ -82,7 +85,7 @@ const casoLd = {
         </ul>
       </section>
 
-      <section class="visual" aria-labelledby="titulo-visual">
+      <section class="visual" id="recorrido" aria-labelledby="titulo-visual">
         <div class="wrap visual__dentro">
           <div class="visual__texto" data-revela>
             <p class="etiqueta etiqueta--linea">La web publicada</p>
@@ -90,7 +93,7 @@ const casoLd = {
             <p>La captura muestra la web publicada, con las partes de entrada animada ya reveladas.</p>
             <p class="visual__pista">Pasa el ratón por la captura para recorrerla entera.</p>
           </div>
-          <div class="marco visual__marco" tabindex="0" aria-label="Captura de la web de Maite Vicente">
+          <div class="marco visual__marco" data-scroll-demo tabindex="0" aria-label="Captura de la web de Maite Vicente">
             <div class="marco__barra" aria-hidden="true"><i></i><i></i><i></i><span>maitepsicologa.com</span></div>
             <div class="visual__pantalla">
               <Image src={captura} width={1100} format="webp" quality={72} widths={[560, 820, 1100]} sizes="(min-width: 900px) 58vw, 92vw" alt="Captura de la web de Maite Vicente: portada con frases flotantes, reseñas, ayuda por tipo de persona, cómo empezar y presentación de las psicólogas" loading="eager" />
@@ -134,6 +137,7 @@ const casoLd = {
       </section>
     </article>
 
+    <a class="otro-caso wrap" href="/proyectos/fisioymes/"><span>Siguiente proyecto</span><strong>Fisioymés <i>↗</i></strong></a>
     <Contacto
       lang="es"
       titulo="¿Tu web también debería *explicar mejor*?"

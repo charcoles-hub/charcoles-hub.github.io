@@ -40,6 +40,7 @@ const email = contenido[lang].site.email;
             </a>
           )}
         </div>
+        <button type="button" class="copiar" hidden data-copy={email} data-ok={lang==='en'?'Email copied':lang==='ca'?'Correu copiat':'Correo copiado'} aria-live="polite">{lang==='en'?'Copy email':lang==='ca'?'Copiar el correu':'Copiar correo'} ⧉</button>
         <p class="contacto__nota">{t.contacto.nota}</p>
       </div>
     </div>

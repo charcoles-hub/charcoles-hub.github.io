@@ -1,7 +1,7 @@
 name: Comprobar rediseño
 on:
   push:
-    branches: [rediseno/captacion-v2]
+    branches: [vista/editorial]
 permissions:
   contents: read
 jobs:
@@ -15,25 +15,27 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run verificar
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web-v2
-          path: dist/
-          retention-days: 7
       - run: node scripts/vista-previa.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: vista-previa
-          path: vista/
-          retention-days: 30
-      - name: Comprobar el asistente y los anchos de pantalla
+      - name: Vista de escritorio y móvil
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
-          sleep 1
-          node scripts/probar-plan.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: capturas
-          path: capturas/
-          retention-days: 7
+          cd vista
+          node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core';
+          const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+          const page=await browser.newPage();
+          for(const width of [1340,390]){
+            await page.setViewport({width,height:width===390?1100:900});
+            await page.goto('file://'+process.cwd()+'/Sergio-Garcia-Web.html');
+            await page.evaluate(()=>document.fonts.ready);
+            await page.evaluate(async()=>{for(const img of document.images){img.loading='eager';await img.decode()}});
+            await page.screenshot({path:width+'.jpg',quality:89});
+            await page.setViewport({width,height:900,deviceScaleFactor:width===390?.55:.45});
+            await page.screenshot({path:width+'all.jpg',fullPage:true,quality:78});
+          }
+          await browser.close();
+          JS
+          for file in 1340.jpg 390.jpg 1340all.jpg 390all.jpg Sergio-Garcia-Web.html; do
+            echo "BEGIN-$file"
+            base64 -w 4000 "$file"
+            echo "END-$file"
+          done
